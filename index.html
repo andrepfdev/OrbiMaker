@@ -290,16 +290,14 @@ p{ margin:0; }
    PAGE 12 — COMO FUNCIONA
    ========================================================================== */
 .phases-hero{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-3); margin-top:var(--sp-2); }
-.phases-hero .page-visual{ width:100%; max-height:120mm; }
-.phases-hero .page-visual img{ object-fit:contain; background:#fff; }
+.phases-hero .floating-img{ width:100%; max-height:120mm; }
 .phases-caption{ text-align:center; max-width:700px; font-size:17px; color:var(--text-muted); line-height:1.6; }
 
 /* ==========================================================================
    PAGE 13 — PLANOS
    ========================================================================== */
 .plans-hero{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-4); margin-top:var(--sp-2); }
-.plans-hero .page-visual{ width:88%; max-height:95mm; }
-.plans-hero .page-visual img{ object-fit:contain; background:#fff; }
+.plans-hero .floating-img{ width:92%; max-height:100mm; }
 .plans-desc{ width:100%; display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-3); }
 .plans-desc .p-item{ text-align:center; padding:0 8px; }
 .plans-desc .p-item .t{ font-size:15.5px; font-weight:800; color:var(--color-primary-dark); }
@@ -309,6 +307,9 @@ p{ margin:0; }
    PAGE 14 — CONTATO
    ========================================================================== */
 .contact-body{ flex:1; display:grid; grid-template-columns:1fr 1.1fr; gap:var(--sp-4); margin-top:var(--sp-3); align-items:center; }
+.contact-mascots{ position:relative; height:115mm; display:flex; align-items:flex-end; justify-content:center; }
+.contact-mascots .prof{ height:100%; width:auto; filter:drop-shadow(0 18px 30px rgba(27,27,75,0.18)); z-index:2; }
+.contact-mascots .kid{ height:64%; width:auto; margin-left:-36px; filter:drop-shadow(0 14px 24px rgba(27,27,75,0.15)); z-index:1; }
 .contact-quote{ font-size:28px; font-weight:700; color:var(--color-primary-dark); line-height:1.4; }
 .contact-quote .accent{ color:var(--color-orange); }
 .contact-cta{ font-size:16.5px; color:var(--text-muted); margin-top:var(--sp-3); line-height:1.6; }
@@ -650,7 +651,7 @@ p{ margin:0; }
   <h2 class="page-title" style="margin-top:var(--sp-2); text-align:center;">Como <span class="em">funciona</span>.</h2>
 
   <div class="phases-hero">
-    <div class="page-visual"><img src="img/12-fases-implementacao.jpg" alt="Fases de implementação do Orbi Maker: kit, sala de aula, Orbi Maker Expo"></div>
+    <div class="floating-img"><img src="imagens/fases_implementacao_ilhas.png" alt="Fases de implementação do Orbi Maker representadas como ilhas: equipe, kit, montagem e celebração"></div>
     <p class="phases-caption">Diagnóstico, entrega dos kits, formação dos professores e aplicação em sala culminam na <b>Orbi Maker Expo</b> — a mostra de projetos que fecha o ciclo e envolve toda a comunidade escolar.</p>
   </div>
   <div class="page-num">12 · Como funciona</div>
@@ -664,7 +665,7 @@ p{ margin:0; }
   <h2 class="page-title" style="margin-top:var(--sp-2); text-align:center;">Planos <span class="em">Orbi Maker</span>.</h2>
 
   <div class="plans-hero">
-    <div class="page-visual"><img src="img/13-planos-precos.jpg" alt="Planos Orbi Maker: Essencial, Avançado e Premium"></div>
+    <div class="floating-img"><img src="imagens/planos-torres-transparent.png" alt="Planos Orbi Maker: Essencial, Avançado e Premium"></div>
     <div class="plans-desc">
       <div class="p-item"><div class="t">Essencial</div><div class="d">Formação introdutória + materiais digitais.</div></div>
       <div class="p-item"><div class="t">Avançado</div><div class="d">Formação + kits + implantação pedagógica completa.</div></div>
@@ -685,10 +686,11 @@ p{ margin:0; }
       <h2 class="contact-quote">Antes de ensinar tecnologia,<br>formamos professores para <span class="accent">criar experiências</span> com tecnologia.</h2>
       <p class="contact-cta">O Orbi Maker foi criado para ajudar secretarias e escolas a transformar Computação e Robótica em prática pedagógica real. Vamos levar essa jornada para sua rede de ensino?</p>
     </div>
-    <div class="page-visual"><img src="img/14-contato-agendar.jpg" alt="Agendar uma conversa sobre o Orbi Maker"></div>
+    <div class="contact-mascots">
+      <img class="kid" src="imagens/menino.png" alt="">
+      <img class="prof" src="imagens/professor_aperto_mao.png" alt="Professor Orbi Maker cumprimentando com um aperto de mão">
+    </div>
   </div>
-
-  <img class="decor-mascot" src="imagens/robo.png" alt="" style="position:absolute; bottom:32mm; right:20mm; width:70px;">
 
   <div class="contact-bar">
     <img src="imagens/logo_orbi_maker.png" alt="Orbi Maker" style="height:34px; width:auto;">
