@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"from PIL import Image; im=Image.open\\('Gemini_Generated_Image_o0kpj3o0kpj3o0kp.jpeg'\\); print\\(im.size\\)\")"
+    ]
+  }
+}
