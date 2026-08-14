@@ -47,6 +47,12 @@ robôs de mesa em grupos, professor à frente. Pode manter um pequeno holograma/
 código flutuando como elemento de destaque. Sem parede/painel de fundo — a "sala" pode
 ser sugerida só pelas carteiras e pelas pessoas, sem caixa delimitando a cena.
 
+**Importante nesta versão:** pelo menos um aluno do grupo deve aparecer programando/
+controlando o robô **pelo celular** (segurando o smartphone, com um app ou tela de blocos
+de código na telinha), em vez de todos estarem num computador de mesa — isso reforça
+visualmente a mensagem de que não é preciso um laboratório de informática para aplicar o
+Orbi Maker.
+
 ### Página 8 — BNCC Computação
 O conceito das 3 torres (cérebro / monitor / pessoas) já está ótimo — só precisa ser
 regerado **sem** o painel arredondado cinza-lavanda atrás. Mesma composição, só tirando
