@@ -238,16 +238,13 @@ p{ margin:0; }
    PAGE 8 — BNCC
    ========================================================================== */
 .bncc-body{ flex:1; display:grid; grid-template-columns:0.95fr 1.05fr; gap:var(--sp-4); margin-top:var(--sp-3); align-items:center; }
-.bncc-table{ margin-top:var(--sp-2); width:100%; border-collapse:collapse; }
-.bncc-table th{
-  text-align:left; font-size:12.5px; text-transform:uppercase; letter-spacing:0.8px;
-  color:var(--text-muted); padding:10px 4px; border-bottom:2px solid var(--border-light);
-}
-.bncc-table td{ font-size:14.5px; padding:11px 4px; border-bottom:1px solid var(--border-light); color:var(--text-dark); }
-.bncc-table tr td:first-child{ font-weight:600; }
-.eixo-tag.pc{ color:var(--color-purple); font-weight:700; }
-.eixo-tag.md{ color:var(--color-cyan); font-weight:700; }
-.eixo-tag.cd{ color:var(--color-pink); font-weight:700; }
+.bncc-eixos{ margin-top:var(--sp-3); display:flex; flex-direction:column; gap:16px; }
+.bncc-eixo{ display:flex; gap:14px; align-items:flex-start; font-size:15px; color:var(--text-dark); line-height:1.5; }
+.bncc-eixo strong{ color:var(--color-primary-dark); }
+.bncc-eixo-dot{ width:10px; height:10px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+.bncc-eixo-dot.pc{ background:var(--color-purple); }
+.bncc-eixo-dot.md{ background:var(--color-cyan); }
+.bncc-eixo-dot.cd{ background:var(--color-pink); }
 .bncc-foot{ margin-top:var(--sp-3); font-size:13.5px; color:var(--text-muted); font-style:italic; line-height:1.55; }
 
 /* ==========================================================================
@@ -600,22 +597,28 @@ p{ margin:0; }
 <!-- PAGE 8 — BNCC COMPUTAÇÃO -->
 <!-- ============================================================ -->
 <section class="page">
-  <div class="kicker">Fundamento pedagógico</div>
-  <h2 class="page-title" style="margin-top:var(--sp-2);">Orbi Maker + <span class="em">BNCC Computação</span></h2>
+  <div class="kicker">Segurança curricular</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2);">Da BNCC à sala de aula.<br><span class="em">Sem achismo. Com mapeamento.</span></h2>
 
   <div class="bncc-body">
     <div class="floating-img" style="height:100%; min-height:300px;"><img src="imagens/bnnc.png" alt="Diagrama dos três eixos da BNCC Computação: Pensamento Computacional, Mundo Digital e Cultura Digital"></div>
     <div>
-      <p class="page-subtitle" style="margin-top:0; max-width:none;">A Computação foi instituída como complemento à BNCC pela Resolução CNE/CEB nº 1/2022, estruturada em três eixos. O Orbi Maker foi desenhado para trabalhar os três, de forma prática:</p>
-      <table class="bncc-table">
-        <tr><th>Prática no Orbi Maker</th><th>Eixo da Computação</th></tr>
-        <tr><td>Resolver problemas e criar algoritmos</td><td class="eixo-tag pc">Pensamento Computacional</td></tr>
-        <tr><td>Programar microcontroladores</td><td class="eixo-tag pc">Pensamento Comp. / Mundo Digital</td></tr>
-        <tr><td>Utilizar sensores e atuadores</td><td class="eixo-tag md">Mundo Digital</td></tr>
-        <tr><td>Trabalho colaborativo em equipe</td><td class="eixo-tag cd">Cultura Digital</td></tr>
-        <tr><td>Uso responsável da tecnologia</td><td class="eixo-tag cd">Cultura Digital</td></tr>
-      </table>
-      <p class="bncc-foot">Cada missão trabalha um conjunto específico de habilidades, mapeadas por etapa e ano com base nos códigos oficiais do documento "Computação — Complemento à BNCC" (MEC/CNE).</p>
+      <p class="page-subtitle" style="margin-top:0; max-width:none;">Cada missão do Orbi Maker é mapeada por eixo, etapa e ano — com base na Resolução CNE/CEB nº 1/2022. Sua rede não está improvisando. Está implementando o currículo.</p>
+      <div class="bncc-eixos">
+        <div class="bncc-eixo">
+          <span class="bncc-eixo-dot pc"></span>
+          <div><strong>Pensamento Computacional</strong><br>Resolver problemas, criar algoritmos, programar microcontroladores</div>
+        </div>
+        <div class="bncc-eixo">
+          <span class="bncc-eixo-dot md"></span>
+          <div><strong>Mundo Digital</strong><br>Utilizar sensores, atuadores e dispositivos conectados</div>
+        </div>
+        <div class="bncc-eixo">
+          <span class="bncc-eixo-dot cd"></span>
+          <div><strong>Cultura Digital</strong><br>Trabalho colaborativo, uso responsável da tecnologia</div>
+        </div>
+      </div>
+      <p class="bncc-foot">Sem atividade avulsa. Sem projeto desconectado. Tudo rastreável na documentação que a secretaria precisa para prestar contas.</p>
     </div>
   </div>
   <div class="page-num">08 · BNCC Computação</div>
