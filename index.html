@@ -378,9 +378,9 @@ p{ margin:0; }
 .obstacles-quote b{ color:var(--color-yellow); }
 
 /* ==========================================================================
-   PAGE 14 — DO INVESTIMENTO À EXPERIÊNCIA
+   PAGE 15 — DO INVESTIMENTO À EXPERIÊNCIA
    ========================================================================== */
-.flow-hero{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; margin-top:var(--sp-2); }
+.flow-hero{ flex:1; display:grid; grid-template-columns:1fr 0.85fr; gap:var(--sp-4); margin-top:var(--sp-2); align-items:center; }
 .flow-chain{ display:flex; flex-direction:column; align-items:center; gap:0; }
 .flow-step{
   display:flex; align-items:center; gap:14px;
@@ -395,23 +395,35 @@ p{ margin:0; }
 }
 .flow-step .flow-desc{ font-size:15px; color:var(--text-muted); font-weight:500; }
 .flow-arrow{
-  width:2px; height:28px; background:var(--border-light); position:relative;
+  width:2.5px; height:28px; background:var(--border-light); position:relative;
+  transition:background 0.3s;
 }
 .flow-arrow::after{
   content:''; position:absolute; bottom:-4px; left:50%; transform:translateX(-50%);
   border-left:5px solid transparent; border-right:5px solid transparent;
   border-top:6px solid var(--border-light);
 }
+.flow-arrow.arrow-1{ background:var(--color-purple); }
+.flow-arrow.arrow-1::after{ border-top-color:var(--color-purple); }
+.flow-arrow.arrow-2{ background:var(--color-cyan); }
+.flow-arrow.arrow-2::after{ border-top-color:var(--color-cyan); }
+.flow-arrow.arrow-3{ background:var(--color-orange); }
+.flow-arrow.arrow-3::after{ border-top-color:var(--color-orange); }
+.flow-arrow.arrow-4{ background:var(--color-teal); }
+.flow-arrow.arrow-4::after{ border-top-color:var(--color-teal); }
+.flow-arrow.arrow-5{ background:var(--color-pink); }
+.flow-arrow.arrow-5::after{ border-top-color:var(--color-pink); }
 .flow-step.s1 .flow-label{ color:var(--color-purple); }
 .flow-step.s2 .flow-label{ color:var(--color-cyan); }
 .flow-step.s3 .flow-label{ color:var(--color-orange); }
 .flow-step.s4 .flow-label{ color:var(--color-teal); }
 .flow-step.s5 .flow-label{ color:var(--color-pink); }
 .flow-end{
-  margin-top:var(--sp-3); padding:18px 32px; border-radius:16px;
-  background:var(--grad-brand); color:#fff;
-  font-size:22px; font-weight:800; letter-spacing:0.5px;
-  box-shadow:0 8px 24px rgba(106,66,194,0.25);
+  margin-top:14px; padding:11px 26px; border-radius:14px;
+  background:var(--color-yellow); color:#5c4300;
+  font-size:14.5px; font-weight:800; letter-spacing:1.5px;
+  box-shadow:0 3px 10px rgba(27,27,75,0.06);
+  text-align:center;
 }
 
 /* ==========================================================================
@@ -842,28 +854,30 @@ p{ margin:0; }
         <div class="flow-label">Secretaria</div>
         <div class="flow-desc">investe na solução</div>
       </div>
-      <div class="flow-arrow"></div>
+      <div class="flow-arrow arrow-1"></div>
       <div class="flow-step s2">
         <div class="flow-label">Orbi Maker</div>
         <div class="flow-desc">forma + metodologia + kits + acompanhamento</div>
       </div>
-      <div class="flow-arrow"></div>
+      <div class="flow-arrow arrow-2"></div>
       <div class="flow-step s3">
         <div class="flow-label">Professor</div>
         <div class="flow-desc">ganha confiança e ferramentas</div>
       </div>
-      <div class="flow-arrow"></div>
+      <div class="flow-arrow arrow-3"></div>
       <div class="flow-step s4">
         <div class="flow-label">Sala de Aula</div>
         <div class="flow-desc">missões + projetos + colaboração</div>
       </div>
-      <div class="flow-arrow"></div>
+      <div class="flow-arrow arrow-4"></div>
       <div class="flow-step s5">
         <div class="flow-label">Aluno</div>
         <div class="flow-desc">cria + programa + resolve problemas</div>
       </div>
+      <div class="flow-arrow arrow-5"></div>
+      <div class="flow-end">APRENDIZAGEM</div>
     </div>
-    <div class="flow-end">APRENDIZAGEM</div>
+    <div class="floating-img" style="height:100%; min-height:280px;"><img src="imagens/pc_celular_arduino.png" alt="Aluno programando Arduino usando celular" style="filter:drop-shadow(0 8px 14px rgba(27,27,75,0.10));"></div>
   </div>
   <div class="page-num">15 · Do investimento à experiência</div>
 </section>
