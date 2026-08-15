@@ -350,7 +350,72 @@ p{ margin:0; }
 .plans-desc .p-item:nth-child(2) .tag{ color:var(--color-yellow); }
 
 /* ==========================================================================
-   PAGE 14 — CONTATO
+   PAGE 3 — POR QUE É TÃO DIFÍCIL
+   ========================================================================== */
+.obstacles-grid{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-3); margin-top:var(--sp-3); }
+.obstacle{
+  display:flex; gap:14px; align-items:flex-start;
+  padding:18px 20px; border-radius:14px;
+  background:#fff; border:1.5px solid var(--border-light);
+  box-shadow:0 3px 10px rgba(27,27,75,0.04);
+}
+.obstacle-num{
+  width:32px; height:32px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:800; color:#fff;
+}
+.obstacle-num.n1{ background:var(--color-purple); }
+.obstacle-num.n2{ background:var(--color-cyan); }
+.obstacle-num.n3{ background:var(--color-orange); }
+.obstacle-num.n4{ background:var(--color-pink); }
+.obstacle h4{ font-size:15px; font-weight:800; color:var(--color-primary-dark); text-transform:uppercase; letter-spacing:0.5px; }
+.obstacle p{ font-size:14px; color:var(--text-muted); margin-top:4px; line-height:1.5; }
+.obstacles-quote{
+  margin-top:var(--sp-3); padding:20px 24px; border-radius:14px;
+  background:var(--color-primary-dark); color:#fff;
+  font-size:16px; font-weight:600; line-height:1.6; text-align:center;
+}
+.obstacles-quote b{ color:var(--color-yellow); }
+
+/* ==========================================================================
+   PAGE 14 — DO INVESTIMENTO À EXPERIÊNCIA
+   ========================================================================== */
+.flow-hero{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; margin-top:var(--sp-2); }
+.flow-chain{ display:flex; flex-direction:column; align-items:center; gap:0; }
+.flow-step{
+  display:flex; align-items:center; gap:14px;
+  padding:14px 28px; border-radius:14px;
+  background:#fff; border:1.5px solid var(--border-light);
+  box-shadow:0 3px 10px rgba(27,27,75,0.04);
+  min-width:380px; text-align:left;
+}
+.flow-step .flow-label{
+  font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px;
+  min-width:110px; flex-shrink:0;
+}
+.flow-step .flow-desc{ font-size:15px; color:var(--text-muted); font-weight:500; }
+.flow-arrow{
+  width:2px; height:28px; background:var(--border-light); position:relative;
+}
+.flow-arrow::after{
+  content:''; position:absolute; bottom:-4px; left:50%; transform:translateX(-50%);
+  border-left:5px solid transparent; border-right:5px solid transparent;
+  border-top:6px solid var(--border-light);
+}
+.flow-step.s1 .flow-label{ color:var(--color-purple); }
+.flow-step.s2 .flow-label{ color:var(--color-cyan); }
+.flow-step.s3 .flow-label{ color:var(--color-orange); }
+.flow-step.s4 .flow-label{ color:var(--color-teal); }
+.flow-step.s5 .flow-label{ color:var(--color-pink); }
+.flow-end{
+  margin-top:var(--sp-3); padding:18px 32px; border-radius:16px;
+  background:var(--grad-brand); color:#fff;
+  font-size:22px; font-weight:800; letter-spacing:0.5px;
+  box-shadow:0 8px 24px rgba(106,66,194,0.25);
+}
+
+/* ==========================================================================
+   PAGE 16 — CONTATO
    ========================================================================== */
 .contact-body{ flex:1; display:grid; grid-template-columns:1fr 1.1fr; gap:var(--sp-4); margin-top:var(--sp-3); align-items:center; }
 .contact-mascots{ position:relative; height:115mm; display:flex; align-items:flex-end; justify-content:center; }
@@ -455,7 +520,40 @@ p{ margin:0; }
 </section>
 
 <!-- ============================================================ -->
-<!-- PAGE 3 — OPORTUNIDADE -->
+<!-- PAGE 3 — POR QUE É TÃO DIFÍCIL -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">O problema real</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2);">O desafio não é ter tecnologia.<br><span class="em">É fazer a tecnologia acontecer na sala de aula.</span></h2>
+
+  <div class="obstacles-grid">
+    <div class="obstacle">
+      <div class="obstacle-num n1">1</div>
+      <div><h4>Professores</h4><p>Não tiveram formação prática suficiente para ensinar programação e robótica.</p></div>
+    </div>
+    <div class="obstacle">
+      <div class="obstacle-num n2">2</div>
+      <div><h4>Currículo</h4><p>É difícil transformar habilidades da Computação em atividades concretas para cada turma.</p></div>
+    </div>
+    <div class="obstacle">
+      <div class="obstacle-num n3">3</div>
+      <div><h4>Infraestrutura</h4><p>Comprar equipamentos não garante que eles serão utilizados de forma pedagógica.</p></div>
+    </div>
+    <div class="obstacle">
+      <div class="obstacle-num n4">4</div>
+      <div><h4>Continuidade</h4><p>Uma formação pontual não garante que os projetos continuem acontecendo depois.</p></div>
+    </div>
+  </div>
+
+  <div class="obstacles-quote">
+    <b>Por isso, implementar Computação não é simplesmente comprar kits ou oferecer um curso.</b><br>
+    É criar um sistema que conecte pessoas, metodologia, tecnologia e currículo.
+  </div>
+  <div class="page-num">03 · O problema real</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 4 — OPORTUNIDADE -->
 <!-- ============================================================ -->
 <section class="page">
   <div class="kicker">A oportunidade</div>
@@ -475,7 +573,7 @@ p{ margin:0; }
     </div>
     <div class="floating-img" style="height:100%; min-height:300px;"><img src="imagens/code_robot.png" alt="Robô programado por blocos de código, representando robótica e programação"></div>
   </div>
-  <div class="page-num">03 · A oportunidade</div>
+  <div class="page-num">04 · A oportunidade</div>
 </section>
 
 <!-- ============================================================ -->
@@ -497,7 +595,7 @@ p{ margin:0; }
       <p class="quote">Antes de ensinar tecnologia, formamos professores para criar experiências com tecnologia.</p>
     </div>
   </div>
-  <div class="page-num">04 · Formação de professores</div>
+  <div class="page-num">05 · Formação de professores</div>
 </section>
 
 <!-- ============================================================ -->
@@ -527,7 +625,7 @@ p{ margin:0; }
       </div>
     </div>
   </div>
-  <div class="page-num">05 · O universo Orbis</div>
+  <div class="page-num">06 · O universo Orbis</div>
 </section>
 
 <!-- ============================================================ -->
@@ -564,7 +662,7 @@ p{ margin:0; }
     <p class="method-caption">No Orbi Maker, o professor vive na prática o que depois vai aplicar com os alunos: descobre o desafio, planeja uma solução, constrói, testa e aprende com os erros, e compartilha o resultado com a comunidade.</p>
   </div>
   <img class="decor-mascot method-mascot" src="imagens/menino.png" alt="">
-  <div class="page-num">06 · Método Orbi Maker</div>
+  <div class="page-num">07 · Método Orbi Maker</div>
 </section>
 
 <!-- ============================================================ -->
@@ -590,7 +688,7 @@ p{ margin:0; }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11.2" y1="18" x2="12.8" y2="18"/></svg>
     <span>Não é preciso um laboratório de informática: a programação pode ser feita direto pelo <b style="color:var(--color-yellow);">celular do aluno</b>, reduzindo o custo de aquisição de equipamentos para a escola.</span>
   </div>
-  <div class="page-num">07 · Aplicação em sala</div>
+  <div class="page-num">08 · Aplicação em sala</div>
 </section>
 
 <!-- ============================================================ -->
@@ -621,7 +719,7 @@ p{ margin:0; }
       <p class="bncc-foot">Sem atividade avulsa. Sem projeto desconectado. Tudo rastreável na documentação que a secretaria precisa para prestar contas.</p>
     </div>
   </div>
-  <div class="page-num">08 · BNCC Computação</div>
+  <div class="page-num">09 · BNCC Computação</div>
 </section>
 
 <!-- ============================================================ -->
@@ -646,7 +744,7 @@ p{ margin:0; }
       </div>
     </div>
   </div>
-  <div class="page-num">09 · Orbi Maker Kit</div>
+  <div class="page-num">10 · Orbi Maker Kit</div>
 </section>
 
 <!-- ============================================================ -->
@@ -668,7 +766,7 @@ p{ margin:0; }
     </div>
   </div>
   <img class="decor-mascot" src="imagens/robo.png" alt="" style="position:absolute; bottom:12mm; right:24mm; width:120px;">
-  <div class="page-num">10 · O que a escola recebe</div>
+  <div class="page-num">11 · O que a escola recebe</div>
 </section>
 
 <!-- ============================================================ -->
@@ -696,7 +794,7 @@ p{ margin:0; }
     <div class="results-mascot"><img src="imagens/telescopio.png" alt=""></div>
     <img class="decor-star" src="imagens/estrela_sm.png" alt="" style="top:73mm; right:55mm; width:36px; height:36px;">
   </div>
-  <div class="page-num">11 · Resultados</div>
+  <div class="page-num">12 · Resultados</div>
 </section>
 
 <!-- ============================================================ -->
@@ -710,7 +808,7 @@ p{ margin:0; }
     <div class="floating-img"><img src="imagens/fases_implementacao_ilhas.png" alt="Fases de implementação do Orbi Maker representadas como ilhas: equipe, kit, montagem e celebração"></div>
     <p class="phases-caption">Diagnóstico, entrega dos kits, formação dos professores e aplicação em sala culminam na <b>Orbi Maker Expo</b> — a mostra de projetos que fecha o ciclo e envolve toda a comunidade escolar.</p>
   </div>
-  <div class="page-num">12 · Como funciona</div>
+  <div class="page-num">13 · Como funciona</div>
 </section>
 
 <!-- ============================================================ -->
@@ -728,11 +826,50 @@ p{ margin:0; }
       <div class="p-item"><div class="t">Premium</div><div class="d">Formação + kits + acompanhamento contínuo + Orbi Maker Expo.</div><div class="tag">Experiência total</div></div>
     </div>
   </div>
-  <div class="page-num">13 · Planos comerciais</div>
+  <div class="page-num">14 · Planos comerciais</div>
 </section>
 
 <!-- ============================================================ -->
-<!-- PAGE 14 — CONTATO -->
+<!-- PAGE 15 — DO INVESTIMENTO À EXPERIÊNCIA -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">O caminho do investimento</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2); text-align:center;">Do investimento à <span class="em">experiência do aluno</span>.</h2>
+
+  <div class="flow-hero">
+    <div class="flow-chain">
+      <div class="flow-step s1">
+        <div class="flow-label">Secretaria</div>
+        <div class="flow-desc">investe na solução</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-step s2">
+        <div class="flow-label">Orbi Maker</div>
+        <div class="flow-desc">forma + metodologia + kits + acompanhamento</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-step s3">
+        <div class="flow-label">Professor</div>
+        <div class="flow-desc">ganha confiança e ferramentas</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-step s4">
+        <div class="flow-label">Sala de Aula</div>
+        <div class="flow-desc">missões + projetos + colaboração</div>
+      </div>
+      <div class="flow-arrow"></div>
+      <div class="flow-step s5">
+        <div class="flow-label">Aluno</div>
+        <div class="flow-desc">cria + programa + resolve problemas</div>
+      </div>
+    </div>
+    <div class="flow-end">APRENDIZAGEM</div>
+  </div>
+  <div class="page-num">15 · Do investimento à experiência</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 16 — CONTATO -->
 <!-- ============================================================ -->
 <section class="page">
   <div class="kicker">Vamos conversar</div>
