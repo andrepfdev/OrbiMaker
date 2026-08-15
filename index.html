@@ -272,19 +272,48 @@ p{ margin:0; }
 /* ==========================================================================
    PAGE 10 — O QUE A ESCOLA RECEBE
    ========================================================================== */
-.receive-body{ flex:1; display:grid; grid-template-columns:1.1fr 0.9fr; gap:var(--sp-4); margin-top:var(--sp-3); align-items:center; }
-.receive-list{ display:flex; flex-direction:column; gap:16px; }
+.receive-body{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-4); margin-top:var(--sp-3); align-items:start; }
+.receive-list{ display:flex; flex-direction:column; gap:24px; }
 .receive-list .r-item{ display:flex; gap:14px; align-items:flex-start; }
 .receive-list h4{ font-size:16.5px; font-weight:700; color:var(--color-primary-dark); }
 .receive-list p{ font-size:14.5px; color:var(--text-muted); margin-top:3px; line-height:1.5; }
+.receive-body .floating-img{ align-self:end; }
 
 /* ==========================================================================
    PAGE 11 — RESULTADOS
    ========================================================================== */
-.results-body{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-4) 60px; margin-top:var(--sp-2); align-content:center; }
-.results-col{ display:flex; flex-direction:column; gap:20px; }
-.results-col h4{ font-size:20.5px; font-weight:800; color:var(--color-primary-dark); margin-bottom:4px; }
-.results-col .check-row{ font-size:17.5px; }
+.results-wrap{ flex:1; display:grid; grid-template-columns:1fr auto; gap:var(--sp-4); margin-top:var(--sp-3); align-items:center; }
+.results-body{ display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-3); }
+.results-col{ display:flex; flex-direction:column; gap:0; border-radius:18px; padding:26px 28px; position:relative; overflow:hidden; }
+.results-col::before{
+  content:''; position:absolute; inset:0; opacity:0.07; z-index:0;
+  background:radial-gradient(circle at 20% 30%, var(--color-purple) 0%, transparent 60%);
+}
+.results-col:nth-child(2)::before{
+  background:radial-gradient(circle at 80% 70%, var(--color-teal) 0%, transparent 60%);
+}
+.results-col:nth-child(1){ background:linear-gradient(135deg, #f5f0ff 0%, #ede7fb 100%); }
+.results-col:nth-child(2){ background:linear-gradient(135deg, #e6f9f5 0%, #d9f0eb 100%); }
+.results-col h4{
+  font-size:20.5px; font-weight:800; color:var(--color-primary-dark);
+  margin-bottom:14px; position:relative; z-index:1;
+}
+.results-col h4::after{
+  content:''; display:block; width:40px; height:3px; border-radius:2px;
+  background:var(--color-purple); margin-top:10px;
+}
+.results-col:nth-child(2) h4::after{ background:var(--color-teal); }
+.results-col .check-row{
+  font-size:16.5px; position:relative; z-index:1;
+  padding:12px 0; border-bottom:1px solid rgba(27,27,75,0.06);
+  display:flex; align-items:flex-start; gap:12px;
+}
+.results-col .check-row:last-child{ border-bottom:none; }
+.results-col .check-row svg{ flex-shrink:0; margin-top:2px; }
+.results-col .check-row svg circle{ fill:var(--color-purple); }
+.results-col:nth-child(2) .check-row svg circle{ fill:var(--color-teal); }
+.results-mascot{ position:relative; display:flex; align-items:center; justify-content:center; }
+.results-mascot img{ width:160px; height:auto; filter:drop-shadow(0 14px 24px rgba(27,27,75,0.15)); }
 
 /* ==========================================================================
    PAGE 12 — COMO FUNCIONA
@@ -297,11 +326,31 @@ p{ margin:0; }
    PAGE 13 — PLANOS
    ========================================================================== */
 .plans-hero{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-4); margin-top:var(--sp-2); }
-.plans-hero .floating-img{ width:92%; max-height:100mm; }
+.plans-hero .floating-img{ width:92%; max-height:90mm; }
 .plans-desc{ width:100%; display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-3); }
-.plans-desc .p-item{ text-align:center; padding:0 8px; }
-.plans-desc .p-item .t{ font-size:19px; font-weight:800; color:var(--color-primary-dark); }
-.plans-desc .p-item .d{ font-size:16.5px; color:var(--text-muted); margin-top:8px; line-height:1.5; }
+.plans-desc .p-item{
+  text-align:center; padding:24px 18px 28px; border-radius:18px;
+  background:#fff; border:2.5px dashed var(--color-yellow);
+  box-shadow:0 6px 20px rgba(27,27,75,0.06);
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.plans-desc .p-item:nth-child(2){
+  background:linear-gradient(145deg, #2d2d6b 0%, #1b1b4b 100%); border-color:var(--color-yellow);
+  box-shadow:0 8px 28px rgba(27,27,75,0.18);
+  transform:scale(1.04);
+}
+.plans-desc .p-item .t{
+  font-size:19px; font-weight:800; color:var(--color-primary-dark);
+  padding:5px 18px; border-radius:20px; background:var(--color-purple-light);
+}
+.plans-desc .p-item:nth-child(2) .t{ background:rgba(255,255,255,0.15); color:#fff; }
+.plans-desc .p-item .d{ font-size:16.5px; color:var(--text-muted); line-height:1.55; margin-top:4px; }
+.plans-desc .p-item:nth-child(2) .d{ color:rgba(255,255,255,0.8); }
+.plans-desc .p-item .tag{
+  font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px;
+  color:var(--color-teal); margin-top:6px;
+}
+.plans-desc .p-item:nth-child(2) .tag{ color:var(--color-yellow); }
 
 /* ==========================================================================
    PAGE 14 — CONTATO
@@ -615,7 +664,7 @@ p{ margin:0; }
       <div class="r-item"><div class="icon-badge" style="background:var(--color-primary-dark); width:36px; height:36px;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div><div><h4>Apoio e documentação</h4><p>Orientação contínua durante a implementação.</p></div></div>
     </div>
   </div>
-  <img class="decor-mascot" src="imagens/robo.png" alt="" style="position:absolute; bottom:15mm; right:30mm; width:70px;">
+  <img class="decor-mascot" src="imagens/robo.png" alt="" style="position:absolute; bottom:12mm; right:24mm; width:120px;">
   <div class="page-num">10 · O que a escola recebe</div>
 </section>
 
@@ -626,21 +675,23 @@ p{ margin:0; }
   <div class="kicker">Impacto</div>
   <h2 class="page-title" style="margin-top:var(--sp-2);">Resultados que se <span class="em">veem</span>.</h2>
 
-  <div class="results-body">
-    <div class="results-col">
-      <h4>Para o professor</h4>
-      <div class="check-row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Compreende fundamentos de Computação e utiliza microcontroladores em projetos reais.</div>
-      <div class="check-row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Interpreta sensores e atuadores para resolver problemas reais.</div>
-      <div class="check-row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Transforma projetos tecnológicos em experiências de aprendizagem.</div>
+  <div class="results-wrap">
+    <div class="results-body">
+      <div class="results-col">
+        <h4>Para o professor</h4>
+        <div class="check-row"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Compreende fundamentos de Computação e utiliza microcontroladores em projetos reais.</div>
+        <div class="check-row"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Interpreta sensores e atuadores para resolver problemas reais.</div>
+        <div class="check-row"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Transforma projetos tecnológicos em experiências de aprendizagem.</div>
+      </div>
+      <div class="results-col">
+        <h4>Para a escola</h4>
+        <div class="check-row"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Professores mais confiantes e aulas mais envolventes.</div>
+        <div class="check-row"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Alunos protagonistas, criativos e colaborativos.</div>
+        <div class="check-row"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Escola alinhada à BNCC Computação e pronta para o futuro.</div>
+      </div>
     </div>
-    <div class="results-col">
-      <h4>Para a escola</h4>
-      <div class="check-row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Professores mais confiantes e aulas mais envolventes.</div>
-      <div class="check-row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Alunos protagonistas, criativos e colaborativos.</div>
-      <div class="check-row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Escola alinhada à BNCC Computação e pronta para o futuro.</div>
-    </div>
+    <div class="results-mascot"><img src="imagens/telescopio.png" alt=""></div>
   </div>
-  <img class="decor-mascot" src="imagens/telescopio.png" alt="" style="position:absolute; bottom:14mm; right:22mm; width:170px;">
   <div class="page-num">11 · Resultados</div>
 </section>
 
@@ -668,9 +719,9 @@ p{ margin:0; }
   <div class="plans-hero">
     <div class="floating-img"><img src="imagens/planos_ilhas.png" alt="Planos Orbi Maker representados como ilhas crescentes: Essencial, Avançado e Premium"></div>
     <div class="plans-desc">
-      <div class="p-item"><div class="t">Essencial</div><div class="d">Formação introdutória + materiais digitais.</div></div>
-      <div class="p-item"><div class="t">Avançado</div><div class="d">Formação + kits + implantação pedagógica completa.</div></div>
-      <div class="p-item"><div class="t">Premium</div><div class="d">Formação + kits + acompanhamento contínuo + Orbi Maker Expo.</div></div>
+      <div class="p-item"><div class="t">Essencial</div><div class="d">Formação introdutória + materiais digitais.</div><div class="tag">Para começar</div></div>
+      <div class="p-item"><div class="t">Avançado</div><div class="d">Formação + kits + implantação pedagógica completa.</div><div class="tag">Mais popular</div></div>
+      <div class="p-item"><div class="t">Premium</div><div class="d">Formação + kits + acompanhamento contínuo + Orbi Maker Expo.</div><div class="tag">Experiência total</div></div>
     </div>
   </div>
   <div class="page-num">13 · Planos comerciais</div>
