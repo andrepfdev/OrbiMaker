@@ -1,0 +1,298 @@
+<script setup lang="ts">
+import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
+import { regioes, type Regiao } from '@/data/regioes'
+import IlhaHotspot from './IlhaHotspot.vue'
+
+const emit = defineEmits<{ (e: 'enter', regiao: Regiao): void }>()
+
+const activeIndex = ref(-1)
+const simpleMode = ref(false)
+const par = reactive({ x: 0, y: 0 })
+const stageEl = ref<HTMLElement | null>(null)
+
+let mqReduce: MediaQueryList | null = null
+let mqSmall: MediaQueryList | null = null
+
+function refreshMode() {
+  simpleMode.value = Boolean(mqReduce?.matches || mqSmall?.matches)
+}
+
+function onPointerMove(e: PointerEvent) {
+  if (simpleMode.value) return
+  const w = window.innerWidth
+  const h = window.innerHeight
+  par.x = (e.clientX / w - 0.5) * 2
+  par.y = (e.clientY / h - 0.5) * 2
+}
+
+function onPointerLeave() {
+  par.x = 0
+  par.y = 0
+}
+
+function focusHotspot(i: number) {
+  const total = regioes.length
+  activeIndex.value = ((i % total) + total) % total
+  const btns = stageEl.value?.querySelectorAll<HTMLButtonElement>('.ilha-hotspot')
+  btns?.[activeIndex.value]?.focus()
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (simpleMode.value) return
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+    e.preventDefault()
+    focusHotspot(activeIndex.value < 0 ? 0 : activeIndex.value + 1)
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault()
+    focusHotspot(activeIndex.value < 0 ? 0 : activeIndex.value - 1)
+  }
+}
+
+onMounted(() => {
+  mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+  mqSmall = window.matchMedia('(max-width: 640px)')
+  mqReduce.addEventListener('change', refreshMode)
+  mqSmall.addEventListener('change', refreshMode)
+  refreshMode()
+  window.addEventListener('keydown', onKeydown)
+})
+
+onBeforeUnmount(() => {
+  mqReduce?.removeEventListener('change', refreshMode)
+  mqSmall?.removeEventListener('change', refreshMode)
+  window.removeEventListener('keydown', onKeydown)
+})
+</script>
+
+<template>
+  <!-- ================= Modo simples: grade de regiões ================= -->
+  <div v-if="simpleMode" class="orbis-grid">
+    <h1 class="orbis-grid__title">Explore o planeta <span>Orbis</span></h1>
+    <p class="orbis-grid__lead">Escolha uma região para começar a jornada Maker.</p>
+    <ul class="orbis-grid__list">
+      <li v-for="r in regioes" :key="r.slug">
+        <button
+          type="button"
+          class="orbis-card"
+          :style="{ '--c': r.corVar }"
+          @click="emit('enter', r)"
+        >
+          <span class="orbis-card__nome">{{ r.nome }}</span>
+          <span class="orbis-card__area">{{ r.area }}</span>
+          <span class="orbis-card__tag">{{ r.tagline }}</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ================= Mapa 2.5D ================= -->
+  <div
+    v-else
+    class="mundo"
+    :style="{ '--par-x': par.x, '--par-y': par.y }"
+    @pointermove="onPointerMove"
+    @pointerleave="onPointerLeave"
+  >
+    <div class="mundo__sky" aria-hidden="true" />
+    <div class="mundo__stars" aria-hidden="true" />
+
+    <div ref="stageEl" class="mundo__stage">
+      <div class="mundo__planet-wrap">
+        <img
+          class="mundo__planet"
+          src="/orbi/planeta_orbis.png"
+          alt="Planeta Orbis com suas oito regiões flutuantes"
+          draggable="false"
+        />
+        <IlhaHotspot
+          v-for="(r, i) in regioes"
+          :key="r.slug"
+          :regiao="r"
+          :index="i"
+          :active="i === activeIndex"
+          @select="emit('enter', $event)"
+        />
+      </div>
+
+      <img
+        class="mundo__mascote"
+        src="/orbi/robo.png"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+      />
+    </div>
+
+    <p class="mundo__hint">Passe o mouse pelas ilhas e clique para entrar · use as setas do teclado</p>
+  </div>
+</template>
+
+<style scoped>
+.mundo {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #bfe4ff 0%, #8ec9f5 45%, #6aa9e6 100%);
+}
+.dark .mundo {
+  background: linear-gradient(180deg, #10102e 0%, #171744 55%, #1e1e57 100%);
+}
+
+.mundo__sky,
+.mundo__stars {
+  position: absolute;
+  inset: -6%;
+  pointer-events: none;
+  will-change: transform;
+}
+.mundo__sky {
+  background:
+    radial-gradient(60% 40% at 20% 12%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(45% 35% at 82% 22%, rgba(255, 255, 255, 0.35), transparent 70%);
+  transform: translate3d(calc(var(--par-x) * -14px), calc(var(--par-y) * -14px), 0);
+}
+.mundo__stars {
+  background-image:
+    radial-gradient(2px 2px at 12% 30%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 68% 12%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 40% 70%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 85% 62%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 25% 85%, rgba(255, 255, 255, 0.8), transparent);
+  opacity: 0.5;
+  transform: translate3d(calc(var(--par-x) * -26px), calc(var(--par-y) * -26px), 0);
+}
+.dark .mundo__stars { opacity: 0.9; }
+
+.mundo__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+  transform: translate3d(calc(var(--par-x) * 10px), calc(var(--par-y) * 10px), 0);
+}
+
+.mundo__planet-wrap {
+  position: relative;
+  width: min(86vmin, 780px);
+  aspect-ratio: 889 / 878;
+  animation: planet-bob 9s ease-in-out infinite;
+}
+
+.mundo__planet {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 40px 60px rgba(20, 20, 70, 0.35));
+  user-select: none;
+}
+
+.mundo__mascote {
+  position: absolute;
+  right: clamp(12px, 8vw, 140px);
+  bottom: clamp(12px, 10vh, 120px);
+  width: clamp(80px, 12vw, 150px);
+  filter: drop-shadow(0 16px 26px rgba(20, 20, 70, 0.3));
+  animation: mascote-bob 5s ease-in-out infinite;
+  user-select: none;
+}
+
+.mundo__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 20, 60, 0.35);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+
+@keyframes planet-bob {
+  0%, 100% { transform: translateY(0) rotate(-0.4deg); }
+  50% { transform: translateY(-14px) rotate(0.4deg); }
+}
+@keyframes mascote-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mundo__planet-wrap,
+  .mundo__mascote { animation: none; }
+  .mundo__sky,
+  .mundo__stars,
+  .mundo__stage { transform: none; }
+}
+
+/* ---------------- modo simples ---------------- */
+.orbis-grid {
+  min-height: 100dvh;
+  padding: 92px 20px 56px;
+  background: linear-gradient(180deg, #bfe4ff, #6aa9e6);
+}
+.dark .orbis-grid { background: linear-gradient(180deg, #10102e, #1e1e57); }
+
+.orbis-grid__title {
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+  text-align: center;
+  margin: 4px 0;
+  text-shadow: 0 3px 14px rgba(20, 20, 60, 0.35);
+}
+.orbis-grid__title span { color: var(--orbi-yellow); }
+.orbis-grid__lead {
+  text-align: center;
+  color: #fff;
+  margin: 0 0 22px;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(20, 20, 60, 0.3);
+}
+.orbis-grid__list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 520px;
+  display: grid;
+  gap: 12px;
+}
+.orbis-card {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 0;
+  border-left: 6px solid var(--c);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 10px 24px rgba(20, 20, 60, 0.16);
+  cursor: pointer;
+}
+.orbis-card__nome {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--c);
+}
+.orbis-card__area {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted-foreground);
+}
+.orbis-card__tag {
+  font-size: 13.5px;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+</style>

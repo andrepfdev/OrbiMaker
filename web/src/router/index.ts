@@ -13,7 +13,13 @@ const router = createRouter({
   routes: [
     {
       path: '/',
+      component: () => import('@/views/MundoOrbisView.vue'),
+      meta: { title: 'Explore o planeta Orbis — Orbi Maker' },
+    },
+    {
+      path: '/portal',
       component: () => import('@/views/HomeView.vue'),
+      meta: { title: 'Orbi Maker' },
     },
     {
       path: '/login',

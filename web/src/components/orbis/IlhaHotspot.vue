@@ -1,0 +1,155 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import type { Regiao } from '@/data/regioes'
+
+const props = defineProps<{
+  regiao: Regiao
+  index: number
+  active?: boolean
+}>()
+
+const emit = defineEmits<{ (e: 'select', regiao: Regiao): void }>()
+
+const style = computed(() => ({
+  left: `${props.regiao.pos.x}%`,
+  top: `${props.regiao.pos.y}%`,
+  '--c': props.regiao.corVar,
+}))
+</script>
+
+<template>
+  <button
+    class="ilha-hotspot"
+    :class="{ 'is-active': active }"
+    :style="style"
+    type="button"
+    :aria-label="`Entrar em ${regiao.nome} — ${regiao.area}`"
+    @click="emit('select', regiao)"
+  >
+    <span class="ilha-hotspot__pulse" aria-hidden="true" />
+    <span class="ilha-hotspot__dot" aria-hidden="true" />
+    <span class="ilha-hotspot__label">
+      <span class="ilha-hotspot__nome">{{ regiao.nome }}</span>
+      <span class="ilha-hotspot__area">{{ regiao.area }}</span>
+      <span class="ilha-hotspot__tag">{{ regiao.tagline }}</span>
+    </span>
+  </button>
+</template>
+
+<style scoped>
+.ilha-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(64px, 12%, 128px);
+  aspect-ratio: 1;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  color: var(--c);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ilha-hotspot__dot {
+  position: absolute;
+  inset: 34%;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 85%, white);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--c) 40%, transparent),
+    0 6px 18px color-mix(in srgb, var(--c) 55%, transparent);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ilha-hotspot__pulse {
+  position: absolute;
+  inset: 20%;
+  border-radius: 999px;
+  border: 2px solid var(--c);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.ilha-hotspot:hover .ilha-hotspot__dot,
+.ilha-hotspot:focus-visible .ilha-hotspot__dot,
+.ilha-hotspot.is-active .ilha-hotspot__dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ilha-hotspot:hover .ilha-hotspot__pulse,
+.ilha-hotspot:focus-visible .ilha-hotspot__pulse {
+  opacity: 1;
+  animation: ilha-ping 1.4s ease-out infinite;
+}
+
+.ilha-hotspot:focus-visible {
+  outline: 3px solid var(--c);
+  outline-offset: 4px;
+}
+
+.ilha-hotspot__label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translate(-50%, 6px);
+  width: max-content;
+  max-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 12px 30px rgba(20, 20, 60, 0.22);
+  border: 2px solid var(--c);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-align: left;
+}
+
+.ilha-hotspot:hover .ilha-hotspot__label,
+.ilha-hotspot:focus-visible .ilha-hotspot__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ilha-hotspot__nome {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--c);
+  line-height: 1.1;
+}
+
+.ilha-hotspot__area {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted-foreground);
+}
+
+.ilha-hotspot__tag {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--card-foreground);
+  margin-top: 2px;
+}
+
+@keyframes ilha-ping {
+  from { transform: scale(0.7); opacity: 0.9; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ilha-hotspot__pulse { animation: none !important; }
+  .ilha-hotspot__dot,
+  .ilha-hotspot__label { transition: none; }
+}
+</style>

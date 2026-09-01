@@ -6,9 +6,21 @@
 
 @theme inline {
     --font-sans:
-        'Inter', ui-sans-serif, system-ui, sans-serif,
+        'Nunito', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+    --font-display:
+        'Poppins', 'Nunito', ui-sans-serif, system-ui, sans-serif;
+
+    /* Cores das 8 regiões de Orbis (usadas pelos hotspots do mapa) */
+    --color-regiao-city: var(--regiao-city);
+    --color-regiao-water: var(--regiao-water);
+    --color-regiao-factory: var(--regiao-factory);
+    --color-regiao-station: var(--regiao-station);
+    --color-regiao-control: var(--regiao-control);
+    --color-regiao-home: var(--regiao-home);
+    --color-regiao-lab: var(--regiao-lab);
+    --color-regiao-farm: var(--regiao-farm);
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -36,48 +48,66 @@
 }
 
 :root {
-    --background: hsl(0 0% 100%);
-    --foreground: hsl(0 0% 3.9%);
-    --card: hsl(0 0% 100%);
-    --card-foreground: hsl(0 0% 3.9%);
-    --popover: hsl(0 0% 100%);
-    --popover-foreground: hsl(0 0% 3.9%);
-    --primary: hsl(0 0% 9%);
-    --primary-foreground: hsl(0 0% 98%);
-    --secondary: hsl(0 0% 92.1%);
-    --secondary-foreground: hsl(0 0% 9%);
-    --muted: hsl(0 0% 96.1%);
-    --muted-foreground: hsl(0 0% 45.1%);
-    --accent: hsl(0 0% 96.1%);
-    --accent-foreground: hsl(0 0% 9%);
-    --destructive: hsl(0 84.2% 60.2%);
-    --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(0 0% 92.8%);
-    --input: hsl(0 0% 89.8%);
-    --ring: hsl(0 0% 3.9%);
-    --radius: 0.5rem;
+    /* ---- Orbi Maker — marca ---- */
+    --orbi-purple: #6a42c2;
+    --orbi-purple-light: #f2effc;
+    --orbi-cyan: #00bcd4;
+    --orbi-navy: #1b1b4b;
+    --orbi-yellow: #ffc107;
+
+    /* ---- Cores das 8 regiões de Orbis ---- */
+    --regiao-city: #fbc02d;
+    --regiao-water: #03a9f4;
+    --regiao-factory: #ff9800;
+    --regiao-station: #00bcd4;
+    --regiao-control: #3f51b5;
+    --regiao-home: #e91e63;
+    --regiao-lab: #9c27b0;
+    --regiao-farm: #8bc34a;
+
+    /* ---- Tokens de UI (tema claro) ---- */
+    --background: #ffffff;
+    --foreground: #1b1b4b;
+    --card: #ffffff;
+    --card-foreground: #222542;
+    --popover: #ffffff;
+    --popover-foreground: #222542;
+    --primary: #6a42c2;
+    --primary-foreground: #ffffff;
+    --secondary: #f2effc;
+    --secondary-foreground: #4b2e8a;
+    --muted: #f4f6fc;
+    --muted-foreground: #5a607f;
+    --accent: #e6f9fb;
+    --accent-foreground: #0f5f6b;
+    --destructive: #e91e63;
+    --destructive-foreground: #ffffff;
+    --border: #eceef5;
+    --input: #e2e2ee;
+    --ring: #6a42c2;
+    --radius: 0.9rem;
 }
 
 .dark {
-    --background: hsl(0 0% 3.9%);
-    --foreground: hsl(0 0% 98%);
-    --card: hsl(0 0% 3.9%);
-    --card-foreground: hsl(0 0% 98%);
-    --popover: hsl(0 0% 3.9%);
-    --popover-foreground: hsl(0 0% 98%);
-    --primary: hsl(0 0% 98%);
-    --primary-foreground: hsl(0 0% 9%);
-    --secondary: hsl(0 0% 14.9%);
-    --secondary-foreground: hsl(0 0% 98%);
-    --muted: hsl(0 0% 16.08%);
-    --muted-foreground: hsl(0 0% 63.9%);
-    --accent: hsl(0 0% 14.9%);
-    --accent-foreground: hsl(0 0% 98%);
-    --destructive: hsl(0 84% 60%);
-    --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(0 0% 14.9%);
-    --input: hsl(0 0% 14.9%);
-    --ring: hsl(0 0% 83.1%);
+    --background: #14143a;
+    --foreground: #eef0ff;
+    --card: #1b1b4b;
+    --card-foreground: #eef0ff;
+    --popover: #1b1b4b;
+    --popover-foreground: #eef0ff;
+    --primary: #8f6ff0;
+    --primary-foreground: #14143a;
+    --secondary: #262663;
+    --secondary-foreground: #eef0ff;
+    --muted: #232357;
+    --muted-foreground: #a7a9d0;
+    --accent: #123f5c;
+    --accent-foreground: #d7f6ff;
+    --destructive: #ff5c8a;
+    --destructive-foreground: #14143a;
+    --border: #2d2d6b;
+    --input: #2d2d6b;
+    --ring: #8f6ff0;
 }
 
 @layer base {
@@ -95,7 +125,11 @@
 
     body {
         @apply bg-background text-foreground;
-        font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+        font-family: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    h1, h2, h3, h4, h5 {
+        font-family: 'Poppins', 'Nunito', ui-sans-serif, system-ui, sans-serif;
     }
 }
 
@@ -185,24 +219,24 @@ html.high-contrast svg {
     display: none;
 }
 
-/* PrimeVue Aura theme override — SEMED orange primary */
+/* PrimeVue Aura theme override — Orbi Maker roxo primário */
 :root {
-    --p-primary-color: #F48024;
-    --p-primary-hover-color: #DA6B0F;
-    --p-primary-active-color: #C4600D;
+    --p-primary-color: #6a42c2;
+    --p-primary-hover-color: #5a34ad;
+    --p-primary-active-color: #4b2e8a;
     --p-primary-contrast-color: #ffffff;
 }
 
-/* Force SEMED orange on PrimeVue primary buttons */
+/* Força o roxo Orbi Maker nos botões primários do PrimeVue */
 .p-button:not(.p-button-outlined):not(.p-button-text):not(.p-button-link):not([data-p-severity]):not(.p-button-secondary):not(.p-button-success):not(.p-button-info):not(.p-button-warn):not(.p-button-help):not(.p-button-danger) {
-    background: #F48024 !important;
-    border-color: #F48024 !important;
+    background: #6a42c2 !important;
+    border-color: #6a42c2 !important;
     color: #ffffff !important;
 }
 
 .p-button:not(.p-button-outlined):not(.p-button-text):not(.p-button-link):not([data-p-severity]):not(.p-button-secondary):not(.p-button-success):not(.p-button-info):not(.p-button-warn):not(.p-button-help):not(.p-button-danger):hover {
-    background: #DA6B0F !important;
-    border-color: #DA6B0F !important;
+    background: #5a34ad !important;
+    border-color: #5a34ad !important;
 }
 
 /* Select de escola — evita que nomes muito longos estourem a largura do painel de opções */
@@ -224,4 +258,14 @@ html.high-contrast svg {
         right: 0.75rem !important;
         left: 0.75rem !important;
     }
+}
+
+/* Preferência manual "Reduzir animações" (HUD do mundo de Orbis) */
+html.reduzir-animacoes *,
+html.reduzir-animacoes *::before,
+html.reduzir-animacoes *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
 }
