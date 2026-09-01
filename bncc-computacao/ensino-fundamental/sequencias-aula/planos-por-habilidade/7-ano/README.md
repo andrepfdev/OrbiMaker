@@ -1,0 +1,17 @@
+# 7º ano — planos de aula por habilidade
+
+Ensino Fundamental (anos finais). 11 habilidades, 4 planos avulsos cada (**44 planos**).
+
+| Código | Eixo | Habilidade | Planos |
+|---|---|---|---|
+| [EF07CO01](./EF07CO01/README.md) | Pensamento Computacional | Criar soluções de problemas para os quais seja adequado o uso de registros e matrizes… | [1](./EF07CO01/01-desplugada.md) · [2](./EF07CO01/02-plugada.md) · [3](./EF07CO01/03-projeto-interdisciplinar.md) · [4](./EF07CO01/04-analise-e-depuracao.md) |
+| [EF07CO02](./EF07CO02/README.md) | Pensamento Computacional | Analisar programas para detectar e remover erros, ampliando a confiança na sua correção. | [1](./EF07CO02/01-desplugada.md) · [2](./EF07CO02/02-plugada.md) · [3](./EF07CO02/03-projeto-interdisciplinar.md) · [4](./EF07CO02/04-analise-e-depuracao.md) |
+| [EF07CO03](./EF07CO03/README.md) | Pensamento Computacional | Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de… | [1](./EF07CO03/01-desplugada.md) · [2](./EF07CO03/02-plugada.md) · [3](./EF07CO03/03-projeto-interdisciplinar.md) · [4](./EF07CO03/04-analise-e-depuracao.md) |
+| [EF07CO04](./EF07CO04/README.md) | Pensamento Computacional | Explorar propriedades básicas de grafos. | [1](./EF07CO04/01-desplugada.md) · [2](./EF07CO04/02-plugada.md) · [3](./EF07CO04/03-projeto-interdisciplinar.md) · [4](./EF07CO04/04-analise-e-depuracao.md) |
+| [EF07CO05](./EF07CO05/README.md) | Pensamento Computacional | Criar algoritmos fazendo uso da decomposição e do reúso no processo de solução de forma… | [1](./EF07CO05/01-desplugada.md) · [2](./EF07CO05/02-plugada.md) · [3](./EF07CO05/03-projeto-interdisciplinar.md) · [4](./EF07CO05/04-analise-e-depuracao.md) |
+| [EF07CO06](./EF07CO06/README.md) | Mundo Digital | Compreender o papel de protocolos para a transmissão de dados. | [1](./EF07CO06/01-desplugada.md) · [2](./EF07CO06/02-plugada.md) · [3](./EF07CO06/03-projeto-interdisciplinar.md) · [4](./EF07CO06/04-analise-e-depuracao.md) |
+| [EF07CO07](./EF07CO07/README.md) | Mundo Digital | Identificar problemas de segurança cibernética e experimentar formas de proteção. | [1](./EF07CO07/01-desplugada.md) · [2](./EF07CO07/02-plugada.md) · [3](./EF07CO07/03-projeto-interdisciplinar.md) · [4](./EF07CO07/04-analise-e-depuracao.md) |
+| [EF07CO08](./EF07CO08/README.md) | Cultura Digital | Demonstrar empatia sobre opiniões divergentes na web. | [1](./EF07CO08/01-desplugada.md) · [2](./EF07CO08/02-plugada.md) · [3](./EF07CO08/03-projeto-interdisciplinar.md) · [4](./EF07CO08/04-analise-critica.md) |
+| [EF07CO09](./EF07CO09/README.md) | Cultura Digital | Reconhecer e debater sobre cyberbullying. | [1](./EF07CO09/01-desplugada.md) · [2](./EF07CO09/02-plugada.md) · [3](./EF07CO09/03-projeto-interdisciplinar.md) · [4](./EF07CO09/04-analise-critica.md) |
+| [EF07CO10](./EF07CO10/README.md) | Cultura Digital | Identificar os impactos ambientais do descarte de peças de computadores e eletrônicos,… | [1](./EF07CO10/01-desplugada.md) · [2](./EF07CO10/02-plugada.md) · [3](./EF07CO10/03-projeto-interdisciplinar.md) · [4](./EF07CO10/04-analise-critica.md) |
+| [EF07CO11](./EF07CO11/README.md) | Cultura Digital | Criar, documentar e publicar, de forma individual ou colaborativa, produtos (vídeos,… | [1](./EF07CO11/01-desplugada.md) · [2](./EF07CO11/02-plugada.md) · [3](./EF07CO11/03-projeto-interdisciplinar.md) · [4](./EF07CO11/04-analise-critica.md) |

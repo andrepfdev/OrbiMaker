@@ -1,0 +1,16 @@
+# 6º ano — planos de aula por habilidade
+
+Ensino Fundamental (anos finais). 10 habilidades, 4 planos avulsos cada (**40 planos**).
+
+| Código | Eixo | Habilidade | Planos |
+|---|---|---|---|
+| [EF06CO01](./EF06CO01/README.md) | Pensamento Computacional | Classificar informações, agrupando-as em coleções (conjuntos) e associando cada coleção a… | [1](./EF06CO01/01-desplugada.md) · [2](./EF06CO01/02-plugada.md) · [3](./EF06CO01/03-projeto-interdisciplinar.md) · [4](./EF06CO01/04-analise-e-depuracao.md) |
+| [EF06CO02](./EF06CO02/README.md) | Pensamento Computacional | Elaborar algoritmos que envolvam instruções sequenciais, de repetição e de seleção usando… | [1](./EF06CO02/01-desplugada.md) · [2](./EF06CO02/02-plugada.md) · [3](./EF06CO02/03-projeto-interdisciplinar.md) · [4](./EF06CO02/04-analise-e-depuracao.md) |
+| [EF06CO03](./EF06CO03/README.md) | Pensamento Computacional | Descrever com precisão a solução de um problema, construindo o programa que implementa a… | [1](./EF06CO03/01-desplugada.md) · [2](./EF06CO03/02-plugada.md) · [3](./EF06CO03/03-projeto-interdisciplinar.md) · [4](./EF06CO03/04-analise-e-depuracao.md) |
+| [EF06CO04](./EF06CO04/README.md) | Pensamento Computacional | Construir soluções de problemas usando a técnica de decomposição e automatizar tais… | [1](./EF06CO04/01-desplugada.md) · [2](./EF06CO04/02-plugada.md) · [3](./EF06CO04/03-projeto-interdisciplinar.md) · [4](./EF06CO04/04-analise-e-depuracao.md) |
+| [EF06CO05](./EF06CO05/README.md) | Pensamento Computacional | Identificar os recursos ou insumos necessários (entradas) para a resolução de problemas,… | [1](./EF06CO05/01-desplugada.md) · [2](./EF06CO05/02-plugada.md) · [3](./EF06CO05/03-projeto-interdisciplinar.md) · [4](./EF06CO05/04-analise-e-depuracao.md) |
+| [EF06CO06](./EF06CO06/README.md) | Pensamento Computacional | Comparar diferentes casos particulares (instâncias) de um mesmo problema, identificando… | [1](./EF06CO06/01-desplugada.md) · [2](./EF06CO06/02-plugada.md) · [3](./EF06CO06/03-projeto-interdisciplinar.md) · [4](./EF06CO06/04-analise-e-depuracao.md) |
+| [EF06CO07](./EF06CO07/README.md) | Mundo Digital | Entender o processo de transmissão de dados, como a informação é quebrada em pedaços,… | [1](./EF06CO07/01-desplugada.md) · [2](./EF06CO07/02-plugada.md) · [3](./EF06CO07/03-projeto-interdisciplinar.md) · [4](./EF06CO07/04-analise-e-depuracao.md) |
+| [EF06CO08](./EF06CO08/README.md) | Mundo Digital | Compreender e utilizar diferentes formas de armazenar, manipular, compactar e recuperar… | [1](./EF06CO08/01-desplugada.md) · [2](./EF06CO08/02-plugada.md) · [3](./EF06CO08/03-projeto-interdisciplinar.md) · [4](./EF06CO08/04-analise-e-depuracao.md) |
+| [EF06CO09](./EF06CO09/README.md) | Cultura Digital | Apresentar conduta e linguagem apropriadas ao se comunicar em ambiente digital,… | [1](./EF06CO09/01-desplugada.md) · [2](./EF06CO09/02-plugada.md) · [3](./EF06CO09/03-projeto-interdisciplinar.md) · [4](./EF06CO09/04-analise-critica.md) |
+| [EF06CO10](./EF06CO10/README.md) | Cultura Digital | Analisar o consumo de tecnologia na sociedade, compreendendo criticamente o caminho da… | [1](./EF06CO10/01-desplugada.md) · [2](./EF06CO10/02-plugada.md) · [3](./EF06CO10/03-projeto-interdisciplinar.md) · [4](./EF06CO10/04-analise-critica.md) |

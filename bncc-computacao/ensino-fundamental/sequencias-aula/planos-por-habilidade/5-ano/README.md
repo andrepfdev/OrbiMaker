@@ -1,0 +1,17 @@
+# 5º ano — planos de aula por habilidade
+
+Ensino Fundamental (anos iniciais). 11 habilidades, 4 planos avulsos cada (**44 planos**).
+
+| Código | Eixo | Habilidade | Planos |
+|---|---|---|---|
+| [EF05CO01](./EF05CO01/README.md) | Pensamento Computacional | Reconhecer objetos do mundo real e/ou digital que podem ser representados através de… | [1](./EF05CO01/01-desplugada.md) · [2](./EF05CO01/02-plugada.md) · [3](./EF05CO01/03-projeto-interdisciplinar.md) · [4](./EF05CO01/04-analise-e-depuracao.md) |
+| [EF05CO02](./EF05CO02/README.md) | Pensamento Computacional | Reconhecer objetos do mundo real e digital que podem ser representados através de grafos… | [1](./EF05CO02/01-desplugada.md) · [2](./EF05CO02/02-plugada.md) · [3](./EF05CO02/03-projeto-interdisciplinar.md) · [4](./EF05CO02/04-analise-e-depuracao.md) |
+| [EF05CO03](./EF05CO03/README.md) | Pensamento Computacional | Realizar operações de negação, conjunção e disjunção sobre sentenças lógicas e valores… | [1](./EF05CO03/01-desplugada.md) · [2](./EF05CO03/02-plugada.md) · [3](./EF05CO03/03-projeto-interdisciplinar.md) · [4](./EF05CO03/04-analise-e-depuracao.md) |
+| [EF05CO04](./EF05CO04/README.md) | Pensamento Computacional | Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, que… | [1](./EF05CO04/01-desplugada.md) · [2](./EF05CO04/02-plugada.md) · [3](./EF05CO04/03-projeto-interdisciplinar.md) · [4](./EF05CO04/04-analise-e-depuracao.md) |
+| [EF05CO05](./EF05CO05/README.md) | Pensamento Computacional | Identificar os componentes principais de um computador (dispositivos de entrada/saída,… | [1](./EF05CO05/01-desplugada.md) · [2](./EF05CO05/02-plugada.md) · [3](./EF05CO05/03-projeto-interdisciplinar.md) · [4](./EF05CO05/04-analise-e-depuracao.md) |
+| [EF05CO06](./EF05CO06/README.md) | Mundo Digital | Reconhecer que os dados podem ser armazenados em um dispositivo local ou remoto. | [1](./EF05CO06/01-desplugada.md) · [2](./EF05CO06/02-plugada.md) · [3](./EF05CO06/03-projeto-interdisciplinar.md) · [4](./EF05CO06/04-analise-e-depuracao.md) |
+| [EF05CO07](./EF05CO07/README.md) | Mundo Digital | Reconhecer a necessidade de um sistema operacional para a execução de programas e… | [1](./EF05CO07/01-desplugada.md) · [2](./EF05CO07/02-plugada.md) · [3](./EF05CO07/03-projeto-interdisciplinar.md) · [4](./EF05CO07/04-analise-e-depuracao.md) |
+| [EF05CO08](./EF05CO08/README.md) | Cultura Digital | Acessar as informações na Internet de forma crítica para distinguir os conteúdos… | [1](./EF05CO08/01-desplugada.md) · [2](./EF05CO08/02-plugada.md) · [3](./EF05CO08/03-projeto-interdisciplinar.md) · [4](./EF05CO08/04-analise-critica.md) |
+| [EF05CO09](./EF05CO09/README.md) | Cultura Digital | Usar informações considerando aplicações e limites dos direitos autorais em diferentes… | [1](./EF05CO09/01-desplugada.md) · [2](./EF05CO09/02-plugada.md) · [3](./EF05CO09/03-projeto-interdisciplinar.md) · [4](./EF05CO09/04-analise-critica.md) |
+| [EF05CO10](./EF05CO10/README.md) | Cultura Digital | Expressar-se crítica e criativamente na compreensão das mudanças tecnológicas no mundo do… | [1](./EF05CO10/01-desplugada.md) · [2](./EF05CO10/02-plugada.md) · [3](./EF05CO10/03-projeto-interdisciplinar.md) · [4](./EF05CO10/04-analise-critica.md) |
+| [EF05CO11](./EF05CO11/README.md) | Cultura Digital | Identificar a adequação de diferentes tecnologias computacionais na resolução de… | [1](./EF05CO11/01-desplugada.md) · [2](./EF05CO11/02-plugada.md) · [3](./EF05CO11/03-projeto-interdisciplinar.md) · [4](./EF05CO11/04-analise-critica.md) |

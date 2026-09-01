@@ -1,0 +1,17 @@
+# 8º ano — planos de aula por habilidade
+
+Ensino Fundamental (anos finais). 11 habilidades, 4 planos avulsos cada (**44 planos**).
+
+| Código | Eixo | Habilidade | Planos |
+|---|---|---|---|
+| [EF08CO01](./EF08CO01/README.md) | Pensamento Computacional | Construir soluções de problemas usando a técnica de recursão e automatizar tais soluções… | [1](./EF08CO01/01-desplugada.md) · [2](./EF08CO01/02-plugada.md) · [3](./EF08CO01/03-projeto-interdisciplinar.md) · [4](./EF08CO01/04-analise-e-depuracao.md) |
+| [EF08CO02](./EF08CO02/README.md) | Pensamento Computacional | Criar soluções de problemas para os quais seja adequado o uso de listas para descrever… | [1](./EF08CO02/01-desplugada.md) · [2](./EF08CO02/02-plugada.md) · [3](./EF08CO02/03-projeto-interdisciplinar.md) · [4](./EF08CO02/04-analise-e-depuracao.md) |
+| [EF08CO03](./EF08CO03/README.md) | Pensamento Computacional | Utilizar algoritmos clássicos de manipulação sobre listas. | [1](./EF08CO03/01-desplugada.md) · [2](./EF08CO03/02-plugada.md) · [3](./EF08CO03/03-projeto-interdisciplinar.md) · [4](./EF08CO03/04-analise-e-depuracao.md) |
+| [EF08CO04](./EF08CO04/README.md) | Pensamento Computacional | Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de… | [1](./EF08CO04/01-desplugada.md) · [2](./EF08CO04/02-plugada.md) · [3](./EF08CO04/03-projeto-interdisciplinar.md) · [4](./EF08CO04/04-analise-e-depuracao.md) |
+| [EF08CO05](./EF08CO05/README.md) | Mundo Digital | Compreender os conceitos de paralelismo, concorrência e armazenamento/ processamento… | [1](./EF08CO05/01-desplugada.md) · [2](./EF08CO05/02-plugada.md) · [3](./EF08CO05/03-projeto-interdisciplinar.md) · [4](./EF08CO05/04-analise-e-depuracao.md) |
+| [EF08CO06](./EF08CO06/README.md) | Mundo Digital | Entender como é a estrutura e funcionamento da internet. | [1](./EF08CO06/01-desplugada.md) · [2](./EF08CO06/02-plugada.md) · [3](./EF08CO06/03-projeto-interdisciplinar.md) · [4](./EF08CO06/04-analise-e-depuracao.md) |
+| [EF08CO07](./EF08CO07/README.md) | Cultura Digital | Compartilhar informações por meio de redes sociais, compreendendo a sua dinâmica de… | [1](./EF08CO07/01-desplugada.md) · [2](./EF08CO07/02-plugada.md) · [3](./EF08CO07/03-projeto-interdisciplinar.md) · [4](./EF08CO07/04-analise-critica.md) |
+| [EF08CO08](./EF08CO08/README.md) | Cultura Digital | Distinguir os tipos de dados pessoais que são solicitados em espaços digitais e os riscos… | [1](./EF08CO08/01-desplugada.md) · [2](./EF08CO08/02-plugada.md) · [3](./EF08CO08/03-projeto-interdisciplinar.md) · [4](./EF08CO08/04-analise-critica.md) |
+| [EF08CO09](./EF08CO09/README.md) | Cultura Digital | Analisar criticamente as políticas de termos de uso das redes sociais e demais… | [1](./EF08CO09/01-desplugada.md) · [2](./EF08CO09/02-plugada.md) · [3](./EF08CO09/03-projeto-interdisciplinar.md) · [4](./EF08CO09/04-analise-critica.md) |
+| [EF08CO10](./EF08CO10/README.md) | Cultura Digital | Discutir questões sobre segurança e privacidade relacionadas ao uso dos ambientes… | [1](./EF08CO10/01-desplugada.md) · [2](./EF08CO10/02-plugada.md) · [3](./EF08CO10/03-projeto-interdisciplinar.md) · [4](./EF08CO10/04-analise-critica.md) |
+| [EF08CO11](./EF08CO11/README.md) | Cultura Digital | Avaliar a precisão, relevância, adequação, abrangência e vieses que ocorrem em fontes de… | [1](./EF08CO11/01-desplugada.md) · [2](./EF08CO11/02-plugada.md) · [3](./EF08CO11/03-projeto-interdisciplinar.md) · [4](./EF08CO11/04-analise-critica.md) |

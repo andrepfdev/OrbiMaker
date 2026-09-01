@@ -1,0 +1,16 @@
+# 9º ano — planos de aula por habilidade
+
+Ensino Fundamental (anos finais). 10 habilidades, 4 planos avulsos cada (**40 planos**).
+
+| Código | Eixo | Habilidade | Planos |
+|---|---|---|---|
+| [EF09CO01](./EF09CO01/README.md) | Pensamento Computacional | Criar soluções de problemas para os quais seja adequado o uso de árvores e grafos para… | [1](./EF09CO01/01-desplugada.md) · [2](./EF09CO01/02-plugada.md) · [3](./EF09CO01/03-projeto-interdisciplinar.md) · [4](./EF09CO01/04-analise-e-depuracao.md) |
+| [EF09CO02](./EF09CO02/README.md) | Pensamento Computacional | Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de… | [1](./EF09CO02/01-desplugada.md) · [2](./EF09CO02/02-plugada.md) · [3](./EF09CO02/03-projeto-interdisciplinar.md) · [4](./EF09CO02/04-analise-e-depuracao.md) |
+| [EF09CO03](./EF09CO03/README.md) | Pensamento Computacional | Usar autômatos para descrever comportamentos de forma abstrata automatizando-os através… | [1](./EF09CO03/01-desplugada.md) · [2](./EF09CO03/02-plugada.md) · [3](./EF09CO03/03-projeto-interdisciplinar.md) · [4](./EF09CO03/04-analise-e-depuracao.md) |
+| [EF09CO04](./EF09CO04/README.md) | Mundo Digital | Compreender o funcionamento de malwares e outros ataques cibernéticos. | [1](./EF09CO04/01-desplugada.md) · [2](./EF09CO04/02-plugada.md) · [3](./EF09CO04/03-projeto-interdisciplinar.md) · [4](./EF09CO04/04-analise-e-depuracao.md) |
+| [EF09CO05](./EF09CO05/README.md) | Mundo Digital | Analisar técnicas de criptografia para armazenamento e transmissão de dados. | [1](./EF09CO05/01-desplugada.md) · [2](./EF09CO05/02-plugada.md) · [3](./EF09CO05/03-projeto-interdisciplinar.md) · [4](./EF09CO05/04-analise-e-depuracao.md) |
+| [EF09CO06](./EF09CO06/README.md) | Mundo Digital | Analisar problemas sociais de sua cidade e estado a partir de ambientes digitais,… | [1](./EF09CO06/01-desplugada.md) · [2](./EF09CO06/02-plugada.md) · [3](./EF09CO06/03-projeto-interdisciplinar.md) · [4](./EF09CO06/04-analise-e-depuracao.md) |
+| [EF09CO07](./EF09CO07/README.md) | Cultura Digital | Avaliar aplicações e implicações políticas, socioambientais e culturais das tecnologias… | [1](./EF09CO07/01-desplugada.md) · [2](./EF09CO07/02-plugada.md) · [3](./EF09CO07/03-projeto-interdisciplinar.md) · [4](./EF09CO07/04-analise-critica.md) |
+| [EF09CO08](./EF09CO08/README.md) | Cultura Digital | Discutir como a distribuição desigual de recursos de computação em uma economia global… | [1](./EF09CO08/01-desplugada.md) · [2](./EF09CO08/02-plugada.md) · [3](./EF09CO08/03-projeto-interdisciplinar.md) · [4](./EF09CO08/04-analise-critica.md) |
+| [EF09CO09](./EF09CO09/README.md) | Cultura Digital | Criar ou utilizar conteúdo em meio digital, compreendendo questões éticas relacionadas a… | [1](./EF09CO09/01-desplugada.md) · [2](./EF09CO09/02-plugada.md) · [3](./EF09CO09/03-projeto-interdisciplinar.md) · [4](./EF09CO09/04-analise-critica.md) |
+| [EF09CO10](./EF09CO10/README.md) | Cultura Digital | Avaliar a veracidade, credibilidade e relevância da informação em seus diferentes… | [1](./EF09CO10/01-desplugada.md) · [2](./EF09CO10/02-plugada.md) · [3](./EF09CO10/03-projeto-interdisciplinar.md) · [4](./EF09CO10/04-analise-critica.md) |

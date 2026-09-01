@@ -33,3 +33,8 @@ Habilidades de Computação da BNCC para o **Ensino Fundamental** (1º ao 9º an
 | [8-ano/](./8-ano/README.md) | 8º Ano — Ensino Fundamental — 11 habilidades |
 | [9-ano/](./9-ano/README.md) | 9º Ano — Ensino Fundamental — 10 habilidades |
 | [por-etapa-6-ao-9-ano/](./por-etapa-6-ao-9-ano/README.md) | 6º ao 9º Ano — Síntese por Etapa — 12 habilidades |
+
+## Planos e sequências de aula
+
+- [Sequências de aula — Ensino Fundamental](./sequencias-aula/README.md) — orientações gerais, modelo de plano, 7 sequências temáticas (anos iniciais e finais) e curadoria de recursos gratuitos.
+- [Acervo de planos por habilidade](./sequencias-aula/planos-por-habilidade/README.md) — **4 planos de aula avulsos para cada uma das 83 habilidades** do 1º ao 9º ano (332 planos), para consulta e download por código BNCC. Robótica com **Arduino** (com simulador gratuito) entra como recurso plugado a partir do 6º ano.

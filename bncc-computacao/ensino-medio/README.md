@@ -46,3 +46,8 @@ Habilidades de Computação da BNCC para **Ensino Médio**, extraídas do comple
 | [EM13CO24](./EM13CO24.md) | — | Agir pessoal e coletivamente com respeit | Identificar e reconhecer como as redes sociais e artefatos computacionais em geral interferem na saúde física … |
 | [EM13CO25](./EM13CO25.md) | — | Agir pessoal e coletivamente com respeit | Dialogar em ambientes virtuais com segurança e respeito às diferenças culturais e pessoais, reconhecendo e den… |
 | [EM13CO26](./EM13CO26.md) | — | Agir pessoal e coletivamente com respeit | Aplicar os conceitos e pressupostos do direito digital em sua conduta e experiências com o cotidiano da cultur… |
+
+## Planos e sequências de aula
+
+- [Sequências de aula — Ensino Médio](./sequencias-aula/README.md) — orientações gerais, modelo de plano, 5 sequências temáticas e curadoria de recursos gratuitos.
+- [Acervo de planos por habilidade](./sequencias-aula/planos-por-habilidade/README.md) — **4 planos de aula avulsos para cada uma das 26 habilidades** EM13CO01–EM13CO26 (104 planos). Recurso plugado inclui Python, App Inventor e robótica com **Arduino/IoT** (Tinkercad Circuits, Wokwi).
