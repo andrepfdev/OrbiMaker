@@ -25,3 +25,7 @@ Habilidades de Computação da BNCC para **Educação Infantil**, extraídas do 
 | [EI03CO09](./EI03CO09.md) | MUNDO DIGITAL |  | Identificar dispositivos computacionais e as diferentes formas de interação. |
 | [EI03CO10](./EI03CO10.md) | CULTURA DIGITAL |  | Utilizar tecnologia digital de maneira segura, consciente e respeitosa. |
 | [EI03CO11](./EI03CO11.md) | CULTURA DIGITAL |  | Adotar hábitos saudáveis de uso de artefatos computacionais, seguindo recomendações de órgãos de saúde compete… |
+
+## Planos e sequências de aula
+
+- [Sequências de aula para Educação Infantil](./sequencias-aula/README.md) — propostas prontas em Markdown, com recursos gratuitos e links de apoio.
