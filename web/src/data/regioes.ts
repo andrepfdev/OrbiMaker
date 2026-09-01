@@ -36,7 +36,7 @@ export const regioes: Regiao[] = [
     cor: 'water',
     corVar: 'var(--regiao-water)',
     tagline: 'As comportas travaram. Faça a água voltar a correr.',
-    pos: { x: 67, y: 14 },
+    pos: { x: 66, y: 16 },
     destino: '/ava/trilhas?regiao=orbiwater',
   },
   {
@@ -56,7 +56,7 @@ export const regioes: Regiao[] = [
     cor: 'control',
     corVar: 'var(--regiao-control)',
     tagline: 'O centro de comando perdeu a lógica. Reprograme o núcleo.',
-    pos: { x: 56, y: 44 },
+    pos: { x: 57, y: 40 },
     destino: '/ava/trilhas?regiao=orbicontrol',
   },
   {
@@ -66,7 +66,7 @@ export const regioes: Regiao[] = [
     cor: 'lab',
     corVar: 'var(--regiao-lab)',
     tagline: 'Os experimentos falharam. Teste, erre e descubra.',
-    pos: { x: 30, y: 50 },
+    pos: { x: 35, y: 44 },
     destino: '/ava/trilhas?regiao=orbilab',
   },
   {
@@ -76,7 +76,7 @@ export const regioes: Regiao[] = [
     cor: 'station',
     corVar: 'var(--regiao-station)',
     tagline: 'As rotas se perderam. Coloque Orbis em movimento.',
-    pos: { x: 74, y: 66 },
+    pos: { x: 75, y: 70 },
     destino: '/ava/trilhas?regiao=orbistation',
   },
   {
