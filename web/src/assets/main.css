@@ -1,0 +1,227 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant high-contrast (:is(html.high-contrast) &);
+
+@theme inline {
+    --font-sans:
+        'Inter', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+}
+
+:root {
+    --background: hsl(0 0% 100%);
+    --foreground: hsl(0 0% 3.9%);
+    --card: hsl(0 0% 100%);
+    --card-foreground: hsl(0 0% 3.9%);
+    --popover: hsl(0 0% 100%);
+    --popover-foreground: hsl(0 0% 3.9%);
+    --primary: hsl(0 0% 9%);
+    --primary-foreground: hsl(0 0% 98%);
+    --secondary: hsl(0 0% 92.1%);
+    --secondary-foreground: hsl(0 0% 9%);
+    --muted: hsl(0 0% 96.1%);
+    --muted-foreground: hsl(0 0% 45.1%);
+    --accent: hsl(0 0% 96.1%);
+    --accent-foreground: hsl(0 0% 9%);
+    --destructive: hsl(0 84.2% 60.2%);
+    --destructive-foreground: hsl(0 0% 98%);
+    --border: hsl(0 0% 92.8%);
+    --input: hsl(0 0% 89.8%);
+    --ring: hsl(0 0% 3.9%);
+    --radius: 0.5rem;
+}
+
+.dark {
+    --background: hsl(0 0% 3.9%);
+    --foreground: hsl(0 0% 98%);
+    --card: hsl(0 0% 3.9%);
+    --card-foreground: hsl(0 0% 98%);
+    --popover: hsl(0 0% 3.9%);
+    --popover-foreground: hsl(0 0% 98%);
+    --primary: hsl(0 0% 98%);
+    --primary-foreground: hsl(0 0% 9%);
+    --secondary: hsl(0 0% 14.9%);
+    --secondary-foreground: hsl(0 0% 98%);
+    --muted: hsl(0 0% 16.08%);
+    --muted-foreground: hsl(0 0% 63.9%);
+    --accent: hsl(0 0% 14.9%);
+    --accent-foreground: hsl(0 0% 98%);
+    --destructive: hsl(0 84% 60%);
+    --destructive-foreground: hsl(0 0% 98%);
+    --border: hsl(0 0% 14.9%);
+    --input: hsl(0 0% 14.9%);
+    --ring: hsl(0 0% 83.1%);
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    }
+}
+
+html.high-contrast {
+    --background: hsl(0 0% 0%);
+    --foreground: hsl(0 0% 100%);
+    --card: hsl(0 0% 0%);
+    --card-foreground: hsl(0 0% 100%);
+    --popover: hsl(0 0% 0%);
+    --popover-foreground: hsl(0 0% 100%);
+    --primary: hsl(60 100% 50%);
+    --primary-foreground: hsl(0 0% 0%);
+    --secondary: hsl(0 0% 20%);
+    --secondary-foreground: hsl(60 100% 50%);
+    --muted: hsl(0 0% 20%);
+    --muted-foreground: hsl(0 0% 80%);
+    --accent: hsl(0 0% 20%);
+    --accent-foreground: hsl(60 100% 50%);
+    --destructive: hsl(0 100% 50%);
+    --destructive-foreground: hsl(0 0% 100%);
+    --border: hsl(0 0% 100%);
+    --input: hsl(0 0% 20%);
+    --ring: hsl(60 100% 50%);
+
+    filter: contrast(1.5) brightness(1.05);
+    color-scheme: dark;
+    forced-color-adjust: none;
+}
+
+html.high-contrast body {
+    background-color: var(--background);
+    color: var(--foreground);
+}
+
+/* Força preto/branco em elementos com cores hardcoded via Tailwind */
+html.high-contrast *:not(img):not(video):not(svg):not(path):not(circle):not(polyline):not(line):not(rect):not(polygon) {
+    background-color: hsl(0 0% 0%) !important;
+    color: hsl(0 0% 100%) !important;
+    border-color: hsl(0 0% 100%) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+/* Links e botões com amarelo (padrão WCAG alto contraste) */
+html.high-contrast a,
+html.high-contrast button,
+html.high-contrast [role="button"] {
+    color: hsl(60 100% 50%) !important;
+}
+
+html.high-contrast a {
+    text-decoration: underline;
+}
+
+/* Outline de foco bem visível */
+html.high-contrast *:focus-visible {
+    outline: 3px solid hsl(60 100% 50%) !important;
+    outline-offset: 2px !important;
+}
+
+/* Inputs e formulários */
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast textarea {
+    background-color: hsl(0 0% 0%) !important;
+    color: hsl(0 0% 100%) !important;
+    border: 2px solid hsl(0 0% 100%) !important;
+}
+
+/* Imagens e vídeos: desaturar e aumentar contraste */
+html.high-contrast img,
+html.high-contrast video {
+    filter: grayscale(1) contrast(1.4) !important;
+}
+
+/* SVGs herdam a cor forçada */
+html.high-contrast svg {
+    color: hsl(0 0% 100%) !important;
+}
+
+/* Oculta scrollbar mantendo funcionalidade de scroll */
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* PrimeVue Aura theme override — SEMED orange primary */
+:root {
+    --p-primary-color: #F48024;
+    --p-primary-hover-color: #DA6B0F;
+    --p-primary-active-color: #C4600D;
+    --p-primary-contrast-color: #ffffff;
+}
+
+/* Force SEMED orange on PrimeVue primary buttons */
+.p-button:not(.p-button-outlined):not(.p-button-text):not(.p-button-link):not([data-p-severity]):not(.p-button-secondary):not(.p-button-success):not(.p-button-info):not(.p-button-warn):not(.p-button-help):not(.p-button-danger) {
+    background: #F48024 !important;
+    border-color: #F48024 !important;
+    color: #ffffff !important;
+}
+
+.p-button:not(.p-button-outlined):not(.p-button-text):not(.p-button-link):not([data-p-severity]):not(.p-button-secondary):not(.p-button-success):not(.p-button-info):not(.p-button-warn):not(.p-button-help):not(.p-button-danger):hover {
+    background: #DA6B0F !important;
+    border-color: #DA6B0F !important;
+}
+
+/* Select de escola — evita que nomes muito longos estourem a largura do painel de opções */
+.escola-select-overlay {
+    max-width: 480px;
+}
+.escola-select-overlay .p-select-option-label {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* PrimeVue Toast — mobile responsivo */
+@media (max-width: 639px) {
+    .p-toast {
+        width: calc(100vw - 1.5rem) !important;
+        max-width: none !important;
+        right: 0.75rem !important;
+        left: 0.75rem !important;
+    }
+}

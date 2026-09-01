@@ -1,0 +1,69 @@
+services:
+
+  # ── Banco de dados ─────────────────────────────────────────────
+  mysql:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ava_semed
+      MYSQL_USER: ava_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/app.cnf:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [ava]
+
+  # ── Backend PHP-FPM (CodeIgniter 4) ───────────────────────────
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    restart: unless-stopped
+    env_file: backend/.env          # lê toda a configuração CI4
+    environment:
+      # Variáveis para o entrypoint.sh aguardar o MySQL
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: ava_user
+      DB_PASS: ${MYSQL_PASSWORD}
+      # Overrides CI4: sobrescrevem o env_file em ambiente Docker
+      CI_ENVIRONMENT: production
+      database.default.hostname: mysql
+      database.default.username: ava_user
+      database.default.password: ${MYSQL_PASSWORD}
+    volumes:
+      - backend_public_uploads:/var/www/html/public/uploads
+      - backend_writable:/var/www/html/writable
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [ava]
+
+  # ── nginx: frontend SPA + proxy API + serve uploads ───────────
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      # Uploads compartilhados: php escreve, nginx lê/serve
+      - backend_public_uploads:/var/www/html/public/uploads:ro
+    depends_on: [php]
+    networks: [ava]
+
+volumes:
+  mysql_data:
+  backend_public_uploads:
+  backend_writable:
+
+networks:
+  ava:
+    driver: bridge

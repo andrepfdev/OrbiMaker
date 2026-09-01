@@ -1,0 +1,17 @@
+# Dependências
+web/node_modules/
+backend/vendor/
+web/dist/
+
+# Ambiente
+**/.env
+backend/writable/*
+!backend/writable/index.html
+
+# Logs / caches
+*.log
+web/*.tsbuildinfo
+web/.eslintcache
+
+# SO
+.DS_Store

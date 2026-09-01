@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Orbi Maker — Apresentação Institucional</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* ==========================================================================
+   ORBI MAKER — Apresentação institucional (v2 — assets reais)
+   ========================================================================== */
+
+:root{
+  --color-primary-dark:#1b1b4b;
+  --color-purple:#6a42c2;
+  --color-purple-light:#f2effc;
+  --color-cyan:#00bcd4;
+  --color-teal:#00a896;
+  --color-orange:#ff6f3c;
+  --color-yellow:#ffc107;
+  --color-pink:#e91e63;
+
+  --bg-main:#ffffff;
+  --bg-card-white:#ffffff;
+  --text-dark:#222542;
+  --text-muted:#5a607f;
+  --border-light:#eceef5;
+
+  --grad-brand: linear-gradient(100deg, var(--color-purple) 0%, var(--color-cyan) 100%);
+  --shadow-card: 0 10px 28px rgba(27,27,75,0.09);
+  --shadow-img: 0 16px 40px rgba(27,27,75,0.14);
+
+  --sp-1: 10px;
+  --sp-2: 18px;
+  --sp-3: 28px;
+  --sp-4: 40px;
+}
+
+@page{ size:A4 landscape; margin:0; }
+
+*{ box-sizing:border-box; }
+
+html,body{
+  margin:0; padding:0;
+  font-family:'Nunito','Segoe UI',sans-serif;
+  color:var(--text-dark);
+  background:#dfe3ee;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+h1,h2,h3,h4{ font-family:'Poppins','Segoe UI',sans-serif; margin:0; }
+p{ margin:0; }
+
+/* ---------- page shell ---------- */
+.page{
+  width:297mm; height:210mm;
+  background:var(--bg-main);
+  position:relative;
+  overflow:hidden;
+  margin:0 auto 8mm;
+  box-shadow:0 4px 30px rgba(20,20,60,0.15);
+  break-after:page;
+  padding:16mm 18mm;
+  display:flex;
+  flex-direction:column;
+}
+.page:last-of-type{ margin-bottom:0; }
+
+@media print{
+  .page{ margin:0; box-shadow:none; }
+}
+
+.kicker{
+  font-family:'Poppins',sans-serif;
+  font-size:14px; font-weight:700; letter-spacing:3px;
+  color:var(--color-purple); text-transform:uppercase;
+}
+.page-num{
+  position:absolute; bottom:9mm; right:18mm;
+  font-size:11.5px; color:var(--text-muted); letter-spacing:1px;
+}
+
+/* ---------- logo lockup (recriado em HTML/CSS, sem gradiente em texto) --- */
+.logo-lockup{ display:flex; align-items:flex-start; gap:10px; }
+.logo-lockup .orbit-mark{ width:26px; height:26px; margin-top:4px; flex-shrink:0; }
+.logo-lockup .logo-text{ line-height:0.92; }
+.logo-lockup .l1, .logo-lockup .l2{
+  font-weight:800; letter-spacing:0.5px; color:var(--color-primary-dark);
+}
+.logo-lg .l1, .logo-lg .l2{ font-size:44px; }
+.logo-sm .l1, .logo-sm .l2{ font-size:22px; }
+.logo-lockup.logo-sm .orbit-mark{ width:15px; height:15px; margin-top:3px; }
+
+/* ---------- generic pieces ---------- */
+.card{
+  background:var(--bg-card-white);
+  border:1px solid var(--border-light);
+  border-radius:16px;
+  box-shadow:var(--shadow-card);
+  padding:22px 24px;
+}
+.pill{
+  display:inline-flex; align-items:center; gap:6px;
+  border-radius:20px; padding:6px 15px;
+  font-weight:700; font-size:13.5px; letter-spacing:0.5px; text-transform:uppercase;
+  background:#fff; border:1.5px solid currentColor;
+}
+.icon-badge{
+  width:42px; height:42px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; flex-shrink:0;
+  box-shadow:inset 0 -4px 6px rgba(0,0,0,0.15), 0 6px 14px rgba(27,27,75,0.15);
+}
+.icon-badge svg{ width:20px; height:20px; }
+.check-row{ display:flex; align-items:flex-start; gap:12px; font-size:16.5px; color:var(--text-dark); font-weight:500; }
+.check-row svg{ width:22px; height:22px; flex-shrink:0; margin-top:1px; }
+.check-row svg circle{ fill:var(--color-teal); }
+.check-row svg path{ stroke:#fff; }
+
+.page-title{ font-size:36px; font-weight:800; color:var(--color-primary-dark); line-height:1.28; letter-spacing:-0.2px; }
+.page-title .em{ color:var(--color-purple); }
+.page-subtitle{ font-size:17.5px; color:var(--text-muted); line-height:1.6; margin-top:var(--sp-2); max-width:520px; }
+
+.page-visual{
+  border-radius:20px; overflow:hidden; box-shadow:var(--shadow-img);
+  background:#fff;
+}
+.page-visual img{ display:block; width:100%; height:100%; object-fit:cover; }
+
+/* Imagens PNG com fundo transparente: sem card, flutuam direto sobre a página,
+   com drop-shadow aplicado ao recorte em vez de uma caixa retangular. */
+.floating-img{ display:flex; align-items:center; justify-content:center; }
+.floating-img img{
+  display:block; max-width:100%; max-height:100%; width:auto; height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 18px 30px rgba(27,27,75,0.18));
+}
+
+.decor-star{ position:absolute; width:22px; height:22px; opacity:0.9; }
+.decor-mascot{ position:absolute; filter:drop-shadow(0 10px 18px rgba(27,27,75,0.15)); }
+
+/* Foto comum com fundo quase branco: cantos suaves e sombra leve bastam para
+   ela se misturar com o fundo da página, sem precisar de borda ou máscara. */
+.blend-photo{
+  height:100%; min-height:300px; border-radius:24px; overflow:hidden;
+  box-shadow:0 10px 26px rgba(27,27,75,0.10);
+}
+.blend-photo img{ display:block; width:100%; height:100%; object-fit:cover; }
+
+/* ==========================================================================
+   PAGE 1 — CAPA
+   ========================================================================== */
+.p-cover{ gap:0; }
+.cover-top{ display:flex; justify-content:space-between; align-items:flex-start; }
+.brand-tag{ font-size:14px; font-weight:700; letter-spacing:3px; color:var(--text-muted); margin-top:6px; }
+.brand-tag b{ color:var(--color-primary-dark); }
+
+.cover-body{ flex:1; display:grid; grid-template-columns:1fr 1.05fr; gap:var(--sp-4); margin-top:var(--sp-4); align-items:center; }
+.cover-headline{ font-size:30px; font-weight:700; color:var(--color-primary-dark); line-height:1.32; margin-top:var(--sp-3); }
+.cover-headline .accent{ color:var(--color-orange); }
+.cover-sub{ margin-top:var(--sp-2); font-size:15px; font-weight:700; letter-spacing:2.5px; color:var(--color-teal); }
+.cover-desc{ margin-top:var(--sp-3); font-size:17px; color:var(--text-muted); line-height:1.65; max-width:460px; }
+.cover-pill-row{ margin-top:var(--sp-3); display:flex; gap:10px; flex-wrap:wrap; }
+.cover-pill-row .pill{ color:var(--color-purple); }
+
+.cover-body .page-visual{ height:100%; min-height:300px; }
+
+.cover-footer{ display:flex; justify-content:space-between; align-items:center; margin-top:var(--sp-4); padding-top:var(--sp-3); border-top:1px solid var(--border-light); }
+.audience-note{ display:flex; align-items:center; gap:12px; font-size:15.5px; color:var(--text-muted); font-weight:500; max-width:460px; }
+.audience-note svg{ width:24px; height:24px; color:var(--color-purple); flex-shrink:0; }
+.cover-footer .site{ font-size:14.5px; font-weight:700; color:var(--color-purple); letter-spacing:0.5px; }
+
+/* ==========================================================================
+   PAGE 2 — O DESAFIO
+   ========================================================================== */
+.pain-grid{ margin-top:var(--sp-4); display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-4) var(--sp-3); }
+.pain-card{ display:flex; gap:16px; align-items:flex-start; }
+.pain-card h4{ font-size:16.5px; color:var(--text-dark); font-weight:700; }
+.pain-card p{ font-size:14.5px; color:var(--text-muted); margin-top:6px; line-height:1.55; }
+
+.quote-banner{
+  margin-top:auto; background:var(--color-primary-dark); border-radius:18px; padding:24px 30px;
+  color:#fff; font-size:19.5px; font-weight:600; display:flex; align-items:center; gap:16px;
+}
+.quote-banner svg{ width:26px; height:26px; color:var(--color-yellow); flex-shrink:0; }
+
+/* ==========================================================================
+   Split layout genérico (imagem + texto) — usado nas páginas 3,4,7,9,11,14
+   ========================================================================== */
+.split{ flex:1; display:grid; gap:var(--sp-4); margin-top:var(--sp-4); align-items:center; }
+.split.img-right{ grid-template-columns:1fr 1.15fr; }
+.split.img-left{ grid-template-columns:1.15fr 1fr; }
+.split.img-left .page-visual{ order:1; }
+.split.img-left .split-text{ order:2; }
+.split-text .opp-list{ margin-top:var(--sp-3); display:flex; flex-direction:column; gap:14px; }
+.split-text .opp-list .item{ display:flex; align-items:center; gap:12px; font-size:17.5px; font-weight:700; color:var(--color-primary-dark); }
+.split-text .opp-list .item .dot{ width:9px; height:9px; border-radius:50%; background:var(--color-purple); flex-shrink:0; }
+.split-text .quote{
+  margin-top:var(--sp-3); font-size:17.5px; font-style:italic; color:var(--color-purple); font-weight:600;
+  border-left:4px solid var(--color-purple); padding-left:16px; line-height:1.5;
+}
+
+/* ==========================================================================
+   PAGE 5 — UNIVERSO ORBIS
+   ========================================================================== */
+.orbis-body{ flex:1; display:grid; grid-template-columns:1.05fr 0.85fr; gap:var(--sp-4); margin-top:var(--sp-3); align-items:center; }
+.orbis-body .page-visual{ height:100%; min-height:300px; }
+.region-grid{ margin-top:var(--sp-3); display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; }
+.region-grid .region{ font-size:14px; }
+.region-grid .region .n{ font-weight:800; color:var(--color-primary-dark); }
+.region-grid .region .d{ color:var(--text-muted); margin-top:2px; }
+.orbis-callout{
+  margin-top:var(--sp-3); background:var(--color-yellow); border-radius:14px; padding:14px 20px;
+  font-size:15.5px; font-weight:700; color:#5c4300; display:flex; gap:12px; align-items:center;
+}
+
+/* ==========================================================================
+   PAGE 6 — MÉTODO (fluxo de 5 passos com ícones reais)
+   ========================================================================== */
+.method-hero{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-4); margin-top:var(--sp-2); }
+.method-flow{ width:100%; display:flex; align-items:flex-start; justify-content:space-between; position:relative; padding:0 var(--sp-2); }
+.method-flow .connector{
+  position:absolute; top:38px; left:calc(10% + 38px); right:calc(10% + 38px); height:0;
+  border-top:2.5px dashed #c7cbe6; z-index:0;
+}
+.method-step{ flex:1; text-align:center; padding:0 10px; position:relative; z-index:1; }
+.method-step img{ width:76px; height:76px; margin:0 auto var(--sp-2); display:block; filter:drop-shadow(0 8px 16px rgba(27,27,75,0.15)); }
+.method-step h4{ font-size:16.5px; font-weight:800; letter-spacing:0.5px; color:var(--color-primary-dark); }
+.method-step p{ font-size:14px; color:var(--text-muted); margin-top:8px; line-height:1.5; }
+.method-caption{ text-align:center; max-width:680px; font-size:17.5px; color:var(--text-muted); line-height:1.65; }
+.method-mascot{ position:absolute; bottom:14mm; right:18mm; width:90px; }
+
+/* ==========================================================================
+   PAGE 8 — BNCC
+   ========================================================================== */
+.bncc-body{ flex:1; display:grid; grid-template-columns:0.95fr 1.05fr; gap:var(--sp-4); margin-top:var(--sp-3); align-items:center; }
+.bncc-eixos{ margin-top:var(--sp-3); display:flex; flex-direction:column; gap:16px; }
+.bncc-eixo{ display:flex; gap:14px; align-items:flex-start; font-size:15px; color:var(--text-dark); line-height:1.5; }
+.bncc-eixo strong{ color:var(--color-primary-dark); }
+.bncc-eixo-dot{ width:10px; height:10px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+.bncc-eixo-dot.pc{ background:var(--color-purple); }
+.bncc-eixo-dot.md{ background:var(--color-cyan); }
+.bncc-eixo-dot.cd{ background:var(--color-pink); }
+.bncc-foot{ margin-top:var(--sp-3); font-size:13.5px; color:var(--text-muted); font-style:italic; line-height:1.55; }
+
+/* ==========================================================================
+   PAGE 9 — KIT
+   ========================================================================== */
+.kit-info h3{ font-size:25px; font-weight:800; color:var(--color-primary-dark); }
+.kit-info p.lead{ font-size:16.5px; color:var(--text-muted); margin-top:12px; line-height:1.6; }
+.kit-price-row{ margin-top:var(--sp-3); display:flex; align-items:center; gap:20px; }
+.price-badge{
+  background:var(--color-yellow); border-radius:16px; padding:16px 24px; text-align:center;
+  transform:rotate(-3deg); box-shadow:var(--shadow-card); flex-shrink:0;
+}
+.price-badge .val{ font-size:30px; font-weight:800; color:#5c4300; line-height:1; }
+.price-badge .lbl{ font-size:12px; font-weight:700; color:#5c4300; text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+.price-note{ font-size:15px; color:var(--text-muted); line-height:1.55; }
+.price-note b{ color:var(--color-primary-dark); }
+.team-roles{ margin-top:var(--sp-3); display:flex; gap:14px; }
+.team-roles .role{ flex:1; background:var(--color-purple-light); border-radius:12px; padding:12px 14px; }
+.team-roles .role .n{ font-size:12px; font-weight:700; color:var(--color-purple); text-transform:uppercase; }
+.team-roles .role .t{ font-size:15px; font-weight:700; color:var(--color-primary-dark); margin-top:3px; }
+
+/* ==========================================================================
+   PAGE 10 — O QUE A ESCOLA RECEBE
+   ========================================================================== */
+.receive-body{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-4); margin-top:var(--sp-3); align-items:start; }
+.receive-list{ display:flex; flex-direction:column; gap:24px; }
+.receive-list .r-item{ display:flex; gap:14px; align-items:flex-start; }
+.receive-list h4{ font-size:16.5px; font-weight:700; color:var(--color-primary-dark); }
+.receive-list p{ font-size:14.5px; color:var(--text-muted); margin-top:3px; line-height:1.5; }
+.receive-body .floating-img{ align-self:end; }
+
+/* ==========================================================================
+   PAGE 11 — RESULTADOS
+   ========================================================================== */
+.results-wrap{ flex:1; display:grid; grid-template-columns:1fr auto; gap:var(--sp-4); margin-top:var(--sp-3); align-items:center; }
+.results-body{ display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-3); }
+.results-col{ display:flex; flex-direction:column; gap:0; border-radius:18px; padding:26px 28px; position:relative; overflow:hidden; }
+.results-col::before{
+  content:''; position:absolute; inset:0; opacity:0.07; z-index:0;
+  background:radial-gradient(circle at 20% 30%, var(--color-purple) 0%, transparent 60%);
+}
+.results-col:nth-child(2)::before{
+  background:radial-gradient(circle at 80% 70%, var(--color-teal) 0%, transparent 60%);
+}
+.results-col:nth-child(1){ background:linear-gradient(135deg, #f5f0ff 0%, #ede7fb 100%); }
+.results-col:nth-child(2){ background:linear-gradient(135deg, #e6f9f5 0%, #d9f0eb 100%); }
+.results-col h4{
+  font-size:20.5px; font-weight:800; color:var(--color-primary-dark);
+  margin-bottom:14px; position:relative; z-index:1;
+}
+.results-col h4::after{
+  content:''; display:block; width:40px; height:3px; border-radius:2px;
+  background:var(--color-purple); margin-top:10px;
+}
+.results-col:nth-child(2) h4::after{ background:var(--color-teal); }
+.results-col .check-row{
+  font-size:16.5px; position:relative; z-index:1;
+  padding:12px 0; border-bottom:1px solid rgba(27,27,75,0.06);
+  display:flex; align-items:flex-start; gap:12px;
+}
+.results-col .check-row:last-child{ border-bottom:none; }
+.results-col .check-row svg{ flex-shrink:0; margin-top:2px; }
+.results-col .check-row svg circle{ fill:var(--color-purple); }
+.results-col:nth-child(2) .check-row svg circle{ fill:var(--color-teal); }
+.results-mascot{ position:relative; display:flex; align-items:center; justify-content:center; }
+.results-mascot img{ width:160px; height:auto; filter:drop-shadow(0 14px 24px rgba(27,27,75,0.15)); }
+
+/* ==========================================================================
+   PAGE 12 — COMO FUNCIONA
+   ========================================================================== */
+.phases-hero{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-3); margin-top:var(--sp-2); }
+.phases-hero .floating-img{ width:100%; max-height:120mm; }
+.phases-caption{ text-align:center; max-width:700px; font-size:17px; color:var(--text-muted); line-height:1.6; }
+
+/* ==========================================================================
+   PAGE 13 — PLANOS
+   ========================================================================== */
+.plans-hero{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-4); margin-top:var(--sp-2); }
+.plans-hero .floating-img{ width:92%; max-height:90mm; }
+.plans-desc{ width:100%; display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-3); }
+.plans-desc .p-item{
+  text-align:center; padding:24px 18px 28px; border-radius:18px;
+  background:#fff; border:2.5px dashed var(--color-yellow);
+  box-shadow:0 6px 20px rgba(27,27,75,0.06);
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.plans-desc .p-item:nth-child(2){
+  background:linear-gradient(145deg, #2d2d6b 0%, #1b1b4b 100%); border-color:var(--color-yellow);
+  box-shadow:0 8px 28px rgba(27,27,75,0.18);
+  transform:scale(1.04);
+}
+.plans-desc .p-item .t{
+  font-size:19px; font-weight:800; color:var(--color-primary-dark);
+  padding:5px 18px; border-radius:20px; background:var(--color-purple-light);
+}
+.plans-desc .p-item:nth-child(2) .t{ background:rgba(255,255,255,0.15); color:#fff; }
+.plans-desc .p-item .d{ font-size:16.5px; color:var(--text-muted); line-height:1.55; margin-top:4px; }
+.plans-desc .p-item:nth-child(2) .d{ color:rgba(255,255,255,0.8); }
+.plans-desc .p-item .tag{
+  font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px;
+  color:var(--color-teal); margin-top:6px;
+}
+.plans-desc .p-item:nth-child(2) .tag{ color:var(--color-yellow); }
+
+/* ==========================================================================
+   PAGE 3 — POR QUE É TÃO DIFÍCIL
+   ========================================================================== */
+.obstacles-grid{ display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-3); margin-top:var(--sp-3); }
+.obstacle{
+  display:flex; gap:16px; align-items:flex-start;
+  padding:20px 24px; border-radius:14px;
+  background:#fff; border:1.5px solid var(--border-light);
+  box-shadow:0 3px 10px rgba(27,27,75,0.04);
+}
+.obstacle-num{
+  width:36px; height:36px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px; font-weight:800; color:#fff;
+}
+.obstacle-num.n1{ background:var(--color-purple); }
+.obstacle-num.n2{ background:var(--color-cyan); }
+.obstacle-num.n3{ background:var(--color-orange); }
+.obstacle-num.n4{ background:var(--color-pink); }
+.obstacle h4{ font-size:16.5px; font-weight:800; color:var(--color-primary-dark); text-transform:uppercase; letter-spacing:0.5px; }
+.obstacle p{ font-size:14.5px; color:var(--text-muted); margin-top:6px; line-height:1.55; }
+.obstacles-quote{
+  margin-top:auto; padding:20px 24px; border-radius:14px;
+  background:var(--color-primary-dark); color:#fff;
+  font-size:16px; font-weight:600; line-height:1.6; text-align:center;
+}
+.obstacles-quote b{ color:var(--color-yellow); }
+
+/* ==========================================================================
+   PAGE 15 — DO INVESTIMENTO À EXPERIÊNCIA
+   ========================================================================== */
+.flow-hero{ flex:1; display:grid; grid-template-columns:1fr 0.85fr; gap:var(--sp-4); margin-top:var(--sp-2); align-items:center; }
+.flow-chain{ display:flex; flex-direction:column; align-items:center; gap:0; }
+.flow-step{
+  display:flex; align-items:center; gap:14px;
+  padding:14px 28px; border-radius:14px;
+  background:#fff; border:1.5px solid var(--border-light);
+  box-shadow:0 3px 10px rgba(27,27,75,0.04);
+  min-width:380px; text-align:left;
+}
+.flow-step .flow-label{
+  font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px;
+  min-width:110px; flex-shrink:0;
+}
+.flow-step .flow-desc{ font-size:15px; color:var(--text-muted); font-weight:500; }
+.flow-arrow{
+  width:2.5px; height:28px; background:var(--border-light); position:relative;
+  transition:background 0.3s;
+}
+.flow-arrow::after{
+  content:''; position:absolute; bottom:-4px; left:50%; transform:translateX(-50%);
+  border-left:5px solid transparent; border-right:5px solid transparent;
+  border-top:6px solid var(--border-light);
+}
+.flow-arrow.arrow-1{ background:var(--color-purple); }
+.flow-arrow.arrow-1::after{ border-top-color:var(--color-purple); }
+.flow-arrow.arrow-2{ background:var(--color-cyan); }
+.flow-arrow.arrow-2::after{ border-top-color:var(--color-cyan); }
+.flow-arrow.arrow-3{ background:var(--color-orange); }
+.flow-arrow.arrow-3::after{ border-top-color:var(--color-orange); }
+.flow-arrow.arrow-4{ background:var(--color-teal); }
+.flow-arrow.arrow-4::after{ border-top-color:var(--color-teal); }
+.flow-arrow.arrow-5{ background:var(--color-pink); }
+.flow-arrow.arrow-5::after{ border-top-color:var(--color-pink); }
+.flow-step.s1 .flow-label{ color:var(--color-purple); }
+.flow-step.s2 .flow-label{ color:var(--color-cyan); }
+.flow-step.s3 .flow-label{ color:var(--color-orange); }
+.flow-step.s4 .flow-label{ color:var(--color-teal); }
+.flow-step.s5 .flow-label{ color:var(--color-pink); }
+.flow-end{
+  margin-top:14px; padding:11px 26px; border-radius:14px;
+  background:var(--color-yellow); color:#5c4300;
+  font-size:14.5px; font-weight:800; letter-spacing:1.5px;
+  box-shadow:0 3px 10px rgba(27,27,75,0.06);
+  text-align:center;
+}
+
+/* ==========================================================================
+   PAGE 16 — CONTATO
+   ========================================================================== */
+.contact-body{ flex:1; display:grid; grid-template-columns:1fr 1.1fr; gap:var(--sp-4); margin-top:var(--sp-3); align-items:center; }
+.contact-mascots{ position:relative; height:115mm; display:flex; align-items:flex-end; justify-content:center; }
+.contact-mascots .prof{ height:100%; width:auto; filter:drop-shadow(0 18px 30px rgba(27,27,75,0.18)); z-index:2; }
+.contact-mascots .kid{ height:64%; width:auto; margin-left:-36px; filter:drop-shadow(0 14px 24px rgba(27,27,75,0.15)); z-index:1; }
+.contact-quote{ font-size:28px; font-weight:700; color:var(--color-primary-dark); line-height:1.4; }
+.contact-quote .accent{ color:var(--color-orange); }
+.contact-cta{ font-size:16.5px; color:var(--text-muted); margin-top:var(--sp-3); line-height:1.6; }
+
+.contact-bar{
+  margin-top:var(--sp-3); padding-top:var(--sp-3); border-top:1px solid var(--border-light);
+  display:flex; justify-content:space-between; align-items:center;
+}
+.contact-bar .org{ font-size:15px; font-weight:800; letter-spacing:1px; color:var(--color-primary-dark); }
+.contact-bar .org span{ display:block; font-size:12px; font-weight:600; letter-spacing:2px; color:var(--text-muted); margin-top:3px; }
+.contact-bar .site{ display:flex; align-items:center; gap:8px; font-size:15.5px; font-weight:700; color:var(--color-purple); }
+.contact-bar .site svg{ width:18px; height:18px; }
+.socials{ display:flex; gap:10px; }
+.socials .s-icon{
+  width:30px; height:30px; border-radius:50%; border:1.5px solid var(--border-light);
+  display:flex; align-items:center; justify-content:center; color:var(--color-primary-dark);
+}
+.socials .s-icon svg{ width:14px; height:14px; }
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- PAGE 1 — CAPA -->
+<!-- ============================================================ -->
+<section class="page p-cover">
+  <img class="decor-star" src="imagens/estrela_sm.png" alt="" style="top:36mm; right:14mm; width:26px; height:26px;">
+  <div class="cover-top">
+    <img src="imagens/logo_orbi_maker.png" alt="Orbi Maker" style="height:62px; width:auto;">
+    <div class="brand-tag"><b>ORBIHUB</b> SISTEMAS LTDA</div>
+  </div>
+
+  <div class="cover-body">
+    <div>
+      <div class="cover-sub">ROBÓTICA EDUCACIONAL E COMPUTAÇÃO PLUGADA</div>
+      <h1 class="cover-headline">Transformamos professores em facilitadores de experiências que inspiram crianças a <span class="accent">criar o futuro</span>.</h1>
+      <p class="cover-desc">O Orbi Maker é uma jornada gamificada de formação docente que conecta robótica, programação e pensamento computacional ao currículo escolar — de forma prática, criativa e alinhada à BNCC Computação.</p>
+      <div class="cover-pill-row">
+        <span class="pill">Formação de professores</span>
+        <span class="pill">Kits pedagógicos</span>
+        <span class="pill">Metodologia própria</span>
+      </div>
+    </div>
+    <div class="blend-photo"><img src="imagens/kids_clean.jpeg" alt="Crianças construindo um robô educacional"></div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="audience-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.5-6 8-6s8 2.5 8 6"/></svg>
+      Para secretarias de educação e escolas — Ensino Fundamental e Médio.
+    </div>
+    <div class="site">www.orbimaker.com.br</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 2 — O DESAFIO DA ESCOLA -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">O desafio da escola</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2);">A tecnologia entrou na escola.<br><span class="em">Agora precisamos transformar tecnologia em aprendizagem.</span></h2>
+  <p class="page-subtitle">Professores precisam trabalhar Computação e Robótica, mas frequentemente enfrentam os mesmos obstáculos:</p>
+
+  <div class="pain-grid">
+    <div class="pain-card">
+      <img src="imagens/image-wv16e87s5w.png" alt="" style="width:44px; height:44px; flex-shrink:0;">
+      <div><h4>Falta de formação prática</h4><p>Cursos teóricos que não preparam para a sala de aula real.</p></div>
+    </div>
+    <div class="pain-card">
+      <img src="imagens/image-f3s9kfzbkm.png" alt="" style="width:44px; height:44px; flex-shrink:0;">
+      <div><h4>Dificuldade para começar</h4><p>Insegurança sobre por onde iniciar um projeto de robótica.</p></div>
+    </div>
+    <div class="pain-card">
+      <img src="imagens/image-nnfkzj0f5i.png" alt="" style="width:44px; height:44px; flex-shrink:0;">
+      <div><h4>Excesso de ferramentas</h4><p>Plataformas e kits desconectados entre si e do currículo.</p></div>
+    </div>
+    <div class="pain-card">
+      <img src="imagens/icone_engrenagem.png" alt="" style="width:44px; height:44px; flex-shrink:0;">
+      <div><h4>Pouca conexão com o currículo</h4><p>Atividades isoladas, sem ligação clara com a BNCC.</p></div>
+    </div>
+    <div class="pain-card">
+      <img src="imagens/icone_codigo.png" alt="" style="width:44px; height:44px; flex-shrink:0;">
+      <div><h4>Medo da programação</h4><p>Receio de não ter conhecimento técnico suficiente.</p></div>
+    </div>
+    <div class="pain-card">
+      <img src="imagens/icone_lampada.png" alt="" style="width:44px; height:44px; flex-shrink:0;">
+      <div><h4>Projetos pouco aplicáveis</h4><p>Dificuldade em transformar a experiência em prática de sala.</p></div>
+    </div>
+  </div>
+
+  <div class="quote-banner">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6z"/></svg>
+    <span>A escola não precisa apenas de mais uma ferramenta. Precisa de um sistema completo de formação.</span>
+  </div>
+  <div class="page-num">02 · O desafio</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 3 — POR QUE É TÃO DIFÍCIL -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">O problema real</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2);">O desafio não é ter tecnologia.<br><span class="em">É fazer a tecnologia acontecer na sala de aula.</span></h2>
+
+  <div class="obstacles-grid">
+    <div class="obstacle">
+      <div class="obstacle-num n1">1</div>
+      <div><h4>Professores</h4><p>Não tiveram formação prática suficiente para ensinar programação e robótica.</p></div>
+    </div>
+    <div class="obstacle">
+      <div class="obstacle-num n2">2</div>
+      <div><h4>Currículo</h4><p>É difícil transformar habilidades da Computação em atividades concretas para cada turma.</p></div>
+    </div>
+    <div class="obstacle">
+      <div class="obstacle-num n3">3</div>
+      <div><h4>Infraestrutura</h4><p>Comprar equipamentos não garante que eles serão utilizados de forma pedagógica.</p></div>
+    </div>
+    <div class="obstacle">
+      <div class="obstacle-num n4">4</div>
+      <div><h4>Continuidade</h4><p>Uma formação pontual não garante que os projetos continuem acontecendo depois.</p></div>
+    </div>
+  </div>
+
+  <div class="obstacles-quote">
+    <b>Por isso, implementar Computação não é simplesmente comprar kits ou oferecer um curso.</b><br>
+    É criar um sistema que conecte pessoas, metodologia, tecnologia e currículo.
+  </div>
+  <div class="page-num">03 · O problema real</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 4 — OPORTUNIDADE -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">A oportunidade</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2);">A escola não precisa apenas de <span class="em">equipamentos</span>.</h2>
+
+  <div class="split img-right">
+    <div class="split-text">
+      <p class="page-subtitle" style="margin-top:0;">Precisa de um ecossistema completo, pensado para funcionar na prática:</p>
+      <div class="opp-list">
+        <div class="item"><span class="dot"></span> Professores preparados</div>
+        <div class="item"><span class="dot"></span> Metodologia própria</div>
+        <div class="item"><span class="dot"></span> Projetos aplicáveis</div>
+        <div class="item"><span class="dot"></span> Alinhamento curricular</div>
+        <div class="item"><span class="dot"></span> Acompanhamento contínuo</div>
+      </div>
+      <p class="quote">É nesse espaço que nasce o Orbi Maker: formação, metodologia, kits, projetos e gamificação funcionando como um só sistema. Do primeiro circuito ao primeiro projeto autônomo.</p>
+    </div>
+    <div class="floating-img" style="height:100%; min-height:300px;"><img src="imagens/code_robot.png" alt="Robô programado por blocos de código, representando robótica e programação"></div>
+  </div>
+  <div class="page-num">04 · A oportunidade</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 4 — FORMAÇÃO DE PROFESSORES -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">Formação docente</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2);">O professor no centro da <span class="em">transformação</span>.</h2>
+
+  <div class="split img-left">
+    <div class="floating-img" style="height:100%; min-height:300px;"><img src="imagens/professor_colheitadeira.png" alt="Professor colocando a mão na massa, montando uma máquina do universo Orbis"></div>
+    <div class="split-text">
+      <p class="page-subtitle" style="margin-top:0;">Antes de levar o Orbi Maker aos alunos, o professor vive a experiência completa: explora o universo Orbis, testa os desafios, erra, ajusta e só então adapta tudo para sua turma.</p>
+      <div class="opp-list">
+        <div class="item"><span class="dot"></span> Oficinas práticas em equipe</div>
+        <div class="item"><span class="dot"></span> Trilha de formação com níveis</div>
+        <div class="item"><span class="dot"></span> Material de apoio pronto para sala</div>
+      </div>
+      <p class="quote">Antes de ensinar tecnologia, formamos professores para criar experiências com tecnologia.</p>
+    </div>
+  </div>
+  <div class="page-num">05 · Formação de professores</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 5 — UNIVERSO ORBIS -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">A narrativa</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2);">Bem-vindo ao planeta <span class="em">Orbis</span>!</h2>
+
+  <div class="orbis-body">
+    <div class="floating-img" style="height:100%; min-height:300px;"><img src="imagens/planeta_orbis.png" alt="Planeta Orbis com ilhas representando as regiões do Orbi Maker"></div>
+    <div>
+      <p class="page-subtitle" style="margin-top:0; max-width:none;">Em Orbis, uma comunidade precisa da ajuda de novos Makers para reconstruir seus sistemas essenciais. Cada missão conecta uma região do planeta a uma área do conhecimento:</p>
+      <div class="region-grid">
+        <div class="region"><div class="n">OrbiCity</div><div class="d">Energia e iluminação</div></div>
+        <div class="region"><div class="n">OrbiWater</div><div class="d">Água e sustentabilidade</div></div>
+        <div class="region"><div class="n">OrbiFactory</div><div class="d">Produção e automação</div></div>
+        <div class="region"><div class="n">OrbiStation</div><div class="d">Transporte e mobilidade</div></div>
+        <div class="region"><div class="n">OrbiControl</div><div class="d">Sistemas e lógica</div></div>
+        <div class="region"><div class="n">OrbiHome</div><div class="d">Tecnologia no cotidiano</div></div>
+        <div class="region"><div class="n">OrbiLab</div><div class="d">Ciência e inovação</div></div>
+        <div class="region"><div class="n">OrbiFarm</div><div class="d">Alimentação e agricultura</div></div>
+      </div>
+      <div class="orbis-callout">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5c4300" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.7 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.7-4-9s1.5-6.5 4-9z"/></svg>
+        Cada conquista aproxima a comunidade de Orbis de um futuro melhor!
+      </div>
+    </div>
+  </div>
+  <div class="page-num">06 · O universo Orbis</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 6 — MÉTODO ORBI MAKER -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">Metodologia</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2); text-align:center;">Aprender fazendo. <span class="em">Ensinar transformando.</span></h2>
+
+  <div class="method-hero">
+    <div class="method-flow">
+      <div class="connector"></div>
+      <div class="method-step">
+        <img src="imagens/icone_lupa.png" alt="Descobrir">
+        <h4>DESCOBRIR</h4><p>Exploramos o desafio.</p>
+      </div>
+      <div class="method-step">
+        <img src="imagens/icone_lampada.png" alt="Planejar">
+        <h4>PLANEJAR</h4><p>Pensamos e criamos soluções.</p>
+      </div>
+      <div class="method-step">
+        <img src="imagens/icone_codigo.png" alt="Construir">
+        <h4>CONSTRUIR</h4><p>Montamos, programamos e damos vida às ideias.</p>
+      </div>
+      <div class="method-step">
+        <img src="imagens/icone_engrenagem.png" alt="Testar">
+        <h4>TESTAR</h4><p>Testamos, observamos e aprendemos com os erros.</p>
+      </div>
+      <div class="method-step">
+        <img src="imagens/icone_foguete.png" alt="Compartilhar">
+        <h4>COMPARTILHAR</h4><p>Apresentamos e inspiramos a comunidade.</p>
+      </div>
+    </div>
+    <p class="method-caption">No Orbi Maker, o professor vive na prática o que depois vai aplicar com os alunos: descobre o desafio, planeja uma solução, constrói, testa e aprende com os erros, e compartilha o resultado com a comunidade.</p>
+  </div>
+  <img class="decor-mascot method-mascot" src="imagens/menino.png" alt="">
+  <div class="page-num">07 · Método Orbi Maker</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 7 — APLICAÇÃO EM SALA -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">Na prática</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2);">Da formação direto para a <span class="em">sala de aula</span>.</h2>
+
+  <div class="split img-right">
+    <div class="split-text">
+      <p class="page-subtitle" style="margin-top:0;">O que o professor aprende na formação vira projeto real com os alunos — em equipes, com missões, sensores e pequenos robôs de mesa.</p>
+      <div class="opp-list">
+        <div class="item"><span class="dot"></span> Turmas organizadas em equipes de Makers</div>
+        <div class="item"><span class="dot"></span> Desafios com propósito e prazo</div>
+        <div class="item"><span class="dot"></span> Robótica conectada ao conteúdo da série</div>
+      </div>
+    </div>
+    <div class="floating-img" style="height:100%; min-height:300px;"><img src="imagens/professor_alunos_arduino.png" alt="Professor orientando alunos montando circuitos com Arduino em sala de aula"></div>
+  </div>
+
+  <div class="quote-banner" style="margin-top:var(--sp-3);">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11.2" y1="18" x2="12.8" y2="18"/></svg>
+    <span>Não é preciso um laboratório de informática: a programação pode ser feita direto pelo <b style="color:var(--color-yellow);">celular do aluno</b>, reduzindo o custo de aquisição de equipamentos para a escola.</span>
+  </div>
+  <div class="page-num">08 · Aplicação em sala</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 8 — BNCC COMPUTAÇÃO -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">Segurança curricular</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2);">Da BNCC à sala de aula.<br><span class="em">Sem achismo. Com mapeamento.</span></h2>
+
+  <div class="bncc-body">
+    <div class="floating-img" style="height:100%; min-height:300px;"><img src="imagens/bnnc.png" alt="Diagrama dos três eixos da BNCC Computação: Pensamento Computacional, Mundo Digital e Cultura Digital"></div>
+    <div>
+      <p class="page-subtitle" style="margin-top:0; max-width:none;">Cada missão do Orbi Maker é mapeada por eixo, etapa e ano — com base na Resolução CNE/CEB nº 1/2022. Sua rede não está improvisando. Está implementando o currículo.</p>
+      <div class="bncc-eixos">
+        <div class="bncc-eixo">
+          <span class="bncc-eixo-dot pc"></span>
+          <div><strong>Pensamento Computacional</strong><br>Resolver problemas, criar algoritmos, programar microcontroladores</div>
+        </div>
+        <div class="bncc-eixo">
+          <span class="bncc-eixo-dot md"></span>
+          <div><strong>Mundo Digital</strong><br>Utilizar sensores, atuadores e dispositivos conectados</div>
+        </div>
+        <div class="bncc-eixo">
+          <span class="bncc-eixo-dot cd"></span>
+          <div><strong>Cultura Digital</strong><br>Trabalho colaborativo, uso responsável da tecnologia</div>
+        </div>
+      </div>
+      <p class="bncc-foot">Sem atividade avulsa. Sem projeto desconectado. Tudo rastreável na documentação que a secretaria precisa para prestar contas.</p>
+    </div>
+  </div>
+  <div class="page-num">09 · BNCC Computação</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 9 — KIT -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">Orbi Maker Kit</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2);">Kits para explorar, <span class="em">criar e ensinar</span>.</h2>
+
+  <div class="split img-left">
+    <div class="floating-img"><img src="imagens/kit_orbi_maker.png" alt="Orbi Maker Kit 01 Exploração: caixa e mascote"></div>
+    <div class="kit-info">
+      <p class="lead">Um kit não é apenas eletrônica. É uma experiência de aprendizagem compartilhada — pensada para que professores explorem juntos, criem soluções e depois levem tudo para a sala de aula.</p>
+      <div class="kit-price-row">
+        <p class="price-note" style="margin-top:0;">Cada kit atende <b>até 3 professores</b> em equipe, promovendo colaboração entre pares durante a formação.</p>
+        <div class="price-badge"><div class="lbl" style="margin-top:0;">a partir de</div><div class="val">R$ 250</div><div class="lbl">cada kit</div></div>
+      </div>
+      <div class="team-roles">
+        <div class="role"><div class="n">Maker 01</div><div class="t">Programador</div></div>
+        <div class="role"><div class="n">Maker 02</div><div class="t">Engenheiro</div></div>
+        <div class="role"><div class="n">Maker 03</div><div class="t">Estrategista</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">10 · Orbi Maker Kit</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 10 — O QUE A ESCOLA RECEBE -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">A entrega</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2);">O que a escola <span class="em">recebe</span>?</h2>
+  <p class="page-subtitle" style="max-width:none;">Um sistema completo — não um curso avulso.</p>
+
+  <div class="receive-body">
+    <div class="floating-img" style="height:100%; min-height:300px;"><img src="imagens/start_kit.png" alt="Caixa do kit de robótica educacional"></div>
+    <div class="receive-list">
+      <div class="r-item"><div class="icon-badge" style="background:var(--color-purple); width:36px; height:36px;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="16" height="16"><path d="M4 19h16M4 19V9l8-5 8 5v10M9 19v-6h6v6"/></svg></div><div><h4>Formação</h4><p>Capacitação prática para professores.</p></div></div>
+      <div class="r-item"><div class="icon-badge" style="background:var(--color-orange); width:36px; height:36px;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="16" height="16"><path d="M8 6L2 12l6 6M16 6l6 6-6 6"/></svg></div><div><h4>Metodologia + Materiais</h4><p>Sequência estruturada, guias e desafios prontos.</p></div></div>
+      <div class="r-item"><div class="icon-badge" style="background:var(--color-teal); width:36px; height:36px;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="16" height="16"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></div><div><h4>Orbi Maker Kit</h4><p>Equipamentos para as experiências práticas.</p></div></div>
+      <div class="r-item"><div class="icon-badge" style="background:var(--color-pink); width:36px; height:36px;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="16" height="16"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6z"/></svg></div><div><h4>Gamificação</h4><p>Missões, níveis, XP e conquistas.</p></div></div>
+      <div class="r-item"><div class="icon-badge" style="background:var(--color-primary-dark); width:36px; height:36px;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div><div><h4>Apoio e documentação</h4><p>Orientação contínua durante a implementação.</p></div></div>
+    </div>
+  </div>
+  <img class="decor-mascot" src="imagens/robo.png" alt="" style="position:absolute; bottom:12mm; right:24mm; width:120px;">
+  <div class="page-num">11 · O que a escola recebe</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 11 — RESULTADOS -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">Impacto</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2);">Resultados que se <span class="em">veem</span>.</h2>
+
+  <div class="results-wrap">
+    <div class="results-body">
+      <div class="results-col">
+        <h4>Para o professor</h4>
+        <div class="check-row"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Compreende fundamentos de Computação e utiliza microcontroladores em projetos reais.</div>
+        <div class="check-row"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Interpreta sensores e atuadores para resolver problemas reais.</div>
+        <div class="check-row"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Transforma projetos tecnológicos em experiências de aprendizagem.</div>
+      </div>
+      <div class="results-col">
+        <h4>Para a escola</h4>
+        <div class="check-row"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Professores mais confiantes e aulas mais envolventes.</div>
+        <div class="check-row"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Alunos protagonistas, criativos e colaborativos.</div>
+        <div class="check-row"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Escola alinhada à BNCC Computação e pronta para o futuro.</div>
+      </div>
+    </div>
+    <div class="results-mascot"><img src="imagens/telescopio.png" alt=""></div>
+    <img class="decor-star" src="imagens/estrela_sm.png" alt="" style="top:73mm; right:55mm; width:36px; height:36px;">
+  </div>
+  <div class="page-num">12 · Resultados</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 12 — COMO FUNCIONA -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">Modelo de implementação</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2); text-align:center;">Como <span class="em">funciona</span>.</h2>
+
+  <div class="phases-hero">
+    <div class="floating-img"><img src="imagens/fases_implementacao_ilhas.png" alt="Fases de implementação do Orbi Maker representadas como ilhas: equipe, kit, montagem e celebração"></div>
+    <p class="phases-caption">Diagnóstico, entrega dos kits, formação dos professores e aplicação em sala culminam na <b>Orbi Maker Expo</b> — a mostra de projetos que fecha o ciclo e envolve toda a comunidade escolar.</p>
+  </div>
+  <div class="page-num">13 · Como funciona</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 13 — PLANOS -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">Modelo comercial</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2); text-align:center;">Planos <span class="em">Orbi Maker</span>.</h2>
+
+  <div class="plans-hero">
+    <div class="floating-img"><img src="imagens/planos_ilhas.png" alt="Planos Orbi Maker representados como ilhas crescentes: Essencial, Avançado e Premium"></div>
+    <div class="plans-desc">
+      <div class="p-item"><div class="t">Essencial</div><div class="d">Formação introdutória + materiais digitais.</div><div class="tag">Para começar</div></div>
+      <div class="p-item"><div class="t">Avançado</div><div class="d">Formação + kits + implantação pedagógica completa.</div><div class="tag">Mais popular</div></div>
+      <div class="p-item"><div class="t">Premium</div><div class="d">Formação + kits + acompanhamento contínuo + Orbi Maker Expo.</div><div class="tag">Experiência total</div></div>
+    </div>
+  </div>
+  <div class="page-num">14 · Planos comerciais</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 15 — DO INVESTIMENTO À EXPERIÊNCIA -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">O caminho do investimento</div>
+  <h2 class="page-title" style="margin-top:var(--sp-2); text-align:center;">Do investimento à <span class="em">experiência do aluno</span>.</h2>
+
+  <div class="flow-hero">
+    <div class="flow-chain">
+      <div class="flow-step s1">
+        <div class="flow-label">Secretaria</div>
+        <div class="flow-desc">investe na solução</div>
+      </div>
+      <div class="flow-arrow arrow-1"></div>
+      <div class="flow-step s2">
+        <div class="flow-label">Orbi Maker</div>
+        <div class="flow-desc">forma + metodologia + kits + acompanhamento</div>
+      </div>
+      <div class="flow-arrow arrow-2"></div>
+      <div class="flow-step s3">
+        <div class="flow-label">Professor</div>
+        <div class="flow-desc">ganha confiança e ferramentas</div>
+      </div>
+      <div class="flow-arrow arrow-3"></div>
+      <div class="flow-step s4">
+        <div class="flow-label">Sala de Aula</div>
+        <div class="flow-desc">missões + projetos + colaboração</div>
+      </div>
+      <div class="flow-arrow arrow-4"></div>
+      <div class="flow-step s5">
+        <div class="flow-label">Aluno</div>
+        <div class="flow-desc">cria + programa + resolve problemas</div>
+      </div>
+      <div class="flow-arrow arrow-5"></div>
+      <div class="flow-end">APRENDIZAGEM</div>
+    </div>
+    <div class="floating-img" style="height:100%; min-height:280px;"><img src="imagens/pc_celular_arduino.png" alt="Aluno programando Arduino usando celular" style="filter:drop-shadow(0 8px 14px rgba(27,27,75,0.10));"></div>
+  </div>
+  <div class="page-num">15 · Do investimento à experiência</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PAGE 16 — CONTATO -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="kicker">Vamos conversar</div>
+
+  <div class="contact-body">
+    <div>
+      <h2 class="contact-quote">Antes de ensinar tecnologia,<br>formamos professores para <span class="accent">criar experiências</span> com tecnologia.</h2>
+      <p class="contact-cta">O Orbi Maker foi criado para ajudar secretarias e escolas a transformar Computação e Robótica em prática pedagógica real. Vamos levar essa jornada para sua rede de ensino?</p>
+    </div>
+    <div class="contact-mascots">
+      <img class="kid" src="imagens/menino.png" alt="">
+      <img class="prof" src="imagens/professor_aperto_mao.png" alt="Professor Orbi Maker cumprimentando com um aperto de mão">
+    </div>
+  </div>
+
+  <div class="contact-bar">
+    <img src="imagens/logo_orbi_maker.png" alt="Orbi Maker" style="height:34px; width:auto;">
+    <div class="org" style="text-align:center;">ORBIHUB SISTEMAS LTDA</div>
+    <div class="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.7 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.7-4-9s1.5-6.5 4-9z"/></svg> www.orbimaker.com.br</div>
+    <div class="socials">
+      <div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div>
+      <div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h-2a4 4 0 0 0-4 4v3H7v4h2v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h3z"/></svg></div>
+      <div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<script setup lang="ts">
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { RouterLink } from 'vue-router'
+import { DynamicScroller, DynamicScrollerItem } from 'vue-virtual-scroller'
+import { useTrilhasStore } from '@/stores/trilhas'
+import { useAuthStore } from '@/stores/auth'
+import { useCatalogosStore } from '@/stores/catalogos'
+import type { Trilha } from '@/stores/trilhas'
+
+const store = useTrilhasStore()
+const authStore = useAuthStore()
+const catalogos = useCatalogosStore()
+const isFormador = computed(() => authStore.user?.role === 'formador')
+
+onMounted(async () => {
+  if (isFormador.value) {
+    await store.carregarMinhasTrilhas()
+  } else {
+    await store.carregarTrilhas()
+  }
+  await Promise.all([
+    catalogos.areas.length === 0 ? catalogos.carregarAreas() : Promise.resolve(),
+    catalogos.carregarEtapas(),
+  ])
+  updateCols()
+  window.addEventListener('resize', updateCols)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', updateCols)
+})
+
+// ── Filtros ────────────────────────────────────────────────────────────────
+
+const termoBusca = ref('')
+const etapaSelecionada = ref('')
+const etapas = computed(() => catalogos.etapasAtivas())
+
+const trilhasBase = computed(() =>
+  isFormador.value ? store.trilhasDoFormador : store.trilhasPublicadas
+)
+
+const trilhasFiltradas = computed(() => {
+  const termo = termoBusca.value.toLowerCase().trim()
+  const etapa = etapaSelecionada.value
+  return trilhasBase.value.filter(t => {
+    const bateTexto = !termo || t.titulo.toLowerCase().includes(termo) || t.area.toLowerCase().includes(termo) || t.descricao.toLowerCase().includes(termo)
+    const bateEtapa = !etapa || t.etapa === etapa
+    return bateTexto && bateEtapa
+  })
+})
+
+// ── Virtual scrolling ──────────────────────────────────────────────────────
+
+const cols = ref(3)
+
+function updateCols() {
+  const w = window.innerWidth
+  cols.value = w >= 1024 ? 3 : w >= 768 ? 2 : 1
+}
+
+interface Row { key: number; items: Trilha[] }
+
+const rows = computed<Row[]>(() => {
+  const c = cols.value
+  const items = trilhasFiltradas.value
+  const result: Row[] = []
+  for (let i = 0; i < items.length; i += c) {
+    result.push({ key: i, items: items.slice(i, i + c) })
+  }
+  return result
+})
+
+// ── Aparência ──────────────────────────────────────────────────────────────
+
+const coverMap: Record<string, string> = {
+  green: 'from-emerald-50 to-emerald-100', blue: 'from-blue-50 to-blue-100',
+  teal: 'from-teal-50 to-teal-100', amber: 'from-amber-50 to-amber-100',
+  red: 'from-red-50 to-red-100', purple: 'from-purple-50 to-purple-100',
+}
+const badgeMap: Record<string, string> = {
+  green: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+  blue: 'bg-blue-50 text-blue-700 border border-blue-200',
+  teal: 'bg-teal-50 text-teal-700 border border-teal-200',
+  amber: 'bg-amber-50 text-amber-700 border border-amber-200',
+  red: 'bg-red-50 text-red-700 border border-red-200',
+  purple: 'bg-purple-50 text-purple-700 border border-purple-200',
+}
+</script>
+
+<template>
+  <div class="min-h-[calc(100vh-58px)] bg-[#F8F9F9]">
+
+    <!-- Page header -->
+    <div class="h-[280px] bg-gradient-to-br from-[#f0fdf4] to-[#ecfdf5] px-0 py-10 relative overflow-hidden">
+      <div class="absolute right-0 top-0 bottom-0 w-full md:w-1/3 opacity-10 md:opacity-30 mix-blend-multiply pointer-events-none" style="background-image: url('/images/bg-exatas.png'); background-size: cover; background-position: center; -webkit-mask-image: linear-gradient(to right, transparent, black);"></div>
+
+      <div class="max-w-[1100px] mx-auto py-7 px-7 flex items-end justify-between gap-5 flex-wrap relative z-10">
+        <div>
+          <p class="flex items-center gap-1.5 text-[11px] font-bold text-[#F48024] uppercase tracking-widest mb-1.5">
+            <i class="pi pi-bookmark" />
+            {{ isFormador ? 'Gerenciar Trilhas' : 'Trilhas de Formação' }}
+          </p>
+          <h1 class="text-[28px] font-extrabold text-gray-700 mb-1.5">{{ isFormador ? 'Minhas Trilhas' : 'Trilhas disponíveis' }}</h1>
+          <p class="text-base text-black/50 max-w-lg">
+            {{ isFormador ? 'Crie, edite e publique percursos formativos para os professores da rede.' : 'Percursos formativos organizados por etapa e área do conhecimento.' }}
+          </p>
+        </div>
+        <RouterLink v-if="isFormador" to="/ava/trilhas/nova" class="inline-flex items-center gap-1.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl no-underline transition-colors shrink-0">
+          <i class="pi pi-plus" /> Nova trilha
+        </RouterLink>
+      </div>
+    </div>
+
+    <!-- Barra de filtros -->
+    <div class="bg-white border-b border-[#E3E6E8] sticky top-[58px] z-10">
+      <div class="max-w-[1100px] mx-auto px-7 py-3 flex items-center gap-3 flex-wrap">
+        <div class="relative w-60 shrink-0">
+          <i class="pi pi-search absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9199A1] text-[13px] pointer-events-none" />
+          <input
+            v-model="termoBusca"
+            type="search"
+            placeholder="Buscar por título ou área..."
+            class="w-full h-9 pl-8 pr-3 border border-[#E3E6E8] rounded-lg text-[13px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#F48024] focus:bg-white transition-colors"
+          />
+        </div>
+
+        <div class="flex gap-1 flex-wrap">
+          <button
+            class="px-3 py-1 rounded-full text-[12px] font-medium transition-all border cursor-pointer"
+            :class="etapaSelecionada === ''
+              ? 'bg-orange-50 border-orange-200 text-[#F48024] font-semibold'
+              : 'bg-transparent border-transparent text-[#6A737C] hover:bg-gray-50 hover:border-[#E3E6E8]'"
+            @click="etapaSelecionada = ''"
+          >
+            Todas
+          </button>
+          <button
+            v-for="etapa in etapas"
+            :key="etapa.hash"
+            class="px-3 py-1 rounded-full text-[12px] font-medium transition-all border cursor-pointer"
+            :class="etapaSelecionada === etapa.label
+              ? 'bg-orange-50 border-orange-200 text-[#F48024] font-semibold'
+              : 'bg-transparent border-transparent text-[#6A737C] hover:bg-gray-50 hover:border-[#E3E6E8]'"
+            @click="etapaSelecionada = etapa.label"
+          >
+            {{ etapa.label }}
+          </button>
+        </div>
+
+        <span class="ml-auto text-[12px] text-[#9199A1] hidden sm:block">
+          {{ trilhasFiltradas.length }} resultado{{ trilhasFiltradas.length !== 1 ? 's' : '' }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Conteúdo -->
+    <main class="max-w-[1100px] mx-auto px-7 py-8 pb-16">
+
+      <!-- Carregando -->
+      <div v-if="store.carregando" class="flex flex-col items-center justify-center py-16 gap-3 text-[#9199A1]">
+        <i class="pi pi-spin pi-spinner text-[28px]" />
+        <p class="text-[14px] m-0">Carregando trilhas...</p>
+      </div>
+
+      <!-- Sem resultados -->
+      <div v-else-if="trilhasFiltradas.length === 0" class="flex flex-col items-center justify-center py-16 text-center gap-4">
+        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-[22px] text-[#BABFC4]">
+          <i class="pi pi-search" />
+        </div>
+        <p class="text-[16px] font-semibold text-[#3C3F41] m-0">Nenhuma trilha encontrada</p>
+        <p class="text-[13px] text-[#9199A1] m-0">Tente outros termos ou remova os filtros.</p>
+        <button
+          class="px-4 py-2 border border-[#E3E6E8] rounded-lg bg-white text-[13px] text-[#6A737C] cursor-pointer hover:border-[#BABFC4] hover:text-[#3C3F41] transition-all"
+          @click="termoBusca = ''; etapaSelecionada = ''"
+        >
+          Limpar filtros
+        </button>
+      </div>
+
+      <!-- Grid virtualizado -->
+      <DynamicScroller
+        v-else
+        :items="rows"
+        :min-item-size="260"
+        key-field="key"
+        page-mode
+        class="!overflow-visible"
+      >
+        <template #default="{ item: row, active }">
+          <DynamicScrollerItem
+            :item="row"
+            :active="active"
+            :size-dependencies="[cols, row.items.length]"
+          >
+            <div class="grid gap-5 pb-5" :style="`grid-template-columns: repeat(${cols}, minmax(0, 1fr))`">
+              <RouterLink
+                v-for="trilha in row.items"
+                :key="trilha.hash"
+                :to="`/ava/trilhas/${trilha.hash}`"
+                class="bg-white border border-[#E3E6E8] rounded-xl overflow-hidden no-underline flex flex-col hover:border-[#BABFC4] hover:shadow-xl hover:-translate-y-0.5 transition-all"
+              >
+                <!-- Capa -->
+                <div class="h-24 flex items-center justify-center bg-gradient-to-br relative overflow-hidden" :class="coverMap[trilha.areaColor]">
+                  <img v-if="trilha.capa" :src="trilha.capa" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" alt="" />
+                  <i v-else class="pi pi-bookmark text-[28px] opacity-20 text-[#0C0D0E]" />
+                  <span v-if="isFormador" class="absolute top-2.5 right-2.5 text-[10px] font-bold px-2 py-0.5 rounded-full z-10"
+                    :class="trilha.publicada ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-50 text-[#9199A1] border border-[#E3E6E8]'">
+                    {{ trilha.publicada ? 'Publicada' : 'Rascunho' }}
+                  </span>
+                  <span
+                    class="absolute bottom-2 left-2 flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full z-10"
+                    :class="trilha.restrita
+                      ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                      : 'bg-emerald-50 text-emerald-700 border border-emerald-200'"
+                  >
+                    <i :class="trilha.restrita ? 'pi pi-lock' : 'pi pi-lock-open'" class="text-[10px]" />
+                    {{ trilha.restrita ? 'Restrito' : 'Livre' }}
+                  </span>
+                </div>
+
+                <!-- Body -->
+                <div class="p-4 flex flex-col gap-2 flex-1">
+                  <div class="flex gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" :class="badgeMap[trilha.areaColor]">{{ trilha.area }}</span>
+                    <span class="text-[10px] text-[#9199A1] border border-[#E3E6E8] px-2 py-0.5 rounded-full">{{ trilha.etapa }}</span>
+                  </div>
+
+                  <h2 class="text-[14px] font-bold text-[#0C0D0E] leading-snug m-0">{{ trilha.titulo }}</h2>
+                  <p class="text-[12px] text-[#6A737C] leading-relaxed line-clamp-2 m-0 flex-1">{{ trilha.descricao }}</p>
+
+                  <!-- Progresso (professor) -->
+                  <div v-if="!isFormador" class="flex items-center gap-2">
+                    <div class="flex-1 h-[5px] bg-[#E3E6E8] rounded-full overflow-hidden">
+                      <div class="h-full bg-[#F48024] rounded-full transition-all duration-500" :style="{ width: `${store.getProgresso(trilha.hash)}%` }" />
+                    </div>
+                    <span class="text-[11px] font-bold text-[#F48024] min-w-[28px]">{{ store.getProgresso(trilha.hash) }}%</span>
+                  </div>
+
+                  <!-- Footer -->
+                  <div class="flex gap-3 flex-wrap pt-1 border-t border-gray-50 mt-auto">
+                    <span class="flex items-center gap-1 text-[11px] text-[#9199A1]"><i class="pi pi-layers text-[11px]" /> {{ trilha.totalModulos ?? trilha.modulos.length }} módulos</span>
+                    <span class="flex items-center gap-1 text-[11px] text-[#9199A1]"><i class="pi pi-clock text-[11px]" /> {{ trilha.duracao }}</span>
+                  </div>
+
+                  <!-- Ações rápidas (formador) -->
+                  <div v-if="isFormador" class="flex gap-2 pt-1">
+                    <RouterLink :to="`/ava/trilhas/${trilha.hash}/modulos`" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-md no-underline bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors" @click.stop>
+                      <i class="pi pi-pencil" /> Módulos
+                    </RouterLink>
+                    <RouterLink :to="`/ava/trilhas/${trilha.hash}/relatorios`" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-md no-underline bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition-colors" @click.stop>
+                      <i class="pi pi-chart-bar" /> Relatórios
+                    </RouterLink>
+                  </div>
+                </div>
+              </RouterLink>
+
+              <!-- Placeholders para completar a última linha -->
+              <div v-for="n in (cols - row.items.length)" :key="`pad-${n}`" />
+            </div>
+          </DynamicScrollerItem>
+        </template>
+      </DynamicScroller>
+
+    </main>
+  </div>
+</template>

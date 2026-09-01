@@ -1,0 +1,30 @@
+# Git e tooling
+.git
+.gitignore
+.claude
+.gemini
+.opencode
+.vscode
+
+# Dependências (serão instaladas durante o build)
+backend/vendor
+frontend/node_modules
+
+# Build anterior do frontend
+frontend/dist
+
+# Dados de desenvolvimento do CI4 (não devem entrar na imagem)
+backend/writable/debugbar
+backend/writable/logs
+backend/writable/cache
+backend/writable/session
+
+# Arquivos de testes (não necessários em produção)
+backend/tests
+
+# Código legado não utilizado
+backup-laravel
+
+# Documentação e planos
+*.md
+.env.production.example
