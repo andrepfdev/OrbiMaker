@@ -231,26 +231,26 @@ class OrbiCitySeeder extends Seeder
     private function missao1(): array
     {
         $descobrir = <<<HTML
-<h3>O desafio</h3>
+<h2>O desafio</h2>
 <p>A rede de iluminação de <strong>OrbiCity</strong> caiu. Antes de reconstruir a cidade inteira,
 a comunidade precisa provar que consegue acender <em>um</em> ponto de luz sob controle.</p>
 <p>Neste ciclo você vai viver o <strong>Método Orbi Maker</strong>: <b>Descobrir</b> o problema,
 <b>Planejar</b> a solução, <b>Construir</b> o circuito e o código, <b>Testar</b> e depurar, e
 <b>Compartilhar</b> o resultado.</p>
-<h3>O que é um LED</h3>
+<h2>O que é um LED</h2>
 <p>Um LED emite luz quando a corrente passa no sentido correto. Ele tem <strong>polaridade</strong>:
 a perna maior é o positivo (anodo), a menor é o negativo (catodo). Sempre ligamos um
 <strong>resistor</strong> (220&nbsp;&ohm;) em série para limitar a corrente e não queimar o LED.</p>
 HTML;
 
         $construir = <<<HTML
-<h3>Componentes do Orbi Maker Kit</h3>
+<h2>Componentes do Orbi Maker Kit</h2>
 <ul><li>1 placa (Arduino Nano/Uno)</li><li>1 protoboard</li><li>1 LED</li>
 <li>1 resistor de 220&nbsp;&ohm;</li><li>2 jumpers</li></ul>
-<h3>Ligação</h3>
+<h2>Ligação</h2>
 <ol><li>Pino <code>D13</code> &rarr; resistor &rarr; anodo do LED.</li>
 <li>Catodo do LED &rarr; <code>GND</code>.</li></ol>
-<h3>Programa</h3>
+<h2>Programa</h2>
 <pre data-arquivo="acender_orbis.ino"><code class="language-cpp">void setup() {
   pinMode(13, OUTPUT);   // D13 e uma saida
 }
@@ -267,14 +267,14 @@ repetida no <code>loop()</code>.</p>
 HTML;
 
         $testar = <<<HTML
-<h3>Testar</h3>
+<h2>Testar</h2>
 <p>Enviou o código e nada acendeu? Depure com calma:</p>
 <ul><li>O LED está no sentido certo? Inverta as pernas.</li>
 <li>O resistor está em série (no caminho da corrente)?</li>
 <li>É o mesmo pino no código e no circuito?</li></ul>
-<h3>Desafio de extensão</h3>
+<h2>Desafio de extensão</h2>
 <p>Faça o LED dar <strong>três piscadas rápidas</strong> e depois uma pausa longa — o sinal de "socorro" de Orbis.</p>
-<h3>Compartilhar</h3>
+<h2>Compartilhar</h2>
 <p>Registre um vídeo de 15&nbsp;segundos do seu ponto de luz funcionando e conte, em uma frase,
 o que você mudaria para usar isso com a sua turma.</p>
 HTML;
@@ -322,19 +322,19 @@ HTML;
     private function missao2(): array
     {
         $descobrir = <<<HTML
-<h3>O desafio</h3>
+<h2>O desafio</h2>
 <p>Com a luz de volta, o trânsito de Orbis virou caos. O cruzamento central precisa de um
 <strong>semáforo</strong>: verde, amarelo e vermelho, cada um com o seu tempo.</p>
-<h3>Ideia-chave: estados</h3>
+<h2>Ideia-chave: estados</h2>
 <p>Um semáforo é uma máquina de <strong>estados</strong>: VERDE &rarr; AMARELO &rarr; VERMELHO &rarr; VERDE...
 O programa precisa saber em que estado está e qual vem depois — isso é uma <strong>decisão</strong>.</p>
 HTML;
 
         $construir = <<<HTML
-<h3>Circuito</h3>
+<h2>Circuito</h2>
 <p>Três LEDs (verde em <code>D2</code>, amarelo em <code>D3</code>, vermelho em <code>D4</code>),
 cada um com resistor de 220&nbsp;&ohm; para o GND.</p>
-<h3>Programa</h3>
+<h2>Programa</h2>
 <pre data-arquivo="semaforo_logico.ino"><code class="language-cpp">int estado = 0;
 
 void setup() {
@@ -360,11 +360,11 @@ void acende(int pino) {
 HTML;
 
         $testar = <<<HTML
-<h3>Testar</h3>
+<h2>Testar</h2>
 <p>Só uma luz acesa por vez? Os tempos batem com a vida real (amarelo mais curto)?</p>
-<h3>Desafio de extensão</h3>
+<h2>Desafio de extensão</h2>
 <p>Adicione um <strong>botão de pedestre</strong>: quando pressionado, o próximo ciclo fica mais tempo no vermelho para os carros.</p>
-<h3>Compartilhar</h3>
+<h2>Compartilhar</h2>
 <p>Explique, em 3 linhas, a diferença entre <em>sequência</em> e <em>seleção</em> usando o seu semáforo como exemplo.</p>
 HTML;
 
@@ -411,19 +411,19 @@ HTML;
     private function missao3(): array
     {
         $descobrir = <<<HTML
-<h3>O desafio</h3>
+<h2>O desafio</h2>
 <p>As luzes de Orbis ficam acesas de dia à toa. A comunidade quer <strong>postes que acendem sozinhos</strong> quando escurece.</p>
-<h3>Entrada analógica</h3>
+<h2>Entrada analógica</h2>
 <p>Até agora usamos saídas (LED). Agora entra uma <strong>entrada</strong>: o <strong>LDR</strong> é um
 resistor que muda conforme a luz. Ligado num divisor de tensão, a placa lê um número de
 <code>0</code> a <code>1023</code> em <code>analogRead()</code>.</p>
 HTML;
 
         $construir = <<<HTML
-<h3>Circuito</h3>
+<h2>Circuito</h2>
 <p>LDR entre <code>5V</code> e o pino <code>A0</code>; resistor de 10&nbsp;k&ohm; entre <code>A0</code> e <code>GND</code>
 (divisor de tensão). LED no <code>D9</code> com resistor de 220&nbsp;&ohm;.</p>
-<h3>Programa</h3>
+<h2>Programa</h2>
 <pre data-arquivo="iluminacao_inteligente.ino"><code class="language-cpp">int LIMIAR = 400;  // ajuste testando
 
 void setup() {
@@ -447,12 +447,12 @@ void loop() {
 HTML;
 
         $testar = <<<HTML
-<h3>Testar</h3>
+<h2>Testar</h2>
 <p>A luz "treme" (liga/desliga) na penumbra? Isso é o valor oscilando em volta do limiar.
 Aumente um pouco a diferença (histerese) ou o <code>delay()</code>.</p>
-<h3>Desafio de extensão</h3>
+<h2>Desafio de extensão</h2>
 <p>Faça o brilho do LED ser <em>proporcional</em> à escuridão usando <code>analogWrite()</code> e <code>map()</code>.</p>
-<h3>Compartilhar</h3>
+<h2>Compartilhar</h2>
 <p>Descreva a cadeia <strong>entrada &rarr; decisão &rarr; saída</strong> do seu poste inteligente.</p>
 HTML;
 
@@ -499,17 +499,17 @@ HTML;
     private function missao4(): array
     {
         $planejar = <<<HTML
-<h3>O desafio final</h3>
+<h2>O desafio final</h2>
 <p>Orbis quer uma <strong>rede</strong>: um poste inteligente na praça, um semáforo no cruzamento
 e a luz de emergência do hospital — tudo na mesma placa.</p>
-<h3>Decompor</h3>
+<h2>Decompor</h2>
 <p>Não copie/cole o código três vezes. Quebre o problema em <strong>funções</strong> reutilizáveis:
 <code>posteInteligente(pinoLDR, pinoLED)</code>, <code>semaforo(...)</code>, <code>emergencia(pino)</code>.
 Isso é <strong>decomposição</strong> e <strong>reúso</strong>.</p>
 HTML;
 
         $construir = <<<HTML
-<h3>Esqueleto do projeto</h3>
+<h2>Esqueleto do projeto</h2>
 <pre data-arquivo="rede_de_luz_orbis.ino"><code class="language-cpp">void setup() {
   pinMode(9, OUTPUT);   // poste
   pinMode(6, OUTPUT);   // emergencia
@@ -530,12 +530,12 @@ void posteInteligente(int ldr, int led) {
 HTML;
 
         $testar = <<<HTML
-<h3>Testar</h3>
+<h2>Testar</h2>
 <p>Teste cada função sozinha antes de juntar. Anote os bugs que encontrou e como corrigiu — isso é <strong>depuração</strong>.</p>
-<h3>Documentar</h3>
+<h2>Documentar</h2>
 <p>Monte uma página do projeto com: problema, ideia, foto do circuito, o código comentado,
 o que funcionou e o que ficou para melhorar.</p>
-<h3>Compartilhar — Orbi Maker Expo</h3>
+<h2>Compartilhar — Orbi Maker Expo</h2>
 <p>Prepare uma demonstração de 3 minutos da rede de luz de Orbis e uma proposta de como levar
 esse projeto para a sua turma, ligada a habilidades da BNCC Computação.</p>
 HTML;

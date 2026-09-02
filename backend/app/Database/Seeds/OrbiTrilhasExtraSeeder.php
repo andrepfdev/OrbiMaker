@@ -255,11 +255,11 @@ class OrbiTrilhasExtraSeeder extends Seeder
     private function p2m1(): array
     {
         $descobrir = <<<HTML
-<h3>O desafio</h3>
+<h2>O desafio</h2>
 <p>OrbiCity voltou a enxergar, mas ninguém <em>ouve</em> a cidade. Sem som, não há alarme de incêndio,
 nem aviso de travessia, nem a sirene que chama a brigada. A comunidade quer, primeiro, provar que
 consegue fazer a cidade <strong>emitir um som sob controle</strong>.</p>
-<h3>Como um buzzer faz som</h3>
+<h2>Como um buzzer faz som</h2>
 <p>O <strong>buzzer piezoelétrico</strong> vibra quando recebe um sinal que liga e desliga muito rápido.
 Quantas vezes por segundo ele liga/desliga é a <strong>frequência</strong>, medida em hertz (Hz) — e a
 frequência é o que o ouvido percebe como <em>grave</em> ou <em>agudo</em>. No Arduino, a função
@@ -269,13 +269,13 @@ por um tempo.</p>
 HTML;
 
         $construir = <<<HTML
-<h3>Componentes</h3>
+<h2>Componentes</h2>
 <ul><li>1 placa (Arduino Uno/Nano)</li><li>1 buzzer piezo</li><li>2 jumpers</li>
 <li>(opcional) 1 resistor de 100&nbsp;&ohm; em série para baixar o volume</li></ul>
-<h3>Ligação</h3>
+<h2>Ligação</h2>
 <ol><li>Um terminal do buzzer &rarr; pino <code>D8</code>.</li>
 <li>Outro terminal do buzzer &rarr; <code>GND</code>.</li></ol>
-<h3>Programa: a sirene de Orbis</h3>
+<h2>Programa: a sirene de Orbis</h2>
 <pre data-arquivo="sirene_orbis.ino"><code class="language-cpp">const int BUZZER = 8;
 
 // frequencias (Hz) e duracoes (ms) — dois "sons" alternados
@@ -302,15 +302,15 @@ e o <code>for</code> percorre as duas listas <em>ao mesmo tempo</em> usando o me
 HTML;
 
         $testar = <<<HTML
-<h3>Testar</h3>
+<h2>Testar</h2>
 <ul><li>Não saiu som? Confira se o buzzer é <em>ativo</em> (tem tom próprio) ou <em>passivo</em> —
 o código de <code>tone()</code> é para o <strong>passivo</strong>.</li>
 <li>Som fraco? Tire o resistor de série, ou aproxime as frequências de 2&nbsp;kHz (onde o piezo rende mais).</li>
 <li>Trocou a ordem das notas e a melodia mudou? Então você entendeu o array.</li></ul>
-<h3>Desafio de extensão</h3>
+<h2>Desafio de extensão</h2>
 <p>Escreva as notas de uma frase curta de música conhecida (ex.: "parabéns") preenchendo
 <code>notas[]</code> e <code>duracoes[]</code>. Aumente <code>total</code> conforme o número de notas.</p>
-<h3>Compartilhar</h3>
+<h2>Compartilhar</h2>
 <p>Grave 15&nbsp;segundos do seu buzzer tocando e explique, em uma frase, o que é <strong>frequência</strong>
 para um colega que nunca ouviu esse termo.</p>
 HTML;
@@ -360,10 +360,10 @@ HTML;
     private function p2m2(): array
     {
         $descobrir = <<<HTML
-<h3>O desafio</h3>
+<h2>O desafio</h2>
 <p>Som sozinho não basta: OrbiCity precisa de um <strong>botão de emergência</strong> na praça. Quando
 alguém aperta, a cidade responde na hora — a sirene toca e uma luz vermelha pisca — e para quando solta.</p>
-<h3>Ideia-chave: entrada digital</h3>
+<h2>Ideia-chave: entrada digital</h2>
 <p>Até agora a placa só <em>falava</em> (saídas). Um botão é uma <strong>entrada</strong>: a placa
 <em>pergunta</em> "está apertado?" com <code>digitalRead(pino)</code>, que devolve <code>HIGH</code> ou
 <code>LOW</code>. Para o valor não ficar "solto" quando o botão está livre, usamos o resistor interno
@@ -372,11 +372,11 @@ da placa com <code>pinMode(pino, INPUT_PULLUP)</code> — aí <strong>solto = HI
 HTML;
 
         $construir = <<<HTML
-<h3>Circuito</h3>
+<h2>Circuito</h2>
 <ul><li>Botão entre o pino <code>D2</code> e o <code>GND</code>.</li>
 <li>Buzzer no <code>D8</code> (como na Missão 1).</li>
 <li>LED vermelho no <code>D9</code> com resistor de 220&nbsp;&ohm; para o <code>GND</code>.</li></ul>
-<h3>Programa</h3>
+<h2>Programa</h2>
 <pre data-arquivo="botao_emergencia.ino"><code class="language-cpp">const int BOTAO   = 2;
 const int BUZZER  = 8;
 const int LED     = 9;
@@ -408,15 +408,15 @@ coisa quando o botão está pressionado e outra quando não está.</p>
 HTML;
 
         $testar = <<<HTML
-<h3>Testar</h3>
+<h2>Testar</h2>
 <ul><li>Buzzer toca sozinho sem apertar nada? O botão pode estar ligado no pino errado, ou faltou o
 <code>INPUT_PULLUP</code>.</li>
 <li>Às vezes "não pega" o toque? É o <strong>repique</strong> (bounce) do contato. Um
 <code>delay(20)</code> logo após detectar o aperto já ajuda.</li></ul>
-<h3>Desafio de extensão</h3>
+<h2>Desafio de extensão</h2>
 <p>Faça o alarme <strong>travar ligado</strong>: uma vez apertado, ele continua tocando mesmo depois de
 soltar, até você apertar de novo para desarmar (guarde o estado numa variável <code>bool armado</code>).</p>
-<h3>Compartilhar</h3>
+<h2>Compartilhar</h2>
 <p>Desenhe a cadeia <strong>entrada &rarr; decisão &rarr; saídas</strong> do seu botão de emergência e
 explique onde entra o <code>if / else</code>.</p>
 HTML;
@@ -466,26 +466,26 @@ HTML;
     private function p3m1(): array
     {
         $descobrir = <<<HTML
-<h3>O desafio</h3>
+<h2>O desafio</h2>
 <p>O semáforo da Parte 1 tem tempo fixo: fica 4&nbsp;segundos no verde mesmo às 3&nbsp;da manhã, com a
 rua vazia. Para o trânsito de OrbiCity <em>pensar</em>, ele precisa primeiro <strong>enxergar</strong> os
 carros. Nesta missão você constrói o contador de veículos.</p>
-<h3>Sensor de distância</h3>
+<h2>Sensor de distância</h2>
 <p>O <strong>HC-SR04</strong> (ultrassônico) manda um "clique" que não ouvimos e cronometra o eco de
 volta. Distância = (tempo do eco &times; velocidade do som) &divide; 2. No Arduino, medimos o tempo do
 eco com <code>pulseIn(ECHO, HIGH)</code>.</p>
-<h3>Ideia-chave: detecção de borda</h3>
+<h2>Ideia-chave: detecção de borda</h2>
 <p>Se a gente contar "1" toda vez que a distância for pequena, um carro parado vira 5000 carros. O certo
 é contar só quando a leitura <strong>muda</strong> de "via livre" para "tem carro" — a <strong>borda</strong>
 do evento. Guardamos o estado anterior numa variável e comparamos.</p>
 HTML;
 
         $construir = <<<HTML
-<h3>Circuito</h3>
+<h2>Circuito</h2>
 <ul><li>HC-SR04: <code>VCC</code>&rarr;5V, <code>GND</code>&rarr;GND, <code>TRIG</code>&rarr;<code>D6</code>,
 <code>ECHO</code>&rarr;<code>D7</code>.</li>
 <li>(Reaproveite os 3 LEDs do semáforo da Parte 1 — eles voltam na Missão 2.)</li></ul>
-<h3>Programa</h3>
+<h2>Programa</h2>
 <pre data-arquivo="contador_de_carros.ino"><code class="language-cpp">const int TRIG = 6, ECHO = 7;
 const int LIMITE_CM = 15;   // mais perto que isso = "tem carro"
 
@@ -522,15 +522,15 @@ void loop() {
 HTML;
 
         $testar = <<<HTML
-<h3>Testar</h3>
+<h2>Testar</h2>
 <ul><li>Conta demais? Aumente o <code>delay()</code> ou exija duas leituras seguidas de "tem carro"
 antes de contar.</li>
 <li>Não conta? Veja no Monitor Serial se <code>medirCm()</code> devolve valores coerentes ao aproximar a mão.</li>
 <li>Passe a mão devagar e depois rápido: o contador sobe <strong>uma</strong> vez em cada passagem?</li></ul>
-<h3>Desafio de extensão</h3>
+<h2>Desafio de extensão</h2>
 <p>Meça também o <strong>tempo desde o último carro</strong> com <code>millis()</code>. Se passar mais de
 20&nbsp;segundos sem ninguém, imprima "via vazia" — essa informação abre a Missão 2.</p>
-<h3>Compartilhar</h3>
+<h2>Compartilhar</h2>
 <p>Explique, com o seu contador como exemplo, por que "detectar a borda" é diferente de "detectar o estado".</p>
 HTML;
 
@@ -579,27 +579,27 @@ HTML;
     private function p3m2(): array
     {
         $descobrir = <<<HTML
-<h3>O desafio final de OrbiCity</h3>
+<h2>O desafio final de OrbiCity</h2>
 <p>Agora o semáforo <strong>decide</strong>: se um carro está esperando no vermelho <em>e</em> a via
 principal está sem movimento há um tempo, ele <strong>adianta o verde</strong> para quem espera. Fora
 disso, segue o ciclo normal.</p>
-<h3>Ideia-chave: tempo sem travar (millis)</h3>
+<h2>Ideia-chave: tempo sem travar (millis)</h2>
 <p><code>delay(4000)</code> <em>congela</em> o programa — durante a espera ele não consegue ler sensor
 nenhum. A saída é o <code>millis()</code>, que devolve há quantos milissegundos a placa está ligada.
 Guardamos "quando começou" e perguntamos, a cada volta, <code>if (millis() - inicio &gt;= 4000)</code>.
 Assim o loop continua vivo e o sensor continua sendo lido.</p>
-<h3>Ideia-chave: lógica composta</h3>
+<h2>Ideia-chave: lógica composta</h2>
 <p>A decisão junta condições: <code>carroEsperando &amp;&amp; viaPrincipalVazia</code>. O <code>&amp;&amp;</code>
 ("e") só é verdadeiro quando <strong>as duas</strong> são; o <code>||</code> ("ou") basta uma.</p>
 HTML;
 
         $construir = <<<HTML
-<h3>Circuito</h3>
+<h2>Circuito</h2>
 <ul><li>Semáforo: LEDs verde <code>D2</code>, amarelo <code>D3</code>, vermelho <code>D4</code>
 (resistores de 220&nbsp;&ohm;).</li>
 <li>Sensor da via principal: HC-SR04 em <code>D6</code>/<code>D7</code> (Missão 1).</li>
 <li>Botão "estou esperando" da via secundária no <code>D5</code> (<code>INPUT_PULLUP</code>).</li></ul>
-<h3>Esqueleto do programa</h3>
+<h2>Esqueleto do programa</h2>
 <pre data-arquivo="transito_que_pensa.ino"><code class="language-cpp">unsigned long entrouNoEstado = 0;
 int estado = 0;            // 0=VERDE principal, 1=AMARELO, 2=VERMELHO
 unsigned long ultimoCarro = 0;
@@ -633,16 +633,16 @@ void trocar(int novo) { estado = novo; entrouNoEstado = millis(); }
 HTML;
 
         $testar = <<<HTML
-<h3>Testar</h3>
+<h2>Testar</h2>
 <ul><li>O verde nunca adianta? Verifique <code>viaPrincipalVazia</code> no Monitor Serial — talvez o
 sensor esteja "vendo" algo parado e resetando <code>ultimoCarro</code> sempre.</li>
 <li>O semáforo "pula" o amarelo? Todo estado precisa de um tempo mínimo antes de trocar.</li>
 <li>Force os dois casos: rua vazia + botão apertado (deve adiantar) e rua movimentada + botão
 apertado (não deve adiantar).</li></ul>
-<h3>Desafio de extensão</h3>
+<h2>Desafio de extensão</h2>
 <p>Adicione um <strong>teto de justiça</strong>: a via secundária nunca espera mais de 30&nbsp;segundos,
 mesmo com trânsito intenso na principal.</p>
-<h3>Compartilhar — Fecho da jornada de OrbiCity</h3>
+<h2>Compartilhar — Fecho da jornada de OrbiCity</h2>
 <p>Monte a página do projeto reunindo as três partes (luz, som, trânsito) e prepare uma demonstração de
 3&nbsp;minutos ligando cada missão a uma habilidade da BNCC Computação.</p>
 HTML;
@@ -692,28 +692,28 @@ HTML;
     private function farmM1(): array
     {
         $descobrir = <<<HTML
-<h3>O desafio</h3>
+<h2>O desafio</h2>
 <p>A horta de <strong>OrbiFarm</strong> vive no extremo: de dia o sol resseca a terra, e quando chove
 demais a raiz apodrece. Ninguém consegue ficar o dia todo com o regador. O primeiro passo é fazer a
 horta <strong>dizer como ela está</strong> — medir a umidade do solo.</p>
-<h3>Como o sensor "sente" a água</h3>
+<h2>Como o sensor "sente" a água</h2>
 <p>O <strong>sensor de umidade de solo</strong> tem dois contatos espetados na terra. Água conduz
 eletricidade: terra molhada &rarr; passa mais corrente; terra seca &rarr; passa menos. A placa lê esse
 valor com <code>analogRead(A0)</code>, um número de <code>0</code> a <code>1023</code>.</p>
-<h3>Ideia-chave: calibração</h3>
+<h2>Ideia-chave: calibração</h2>
 <p>Esse número cru não diz "70% de umidade". Cada sensor e cada solo são diferentes. Por isso a gente
 <strong>calibra</strong>: anota o valor no ar/terra seca e o valor na terra encharcada, e usa
 <code>map()</code> para converter a leitura numa porcentagem que faça sentido.</p>
 HTML;
 
         $construir = <<<HTML
-<h3>Componentes</h3>
+<h2>Componentes</h2>
 <ul><li>1 placa (Arduino Uno/Nano)</li><li>1 sensor de umidade de solo (com módulo comparador)</li>
 <li>3 jumpers</li><li>1 copo com terra</li></ul>
-<h3>Ligação</h3>
+<h2>Ligação</h2>
 <ol><li><code>VCC</code>&rarr;5V, <code>GND</code>&rarr;GND.</li>
 <li>Saída analógica <code>AO</code> do módulo &rarr; pino <code>A0</code> da placa.</li></ol>
-<h3>Programa: ler e calibrar</h3>
+<h2>Programa: ler e calibrar</h2>
 <pre data-arquivo="solo_fala.ino"><code class="language-cpp">// AJUSTE estes dois com o SEU sensor:
 int SECO    = 850;   // leitura na terra seca
 int MOLHADO = 380;   // leitura na terra encharcada
@@ -739,15 +739,15 @@ em <code>SECO</code>; molhe bem a terra, espete o sensor e anote <code>cru</code
 HTML;
 
         $testar = <<<HTML
-<h3>Testar</h3>
+<h2>Testar</h2>
 <ul><li>A porcentagem passa de 100 ou fica negativa? Faltou o <code>constrain()</code>, ou os valores
 <code>SECO</code>/<code>MOLHADO</code> estão trocados.</li>
 <li>O valor pula muito? Faça a média de 10 leituras antes de mostrar.</li>
 <li>Regue a terra aos poucos e observe a umidade subir no Monitor Serial — está coerente?</li></ul>
-<h3>Desafio de extensão</h3>
+<h2>Desafio de extensão</h2>
 <p>Acenda um LED <strong>verde</strong> quando a umidade estiver entre 40% e 70% (faixa boa) e um
 <strong>vermelho</strong> fora disso — um "semáforo da horta".</p>
-<h3>Compartilhar</h3>
+<h2>Compartilhar</h2>
 <p>Explique, com os seus números, por que a <strong>calibração</strong> é obrigatória e o que
 <code>map()</code> faz com a leitura crua.</p>
 HTML;
@@ -797,25 +797,25 @@ HTML;
     private function farmM2(): array
     {
         $descobrir = <<<HTML
-<h3>O desafio</h3>
+<h2>O desafio</h2>
 <p>A horta já sabe dizer que está com sede. Agora ela precisa <strong>agir</strong>: quando a umidade
 cai abaixo de um limite, a bomba liga por um tempo e rega; quando a terra volta a um nível bom, para.</p>
-<h3>Ideia-chave: atuador com relé</h3>
+<h2>Ideia-chave: atuador com relé</h2>
 <p>Uma bomba puxa muito mais corrente do que um pino da placa aguenta. O <strong>relé</strong> é um
 interruptor comandado pela placa: <code>digitalWrite(RELE, HIGH)</code> fecha o circuito da bomba.
 (Na bancada, um LED no lugar do relé já serve para testar a lógica.)</p>
-<h3>Ideia-chave: histerese</h3>
+<h2>Ideia-chave: histerese</h2>
 <p>Se a bomba ligar em "abaixo de 40%" e desligar em "acima de 40%", ela vai ligar e desligar sem
 parar quando a umidade ficar rondando os 40%. A solução é usar <strong>dois limites</strong>: liga em
 30% e só desliga em 55%. Essa folga é a <strong>histerese</strong>.</p>
 HTML;
 
         $construir = <<<HTML
-<h3>Circuito</h3>
+<h2>Circuito</h2>
 <ul><li>Sensor de umidade em <code>A0</code> (calibrado na Missão 1).</li>
 <li>Módulo relé: <code>IN</code>&rarr;<code>D7</code>, <code>VCC</code>&rarr;5V, <code>GND</code>&rarr;GND
 (ou um LED + resistor de 220&nbsp;&ohm; no <code>D7</code> para simular a bomba).</li></ul>
-<h3>Programa</h3>
+<h2>Programa</h2>
 <pre data-arquivo="rega_automatica.ino"><code class="language-cpp">const int RELE = 7;
 int SECO = 850, MOLHADO = 380;
 
@@ -862,16 +862,16 @@ relé começa <strong>desligado</strong> no <code>setup()</code>.</p>
 HTML;
 
         $testar = <<<HTML
-<h3>Testar</h3>
+<h2>Testar</h2>
 <ul><li>A bomba "gagueja" (liga/desliga rápido)? Aumente a distância entre <code>LIGA_EM</code> e
 <code>DESLIGA_EM</code>.</li>
 <li>Nunca desliga? A umidade pode não estar chegando a <code>DESLIGA_EM</code> — o
 <code>TEMPO_MAX_REGA</code> é a rede de segurança que evita alagar.</li>
 <li>Seque e molhe a terra à mão e acompanhe as mensagens "LIGADA/DESLIGADA" no Monitor Serial.</li></ul>
-<h3>Desafio de extensão</h3>
+<h2>Desafio de extensão</h2>
 <p>Não regue à noite: some um sensor de luz (LDR) e só permita ligar a bomba quando houver claridade —
 condição composta com <code>&amp;&amp;</code>.</p>
-<h3>Compartilhar</h3>
+<h2>Compartilhar</h2>
 <p>Desenhe o ciclo <strong>ler umidade &rarr; decidir &rarr; acionar bomba &rarr; ler de novo</strong> e
 explique, no seu desenho, onde está a histerese e por que ela existe.</p>
 HTML;

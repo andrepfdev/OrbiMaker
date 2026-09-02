@@ -59,6 +59,12 @@ function isAtivo(to: string) {
 
 <template>
   <div class="min-h-screen bg-[#F8F9F9] font-[Inter,sans-serif]">
+    <a
+      href="#conteudo-ava"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#6A42C2] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Pular para o conteúdo
+    </a>
     <Toast position="top-right" />
     <ConfirmDialog />
     <AccessibilityBar />
@@ -127,7 +133,8 @@ function isAtivo(to: string) {
         <button
           class="flex md:hidden items-center justify-center w-9 h-9 bg-[#1b1b4b]/5 border border-[#1b1b4b]/12 rounded-lg text-[#1b1b4b]/70 text-[15px] cursor-pointer transition-all hover:bg-[#1b1b4b]/10 hover:text-[#1b1b4b]"
           @click="menuAberto = !menuAberto"
-          aria-label="Abrir menu"
+          :aria-label="menuAberto ? 'Fechar menu' : 'Abrir menu'"
+          :aria-expanded="menuAberto"
         >
           <i :class="menuAberto ? 'pi pi-times' : 'pi pi-bars'" />
         </button>
@@ -231,7 +238,7 @@ function isAtivo(to: string) {
     </Transition>
 
     <!-- Page content -->
-    <main>
+    <main id="conteudo-ava">
       <RouterView />
     </main>
   </div>

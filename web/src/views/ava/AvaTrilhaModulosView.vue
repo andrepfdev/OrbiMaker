@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { ref, shallowRef, computed, watch, nextTick, onMounted } from 'vue'
+import { ref, shallowRef, computed, watch, nextTick, onMounted, onBeforeUnmount, defineAsyncComponent } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { useTrilhasStore } from '@/stores/trilhas'
 import { useAuthStore } from '@/stores/auth'
 import { useCertificadosStore } from '@/stores/certificados'
 import type { Aula, Modulo, AulaFormData, AvaliacaoResumo } from '@/stores/trilhas'
-import RichTextEditor from '@/components/RichTextEditor.vue'
-import AvaliacaoEditor from '@/components/avaliacao/AvaliacaoEditor.vue'
+// Só o formador edita — carrega o editor rico e o de avaliação sob demanda,
+// fora do bundle de quem só está lendo a trilha.
+const RichTextEditor = defineAsyncComponent(() => import('@/components/RichTextEditor.vue'))
+const AvaliacaoEditor = defineAsyncComponent(() => import('@/components/avaliacao/AvaliacaoEditor.vue'))
 import AvaliacaoPlayer from '@/components/avaliacao/AvaliacaoPlayer.vue'
 import { getHabilidade } from '@/data/bncc-orbicity'
 import ConteudoAula from '@/components/ConteudoAula.vue'
@@ -52,6 +54,14 @@ const novaAulaModuloId = ref<string | null>(null)
 
 // Controle do drawer (mobile)
 const sidebarAberta = ref(false)
+const drawerEl = ref<HTMLElement | null>(null)
+
+// Drawer como diálogo modal no mobile: trava o scroll de fundo e move o foco.
+watch(sidebarAberta, (aberta) => {
+  document.body.style.overflow = aberta ? 'hidden' : ''
+  if (aberta) nextTick(() => drawerEl.value?.focus())
+})
+onBeforeUnmount(() => { document.body.style.overflow = '' })
 
 function selecionarAula(modulo: Modulo, aula: Aula) {
   moduloAtual.value = modulo
@@ -496,6 +506,8 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
       <!-- Toggle sidebar (mobile) -->
       <button
         class="lg:hidden shrink-0 flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[#E3E6E8] bg-white text-[12px] font-semibold text-[var(--foreground)] cursor-pointer hover:border-[#6A42C2] hover:text-[#6A42C2] transition-colors"
+        aria-controls="modulos-drawer"
+        :aria-expanded="sidebarAberta"
         @click="sidebarAberta = !sidebarAberta"
       >
         <i class="pi pi-list text-[11px]" />
@@ -527,18 +539,26 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
 
         <!-- ── SIDEBAR ── -->
         <aside
+          id="modulos-drawer"
+          ref="drawerEl"
+          tabindex="-1"
+          :role="sidebarAberta ? 'dialog' : undefined"
+          :aria-modal="sidebarAberta ? 'true' : undefined"
+          aria-label="Módulos da trilha"
           class="fixed top-[110px] right-0 bottom-0 z-30 w-[85vw] max-w-[320px] overflow-y-auto
                  bg-white border-l border-[#E3E6E8] flex flex-col
-                 transition-transform duration-300 ease-in-out
+                 transition-transform duration-300 ease-in-out outline-none
                  lg:static lg:inset-auto lg:z-auto lg:w-[300px] lg:max-w-none lg:overflow-visible
                  lg:border lg:border-[#E3E6E8] lg:rounded-xl lg:shrink-0 lg:self-start lg:sticky lg:top-6"
           :class="sidebarAberta ? 'translate-x-0 shadow-2xl' : 'translate-x-full lg:translate-x-0'"
+          @keydown.esc="sidebarAberta = false"
         >
           <!-- Header sidebar -->
           <div class="px-4 py-3 border-b border-gray-100 shrink-0 flex items-center justify-between">
             <p class="text-[11px] font-bold uppercase tracking-widest text-[var(--muted-foreground)] p-2 m-0">Módulos</p>
             <button
               class="lg:hidden w-7 h-7 flex items-center justify-center rounded-lg text-[var(--muted-foreground)] hover:bg-gray-100 cursor-pointer border-none bg-transparent"
+              aria-label="Fechar"
               @click="sidebarAberta = false"
             >
               <i class="pi pi-times text-[12px]" />
@@ -785,7 +805,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
         </aside>
 
         <!-- ── CONTEÚDO ── -->
-        <main class="flex-1 min-w-0 pb-16 lg:pb-10">
+        <div class="flex-1 min-w-0 pb-16 lg:pb-10">
 
           <!-- Editor de avaliação (formador) -->
           <div v-if="editorAvaliacaoModulo !== null" class="p-4 sm:p-6 lg:p-7">
@@ -1035,7 +1055,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
             </div>
 
           </template>
-        </main>
+        </div>
 
       </div>
     </div>
