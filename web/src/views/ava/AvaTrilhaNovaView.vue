@@ -164,7 +164,7 @@ const previewBadge = computed(() => badgeMap[form.value.areaColor] ?? badgeMap.b
             <label class="text-[12px] font-bold text-[#6A737C] uppercase tracking-wider">Título *</label>
             <input
               v-model="form.titulo"
-              class="w-full px-3 py-2.5 border border-[#E3E6E8] rounded-lg text-[15px] text-[#0C0D0E] font-semibold outline-none focus:border-[#F48024] transition-colors bg-white"
+              class="w-full px-3 py-2.5 border border-[#E3E6E8] rounded-lg text-[15px] text-[#0C0D0E] font-semibold outline-none focus:border-[#6A42C2] transition-colors bg-white"
               placeholder="Ex: Trilha de Alfabetização nos Anos Iniciais"
               maxlength="100"
             />
@@ -180,7 +180,7 @@ const previewBadge = computed(() => badgeMap[form.value.areaColor] ?? badgeMap.b
             <textarea
               v-model="form.descricao"
               rows="4"
-              class="w-full px-3 py-2.5 border border-[#E3E6E8] rounded-lg text-[14px] text-[#3C3F41] outline-none focus:border-[#F48024] transition-colors bg-white resize-y font-[inherit] leading-relaxed"
+              class="w-full px-3 py-2.5 border border-[#E3E6E8] rounded-lg text-[14px] text-[#3C3F41] outline-none focus:border-[#6A42C2] transition-colors bg-white resize-y font-[inherit] leading-relaxed"
               placeholder="Descreva o objetivo, público-alvo e o que o professor irá aprender nesta trilha..."
               maxlength="500"
             />
@@ -227,19 +227,19 @@ const previewBadge = computed(() => badgeMap[form.value.areaColor] ?? badgeMap.b
               v-else
               class="border-2 border-dashed rounded-xl flex flex-col items-center justify-center gap-3 py-9 cursor-pointer transition-all"
               :class="arrastandoCapa
-                ? 'border-[#F48024] bg-orange-50'
-                : 'border-[#BABFC4] hover:border-[#F48024] hover:bg-orange-50'"
+                ? 'border-[#6A42C2] bg-violet-50'
+                : 'border-[#BABFC4] hover:border-[#6A42C2] hover:bg-violet-50'"
               @click="abrirUpload"
               @dragover.prevent="arrastandoCapa = true"
               @dragleave="arrastandoCapa = false"
               @drop.prevent="onDrop"
             >
               <div class="w-12 h-12 rounded-xl flex items-center justify-center"
-                :class="arrastandoCapa ? 'bg-orange-100' : 'bg-gray-100'">
-                <i class="pi pi-image text-[22px]" :class="arrastandoCapa ? 'text-[#F48024]' : 'text-[#9199A1]'" />
+                :class="arrastandoCapa ? 'bg-violet-100' : 'bg-gray-100'">
+                <i class="pi pi-image text-[22px]" :class="arrastandoCapa ? 'text-[#6A42C2]' : 'text-[#9199A1]'" />
               </div>
               <div class="text-center">
-                <p class="text-[13px] font-semibold m-0" :class="arrastandoCapa ? 'text-[#F48024]' : 'text-[#3C3F41]'">
+                <p class="text-[13px] font-semibold m-0" :class="arrastandoCapa ? 'text-[#6A42C2]' : 'text-[#3C3F41]'">
                   {{ arrastandoCapa ? 'Solte a imagem aqui' : 'Clique ou arraste uma imagem' }}
                 </p>
                 <p class="text-[12px] text-[#9199A1] m-0 mt-0.5">A capa será exibida no card da trilha</p>
@@ -257,7 +257,7 @@ const previewBadge = computed(() => badgeMap[form.value.areaColor] ?? badgeMap.b
                 :key="a.label"
                 class="flex flex-col items-center gap-1.5 px-2 py-3 rounded-lg border text-[12px] font-semibold cursor-pointer transition-all"
                 :class="form.area === a.label
-                  ? 'border-[#F48024] bg-orange-50 text-[#F48024]'
+                  ? 'border-[#6A42C2] bg-violet-50 text-[#6A42C2]'
                   : 'border-[#E3E6E8] bg-transparent text-[#6A737C] hover:bg-gray-50 hover:border-[#BABFC4]'"
                 @click="selecionarArea(a.hash, a.label, a.color)"
               >
@@ -280,7 +280,7 @@ const previewBadge = computed(() => badgeMap[form.value.areaColor] ?? badgeMap.b
                 :key="etapa.hash"
                 class="px-3.5 py-2 rounded-lg border text-[13px] font-semibold cursor-pointer transition-all"
                 :class="form.etapa === etapa.label
-                  ? 'border-[#F48024] bg-orange-50 text-[#F48024]'
+                  ? 'border-[#6A42C2] bg-violet-50 text-[#6A42C2]'
                   : 'border-[#E3E6E8] bg-transparent text-[#6A737C] hover:bg-gray-50 hover:border-[#BABFC4]'"
                 @click="form.etapaHash = etapa.hash; form.etapa = etapa.label"
               >
@@ -304,7 +304,7 @@ const previewBadge = computed(() => badgeMap[form.value.areaColor] ?? badgeMap.b
               </div>
               <button
                 class="relative w-10 h-6 rounded-full transition-colors cursor-pointer border-none"
-                :class="form.publicada ? 'bg-[#F48024]' : 'bg-[#E3E6E8]'"
+                :class="form.publicada ? 'bg-[#6A42C2]' : 'bg-[#E3E6E8]'"
                 @click="form.publicada = !form.publicada"
               >
                 <span class="absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all duration-200"
@@ -320,7 +320,7 @@ const previewBadge = computed(() => badgeMap[form.value.areaColor] ?? badgeMap.b
               </div>
               <button
                 class="relative w-10 h-6 rounded-full transition-colors cursor-pointer border-none"
-                :class="form.restrita ? 'bg-[#F48024]' : 'bg-[#E3E6E8]'"
+                :class="form.restrita ? 'bg-[#6A42C2]' : 'bg-[#E3E6E8]'"
                 @click="form.restrita = !form.restrita"
               >
                 <span class="absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all duration-200"
@@ -376,7 +376,7 @@ const previewBadge = computed(() => badgeMap[form.value.areaColor] ?? badgeMap.b
           <!-- Ações -->
           <button
             class="flex items-center justify-center gap-2 w-full py-3.5 rounded-[10px] text-[14px] font-bold transition-all"
-            :class="salvando ? 'bg-orange-300 cursor-not-allowed text-white' : 'bg-[#F48024] hover:bg-[#e06b00] text-white cursor-pointer'"
+            :class="salvando ? 'bg-violet-300 cursor-not-allowed text-white' : 'bg-[#6A42C2] hover:bg-[#5A34AD] text-white cursor-pointer'"
             :disabled="salvando"
             @click="salvar"
           >

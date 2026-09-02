@@ -40,7 +40,7 @@ const maisDestaques = computed(() =>
 
 // ── Helpers de cor ─────────────────────────────────────────────────────────
 const tipoStyleMap: Record<string, { badge: string; dot: string; border: string }> = {
-    orange: { badge: 'text-[#F48024] bg-[#FFF4EC] border border-[#F48024]/20', dot: 'bg-[#F48024]', border: 'border-[#F48024]' },
+    orange: { badge: 'text-[#6A42C2] bg-[#FFF4EC] border border-[#6A42C2]/20', dot: 'bg-[#6A42C2]', border: 'border-[#6A42C2]' },
     green:  { badge: 'text-emerald-700 bg-emerald-50 border border-emerald-200', dot: 'bg-emerald-500', border: 'border-emerald-500' },
     amber:  { badge: 'text-amber-700 bg-amber-50 border border-amber-200',       dot: 'bg-amber-500',   border: 'border-amber-500' },
     blue:   { badge: 'text-blue-700 bg-blue-50 border border-blue-200',          dot: 'bg-blue-500',    border: 'border-blue-500' },
@@ -68,14 +68,14 @@ function copiarLink() {
     <div class="min-h-screen bg-[#F8F9F9] text-[#3C3F41] font-[Inter,sans-serif] antialiased flex flex-col">
 
         <!-- HEADER -->
-        <header class="bg-[#14532D] text-white sticky top-0 z-[100] border-b border-white/5" role="banner">
+        <header class="bg-[#1B1B4B] text-white sticky top-0 z-[100] border-b border-white/5" role="banner">
             <div class="max-w-7xl mx-auto px-6 h-[60px] flex items-center justify-between gap-4">
                 <RouterLink
                     to="/"
                     class="flex items-center gap-2 text-white font-semibold text-lg no-underline"
-                    aria-label="Portal da Educação de Grajaú – página inicial"
+                    aria-label="Portal Orbi Maker – página inicial"
                 >
-                    <img src="/images/logo-colors.svg" alt="AVA Grajaú" class="h-8" />
+                    <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-8" />
                 </RouterLink>
 
                 <nav class="hidden md:flex gap-0.5" role="navigation" aria-label="Menu principal">
@@ -87,7 +87,7 @@ function copiarLink() {
 
                 <div class="hidden md:block">
                     <UserMenu v-if="auth.isAuthenticated" />
-                    <RouterLink v-else to="/login" class="inline-flex items-center gap-1.5 bg-[#F48024] text-white font-medium text-sm px-4 py-1.5 rounded hover:bg-[#DA6B0F] transition-colors">
+                    <RouterLink v-else to="/login" class="inline-flex items-center gap-1.5 bg-[#6A42C2] text-white font-medium text-sm px-4 py-1.5 rounded hover:bg-[#5A34AD] transition-colors">
                         Entrar
                     </RouterLink>
                 </div>
@@ -107,10 +107,10 @@ function copiarLink() {
                 <RouterLink to="/eventos" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Eventos</RouterLink>
                 <RouterLink to="/noticias" class="text-white text-sm py-2.5 border-b border-white/8" @click="menuAberto = false">Notícias</RouterLink>
                 <RouterLink to="/formadores" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Formadores</RouterLink>
-                <RouterLink v-if="auth.isAuthenticated" to="/ava" class="mt-3 bg-[#02643A] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#024d2d] transition-colors" @click="menuAberto = false">
+                <RouterLink v-if="auth.isAuthenticated" to="/ava" class="mt-3 bg-[#1B1B4B] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#024d2d] transition-colors" @click="menuAberto = false">
                     Ir para o AVA
                 </RouterLink>
-                <RouterLink v-else to="/login" class="mt-3 bg-[#F48024] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#DA6B0F] transition-colors" @click="menuAberto = false">
+                <RouterLink v-else to="/login" class="mt-3 bg-[#6A42C2] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#5A34AD] transition-colors" @click="menuAberto = false">
                     Entrar
                 </RouterLink>
             </div>
@@ -127,16 +127,16 @@ function copiarLink() {
             <!-- 404 -->
             <div v-else-if="!noticia" class="flex flex-col items-center justify-center py-20 gap-3">
                 <p class="text-gray-400 text-[15px]">Notícia não encontrada.</p>
-                <RouterLink to="/noticias" class="text-[#F48024] text-sm font-semibold">← Voltar para notícias</RouterLink>
+                <RouterLink to="/noticias" class="text-[#6A42C2] text-sm font-semibold">← Voltar para notícias</RouterLink>
             </div>
 
             <template v-else>
 
             <!-- Breadcrumb -->
             <nav class="text-xs text-[#9199A1] mb-6 flex flex-wrap items-center gap-1" aria-label="Caminho de navegação">
-                <RouterLink to="/"          class="hover:text-[#F48024] transition-colors">Início</RouterLink>
+                <RouterLink to="/"          class="hover:text-[#6A42C2] transition-colors">Início</RouterLink>
                 <span class="text-[#BABFC4]">/</span>
-                <RouterLink to="/noticias" class="hover:text-[#F48024] transition-colors">Notícias</RouterLink>
+                <RouterLink to="/noticias" class="hover:text-[#6A42C2] transition-colors">Notícias</RouterLink>
                 <span class="text-[#BABFC4]">/</span>
                 <span class="text-[#6A737C] line-clamp-1">{{ noticia.titulo }}</span>
             </nav>
@@ -218,7 +218,7 @@ function copiarLink() {
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                                 Anterior
                             </p>
-                            <p class="text-xs font-medium text-[#0C0D0E] group-hover:text-[#F48024] leading-snug transition-colors">
+                            <p class="text-xs font-medium text-[#0C0D0E] group-hover:text-[#6A42C2] leading-snug transition-colors">
                                 {{ noticia.anterior.titulo }}
                             </p>
                         </RouterLink>
@@ -233,7 +233,7 @@ function copiarLink() {
                                 Próxima
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                             </p>
-                            <p class="text-xs font-medium text-[#0C0D0E] group-hover:text-[#F48024] leading-snug transition-colors">
+                            <p class="text-xs font-medium text-[#0C0D0E] group-hover:text-[#6A42C2] leading-snug transition-colors">
                                 {{ noticia.proximo.titulo }}
                             </p>
                         </RouterLink>
@@ -246,7 +246,7 @@ function copiarLink() {
                     <!-- Mais publicações -->
                     <div class="bg-white border border-[#E3E6E8] rounded-xl overflow-hidden">
                         <div class="px-4 py-3 border-b border-[#E3E6E8]">
-                            <h2 class="text-xs font-semibold uppercase tracking-widest text-[#F48024]">Mais publicações</h2>
+                            <h2 class="text-xs font-semibold uppercase tracking-widest text-[#6A42C2]">Mais publicações</h2>
                         </div>
                         <div class="divide-y divide-[#F3F4F5]">
                             <RouterLink
@@ -263,13 +263,13 @@ function copiarLink() {
                                     </svg>
                                 </div>
                                 <div>
-                                    <p class="text-xs font-medium text-[#0C0D0E] group-hover:text-[#F48024] leading-snug transition-colors">{{ item.titulo }}</p>
+                                    <p class="text-xs font-medium text-[#0C0D0E] group-hover:text-[#6A42C2] leading-snug transition-colors">{{ item.titulo }}</p>
                                     <p class="text-[0.68rem] text-[#9199A1] mt-0.5">{{ formatarDataNoticia(item.data_publicacao) }}</p>
                                 </div>
                             </RouterLink>
                         </div>
                         <div class="px-4 py-3 border-t border-[#E3E6E8]">
-                            <RouterLink to="/noticias" class="text-[#F48024] text-xs font-medium hover:underline underline-offset-2">
+                            <RouterLink to="/noticias" class="text-[#6A42C2] text-xs font-medium hover:underline underline-offset-2">
                                 Ver todos →
                             </RouterLink>
                         </div>
@@ -278,7 +278,7 @@ function copiarLink() {
                     <!-- Trilhas relacionadas -->
                     <div v-if="trilhasRelacionadas.length" class="bg-white border border-[#E3E6E8] rounded-xl overflow-hidden">
                         <div class="px-4 py-3 border-b border-[#E3E6E8]">
-                            <h2 class="text-xs font-semibold uppercase tracking-widest text-[#F48024]">Trilhas disponíveis</h2>
+                            <h2 class="text-xs font-semibold uppercase tracking-widest text-[#6A42C2]">Trilhas disponíveis</h2>
                         </div>
                         <div class="divide-y divide-[#F3F4F5]">
                             <RouterLink
@@ -288,16 +288,16 @@ function copiarLink() {
                                 class="flex items-center gap-3 px-4 py-3 hover:bg-[#F8F9F9] group transition-colors"
                             >
                                 <div
-                                    class="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center shrink-0"
+                                    class="w-8 h-8 rounded-lg bg-violet-50 flex items-center justify-center shrink-0"
                                 >
                                     <svg
-                                        class="w-3.5 h-3.5 text-[#F48024]"
+                                        class="w-3.5 h-3.5 text-[#6A42C2]"
                                         fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
                                     >
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/>
                                     </svg>
                                 </div>
-                                <p class="text-xs font-medium text-[#0C0D0E] group-hover:text-[#F48024] transition-colors">{{ t.titulo }}</p>
+                                <p class="text-xs font-medium text-[#0C0D0E] group-hover:text-[#6A42C2] transition-colors">{{ t.titulo }}</p>
                             </RouterLink>
                         </div>
                     </div>
@@ -312,8 +312,8 @@ function copiarLink() {
         <!-- FOOTER -->
         <footer class="bg-[#0C0D0E] text-white/55 pt-8 pb-5 mt-8 border-t border-white/5">
             <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-between gap-4 text-xs text-white/30">
-                <span>© 2025 Secretaria Municipal de Educação de Grajaú (MA)</span>
-                <span>Desenvolvido para a rede municipal de ensino</span>
+                <span>© 2025 Orbi Maker · OrbiHub Sistemas</span>
+                <span>Orbi Maker · OrbiHub Sistemas</span>
             </div>
         </footer>
     </div>
@@ -353,7 +353,7 @@ function copiarLink() {
     font-size: 0.9375rem;
 }
 .article-body :deep(blockquote) {
-    border-left: 3px solid #F48024;
+    border-left: 3px solid #6A42C2;
     padding-left: 1.25rem;
     margin: 1.75rem 0;
 }

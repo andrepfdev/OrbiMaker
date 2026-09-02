@@ -47,7 +47,7 @@ const gradientesFormador = [
   'from-emerald-400 to-teal-500',
   'from-blue-400 to-indigo-500',
   'from-violet-400 to-purple-500',
-  'from-amber-400 to-orange-500',
+  'from-amber-400 to-violet-500',
   'from-rose-400 to-pink-500',
   'from-cyan-400 to-blue-500',
 ];
@@ -181,7 +181,7 @@ function gradientOverlayStyle(overlay: string): Record<string, string> {
     'from-black/90 to-black/60': 'linear-gradient(to right, rgba(0,0,0,0.90), rgba(0,0,0,0.60))',
     'from-blue-950/90 to-blue-900/40': 'linear-gradient(to right, rgba(23,37,84,0.90), rgba(30,58,138,0.40))',
     'from-emerald-950/90 to-emerald-900/40': 'linear-gradient(to right, rgba(2,44,34,0.90), rgba(6,78,59,0.40))',
-    'from-orange-950/85 to-orange-600/30': 'linear-gradient(to right, rgba(67,20,7,0.85), rgba(234,88,12,0.30))',
+    'from-violet-950/85 to-violet-600/30': 'linear-gradient(to right, rgba(67,20,7,0.85), rgba(234,88,12,0.30))',
     'from-purple-950/90 to-purple-800/35': 'linear-gradient(to right, rgba(59,7,100,0.90), rgba(107,33,168,0.35))',
     'from-slate-900/90 to-slate-700/30': 'linear-gradient(to right, rgba(15,23,42,0.90), rgba(51,65,85,0.30))',
     'from-black/50 to-black/10': 'linear-gradient(to right, rgba(0,0,0,0.50), rgba(0,0,0,0.10))',
@@ -264,7 +264,7 @@ const menuAberto = ref(false);
   <div class="min-h-screen font-[Inter,sans-serif] antialiased bg-[#F8F9F9] text-[#3C3F41]">
     <!-- SKIP LINK -->
     <a href="#conteudo"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-[9999] focus:bg-[#F48024] focus:text-white focus:px-4 focus:py-2 focus:rounded-br-lg focus:font-medium">
+      class="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-[9999] focus:bg-[#6A42C2] focus:text-white focus:px-4 focus:py-2 focus:rounded-br-lg focus:font-medium">
       Ir para o conteúdo principal
     </a>
 
@@ -272,11 +272,11 @@ const menuAberto = ref(false);
     <AccessibilityBar />
 
     <!-- HEADER -->
-    <!-- BG do header: bg-[#14532D] -->
-    <header class="bg-[#14532D] text-white sticky top-0 z-[100] border-b border-white/5" role="banner">
+    <!-- BG do header: bg-[#1B1B4B] -->
+    <header class="bg-[#1B1B4B] text-white sticky top-0 z-[100] border-b border-white/5" role="banner">
       <div class="max-w-7xl mx-auto px-6 h-[60px] flex items-center justify-between gap-4">
-        <a href="/" class="flex items-center no-underline" aria-label="Portal da Educação de Grajaú – página inicial">
-          <img src="/images/logo-colors.svg" alt="AVA Grajaú" class="h-8" />
+        <a href="/" class="flex items-center no-underline" aria-label="Portal Orbi Maker – página inicial">
+          <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-8" />
         </a>
 
         <!-- Nav desktop -->
@@ -315,7 +315,7 @@ const menuAberto = ref(false);
         <div class="hidden md:block">
           <UserMenu v-if="auth.isAuthenticated" />
           <RouterLink v-else to="/login"
-            class="inline-flex items-center gap-1.5 bg-[#F48024] text-white font-medium text-sm px-4 py-1.5 rounded hover:bg-[#DA6B0F] transition-colors">
+            class="inline-flex items-center gap-1.5 bg-[#6A42C2] text-white font-medium text-sm px-4 py-1.5 rounded hover:bg-[#5A34AD] transition-colors">
             Entrar
           </RouterLink>
         </div>
@@ -342,7 +342,7 @@ const menuAberto = ref(false);
           class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white transition-colors"
           @click="menuAberto = false">Formadores</RouterLink>
         <RouterLink to="/login" v-if="!auth.isAuthenticated"
-          class="mt-3 bg-[#F48024] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#DA6B0F] transition-colors"
+          class="mt-3 bg-[#6A42C2] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#5A34AD] transition-colors"
           @click="menuAberto = false">
           Entrar
         </RouterLink>
@@ -362,7 +362,7 @@ const menuAberto = ref(false);
       } : {}">
       <div class="absolute inset-0" :style="slideAtual ? gradientOverlayStyle(slideAtual.gradient_overlay) : {}"
         aria-hidden="true" />
-      <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#F48024]/[0.03] blur-3xl"
+      <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#6A42C2]/[0.03] blur-3xl"
         aria-hidden="true" />
 
       <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-10 relative z-10">
@@ -371,16 +371,16 @@ const menuAberto = ref(false);
           <Transition name="hero-fade" mode="out-in">
             <div :key="heroIndex">
               <div
-                class="inline-flex items-center gap-2 bg-[#F48024]/10 border border-[#F48024]/20 text-[#F48024] text-xs tracking-wider uppercase font-medium px-3 py-1.5 rounded-full mb-5"
+                class="inline-flex items-center gap-2 bg-[#6A42C2]/10 border border-[#6A42C2]/20 text-[#6A42C2] text-xs tracking-wider uppercase font-medium px-3 py-1.5 rounded-full mb-5"
                 aria-hidden="true">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#F48024] inline-block"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#6A42C2] inline-block"></span>
                 {{ slideAtual.badge }}
               </div>
 
               <h1 id="hero-heading"
                 class="font-[Fraunces,serif] font-bold text-[clamp(1.9rem,4vw,3rem)] leading-[1.15] mb-5 text-white">
                 {{ slideAtual.titulo_linha1 }}<br />
-                <em class="text-[#F48024] not-italic">{{ slideAtual.titulo_destaque }}</em><br />
+                <em class="text-[#6A42C2] not-italic">{{ slideAtual.titulo_destaque }}</em><br />
                 {{ slideAtual.titulo_linha3 }}
               </h1>
 
@@ -391,7 +391,7 @@ const menuAberto = ref(false);
               <div class="flex flex-wrap gap-3">
                 <a v-for="cta in slideAtual.ctas" :key="cta.label" :href="cta.href"
                   :class="cta.primary
-                    ? 'bg-[#F48024] text-white hover:bg-[#DA6B0F] hover:-translate-y-px'
+                    ? 'bg-[#6A42C2] text-white hover:bg-[#5A34AD] hover:-translate-y-px'
                     : 'bg-transparent text-white border border-white hover:border-white/80 hover:text-white'"
                   class="font-medium py-2.5 px-6 rounded text-sm inline-flex items-center gap-2 transition-all">
                   {{ cta.label }}
@@ -419,7 +419,7 @@ const menuAberto = ref(false);
               <button v-for="(_, i) in heroSlides" :key="i" @click="irParaHero(i)" role="tab"
                 :aria-selected="heroIndex === i" :aria-label="`Ir para slide ${i + 1}`"
                 class="h-1 rounded-full transition-all duration-300"
-                :class="heroIndex === i ? 'w-6 bg-[#F48024]' : 'w-1 bg-white/30 hover:bg-white/50'" />
+                :class="heroIndex === i ? 'w-6 bg-[#6A42C2]' : 'w-1 bg-white/30 hover:bg-white/50'" />
             </div>
 
             <button @click="avancarHero"
@@ -436,7 +436,7 @@ const menuAberto = ref(false);
         <div class="flex flex-row md:flex-col gap-3" role="region" aria-label="Estatísticas do portal">
           <div v-for="stat in stats" :key="stat.label"
             class="bg-white/85 border border-white rounded-lg p-4 text-center min-w-[100px]">
-            <div class="font-[Fraunces,serif] text-2xl font-semibold text-[#F48024] leading-none">{{ stat.value }}</div>
+            <div class="font-[Fraunces,serif] text-2xl font-semibold text-[#6A42C2] leading-none">{{ stat.value }}</div>
             <div class="text-xs text-[#6A737C] mt-1.5">{{ stat.label }}</div>
           </div>
         </div>
@@ -449,7 +449,7 @@ const menuAberto = ref(false);
         <!-- Busca: largura total em mobile, limitada no desktop -->
         <div class="relative w-full md:flex-1 md:max-w-sm">
           <div class="flex items-center gap-2.5 border rounded px-3 bg-white h-10 w-full transition-colors"
-               :class="mostrarDropdown ? 'border-[#F48024]' : 'border-[#BABFC4]'">
+               :class="mostrarDropdown ? 'border-[#6A42C2]' : 'border-[#BABFC4]'">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="shrink-0">
               <circle cx="6.5" cy="6.5" r="5" stroke="#9199A1" stroke-width="1.5" />
               <path d="M10.5 10.5L14 14" stroke="#9199A1" stroke-width="1.5" stroke-linecap="round" />
@@ -548,7 +548,7 @@ const menuAberto = ref(false);
               <!-- Footer: atalhos rápidos -->
               <div class="border-t border-[#F0F2F3] px-4 py-2.5 flex gap-4 flex-wrap">
                 <button
-                  class="flex items-center gap-1.5 text-[12px] text-[#F48024] bg-transparent border-none cursor-pointer hover:opacity-75 transition-opacity"
+                  class="flex items-center gap-1.5 text-[12px] text-[#6A42C2] bg-transparent border-none cursor-pointer hover:opacity-75 transition-opacity"
                   @mousedown.prevent
                   @click="irPara('/ava/trilhas')"
                 >
@@ -574,7 +574,7 @@ const menuAberto = ref(false);
             <button v-for="etapa in etapas" :key="etapa"
               class="shrink-0 border px-3 py-1.5 rounded text-xs cursor-pointer whitespace-nowrap transition-all font-medium"
               :class="etapaSelecionada === etapa
-                ? 'border-[#F48024] bg-[#FFF4EC] text-[#C05B0C]'
+                ? 'border-[#6A42C2] bg-[#FFF4EC] text-[#5A34AD]'
                 : 'border-[#BABFC4] bg-white text-[#6A737C] hover:border-[#9199A1] hover:text-[#3C3F41]'"
               @click="etapaSelecionada = etapa">
               {{ etapa }}
@@ -596,14 +596,14 @@ const menuAberto = ref(false);
             </h2>
             <p class="text-[#6A737C] text-sm mt-1">Percursos formativos organizados por área do conhecimento</p>
           </div>
-          <RouterLink to="/trilhas" class="text-[#F48024] text-sm font-medium whitespace-nowrap hover:underline">Ver
+          <RouterLink to="/trilhas" class="text-[#6A42C2] text-sm font-medium whitespace-nowrap hover:underline">Ver
             todas →</RouterLink>
         </div>
 
         <div v-if="trilhas.length === 0" class="flex flex-col items-center justify-center py-12 gap-3 text-center">
           <p class="text-[15px] text-[#6A737C]">Nenhuma trilha encontrada para "<strong>{{ etapaSelecionada !== 'Todas as etapas' ? etapaSelecionada : termoBusca }}</strong>".</p>
           <button
-            class="text-[13px] text-[#F48024] bg-transparent border-none cursor-pointer hover:underline"
+            class="text-[13px] text-[#6A42C2] bg-transparent border-none cursor-pointer hover:underline"
             @click="etapaSelecionada = 'Todas as etapas'; termoBusca = ''"
           >Limpar filtros</button>
         </div>
@@ -662,7 +662,7 @@ const menuAberto = ref(false);
       <section v-if="eventosStore.eventos.length > 0" aria-labelledby="sec-eventos" class="mb-14">
         <div class="flex items-end justify-between gap-4 flex-wrap mb-7">
           <div>
-            <p class="text-xs font-bold text-[#F48024] uppercase tracking-widest mb-1 flex items-center gap-1.5">
+            <p class="text-xs font-bold text-[#6A42C2] uppercase tracking-widest mb-1 flex items-center gap-1.5">
               <i class="pi pi-calendar" /> Agenda
             </p>
             <h2 id="sec-eventos" class="font-[Fraunces,serif] font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
@@ -670,7 +670,7 @@ const menuAberto = ref(false);
             </h2>
           </div>
           <RouterLink to="/eventos"
-            class="text-sm font-medium text-[#F48024] hover:text-[#DA6B0F] transition-colors flex items-center gap-1 no-underline">
+            class="text-sm font-medium text-[#6A42C2] hover:text-[#5A34AD] transition-colors flex items-center gap-1 no-underline">
             Ver todos <i class="pi pi-arrow-right text-[11px]" />
           </RouterLink>
         </div>
@@ -724,9 +724,9 @@ const menuAberto = ref(false);
             <h2 id="sec-destaques" class="font-[Fraunces,serif] font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
               Destaques
             </h2>
-            <p class="text-[#6A737C] text-sm mt-1">Novidades e avisos importantes da secretaria</p>
+            <p class="text-[#6A737C] text-sm mt-1">Novidades e avisos do Orbi Maker</p>
           </div>
-          <RouterLink to="/noticias" class="text-[#F48024] text-sm font-medium whitespace-nowrap hover:underline">Ver
+          <RouterLink to="/noticias" class="text-[#6A42C2] text-sm font-medium whitespace-nowrap hover:underline">Ver
             todas →</RouterLink>
         </div>
 
@@ -747,7 +747,7 @@ const menuAberto = ref(false);
               </svg>
             </div>
             <div class="p-6">
-              <p class="text-xs uppercase tracking-wider text-[#F48024] font-medium mb-2">{{ noticiaDestaque.tipo }}</p>
+              <p class="text-xs uppercase tracking-wider text-[#6A42C2] font-medium mb-2">{{ noticiaDestaque.tipo }}</p>
               <h3 class="font-[Fraunces,serif] font-semibold text-xl mb-2.5 leading-tight">
                 {{ noticiaDestaque.titulo }}
               </h3>
@@ -756,7 +756,7 @@ const menuAberto = ref(false);
               </p>
               <div class="flex items-center justify-between text-xs">
                 <span class="text-white/40">{{ formatarDataNoticia(noticiaDestaque.data_publicacao) }}</span>
-                <span class="bg-[#F48024] text-white font-medium py-1.5 px-4 rounded">
+                <span class="bg-[#6A42C2] text-white font-medium py-1.5 px-4 rounded">
                   Ver publicação
                 </span>
               </div>
@@ -776,7 +776,7 @@ const menuAberto = ref(false);
               class="bg-white rounded-lg border border-[#E3E6E8] p-4 hover:border-[#BABFC4] hover:shadow-sm transition-all no-underline block"
               role="listitem">
               <p class="text-xs uppercase tracking-wider font-medium mb-1"
-                :style="{ color: { orange: '#F48024', green: '#059669', amber: '#D97706', blue: '#2563EB', purple: '#7C3AED' }[tipoNoticiaColor(noticia.tipo)] ?? '#6A737C' }">
+                :style="{ color: { orange: '#6A42C2', green: '#059669', amber: '#D97706', blue: '#2563EB', purple: '#7C3AED' }[tipoNoticiaColor(noticia.tipo)] ?? '#6A737C' }">
                 {{ noticia.tipo }}
               </p>
               <h4 class="text-sm font-medium text-[#0C0D0E] mb-1 leading-snug">{{ noticia.titulo }}</h4>
@@ -796,7 +796,7 @@ const menuAberto = ref(false);
             <p class="text-[#6A737C] text-sm mt-1">Profissionais responsáveis pelas trilhas do portal</p>
           </div>
           <RouterLink to="/formadores"
-            class="text-sm font-medium text-[#F48024] hover:text-[#DA6B0F] transition-colors flex items-center gap-1 no-underline">
+            class="text-sm font-medium text-[#6A42C2] hover:text-[#5A34AD] transition-colors flex items-center gap-1 no-underline">
             Ver todos
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
               aria-hidden="true">
@@ -829,14 +829,14 @@ const menuAberto = ref(false);
     <footer class="bg-[#0C0D0E] text-white/55 pt-10 pb-6 mt-6 border-t border-white/5">
       <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] gap-8 mb-8">
         <div>
-          <img src="/images/logo-footer.png" alt="AVA Grajaú" class="h-32 -mb-2" />
+          <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-32 -mb-2" />
           <p class="text-sm leading-relaxed">
-            Secretaria Municipal de Educação de Grajaú, comprometida com a formação continuada e a valorização
+            Orbi Maker, comprometida com a formação continuada e a valorização
             dos profissionais da educação da rede pública municipal.
           </p>
         </div>
         <div>
-          <h4 class="text-[#F48024] text-xs uppercase tracking-wider font-medium mb-4">Acesso rápido</h4>
+          <h4 class="text-[#6A42C2] text-xs uppercase tracking-wider font-medium mb-4">Acesso rápido</h4>
           <ul class="space-y-2 list-none p-0 m-0">
             <li><RouterLink to="/trilhas" class="text-white/50 text-sm hover:text-white transition-colors">Trilhas de
                 aprendizagem</RouterLink></li>
@@ -849,15 +849,15 @@ const menuAberto = ref(false);
           </ul>
         </div>
         <div>
-          <h4 class="text-[#F48024] text-xs uppercase tracking-wider font-medium mb-4">Institucional</h4>
+          <h4 class="text-[#6A42C2] text-xs uppercase tracking-wider font-medium mb-4">Institucional</h4>
           <ul class="space-y-2 list-none p-0 m-0">
             <li>
-              <a href="https://www.grajau.ma.gov.br" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.orbihub.com.br" target="_blank" rel="noopener noreferrer"
                 class="text-white/50 text-sm hover:text-white transition-colors">
-                Prefeitura de Grajaú
+                Prefeitura
               </a>
             </li>
-            <li><a href="#" class="text-white/50 text-sm hover:text-white transition-colors">SEMED – Secretaria</a></li>
+            <li><a href="#" class="text-white/50 text-sm hover:text-white transition-colors">Orbi Maker</a></li>
             <li><RouterLink to="/politica-de-privacidade" class="text-white/50 text-sm hover:text-white transition-colors">Política de privacidade</RouterLink>
             </li>
             <li>
@@ -874,8 +874,8 @@ const menuAberto = ref(false);
 
       <div
         class="max-w-7xl mx-auto px-6 border-t border-white/8 pt-5 flex flex-wrap justify-between gap-4 text-xs text-white/30">
-        <span>© 2025 Secretaria Municipal de Educação de Grajaú (MA)</span>
-        <span>Desenvolvido para a rede municipal de ensino.</span>
+        <span>© 2025 Orbi Maker · OrbiHub Sistemas</span>
+        <span>Orbi Maker · OrbiHub Sistemas</span>
       </div>
     </footer>
 

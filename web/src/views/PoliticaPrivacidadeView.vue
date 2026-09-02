@@ -11,13 +11,13 @@ const auth = useAuthStore()
     <div class="min-h-screen bg-[#F8F9F9] text-[#3C3F41] font-[Inter,sans-serif] antialiased flex flex-col">
 
         <!-- HEADER -->
-        <header class="bg-[#14532D] text-white sticky top-0 z-[100] border-b border-white/5" role="banner">
+        <header class="bg-[#1B1B4B] text-white sticky top-0 z-[100] border-b border-white/5" role="banner">
             <div class="max-w-7xl mx-auto px-6 h-[60px] flex items-center justify-between gap-4">
                 <RouterLink to="/" class="flex items-center gap-2 text-white font-semibold text-lg no-underline">
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
                     </svg>
-                    <span class="hidden sm:inline">AVA SEMED</span>
+                    <span class="hidden sm:inline">Orbi Maker</span>
                 </RouterLink>
 
                 <nav class="hidden md:flex items-center gap-1" aria-label="Navegação principal">
@@ -29,7 +29,7 @@ const auth = useAuthStore()
 
                 <div class="hidden md:block">
                     <UserMenu v-if="auth.isAuthenticated" />
-                    <RouterLink v-else to="/login" class="inline-flex items-center gap-1.5 bg-[#F48024] text-white font-medium text-sm px-4 py-1.5 rounded hover:bg-[#DA6B0F] transition-colors">
+                    <RouterLink v-else to="/login" class="inline-flex items-center gap-1.5 bg-[#6A42C2] text-white font-medium text-sm px-4 py-1.5 rounded hover:bg-[#5A34AD] transition-colors">
                         Entrar
                     </RouterLink>
                 </div>
@@ -46,7 +46,7 @@ const auth = useAuthStore()
 
             <h1 class="text-2xl font-bold text-[#1A1A2E] mb-2">Política de Privacidade</h1>
             <p class="text-sm text-[#6A737C] mb-8">
-                Secretaria Municipal de Educação de Grajaú (MA) · Última atualização: junho de 2025
+                Orbi Maker · OrbiHub Sistemas · Última atualização: junho de 2025
             </p>
 
             <div class="prose prose-sm max-w-none space-y-8 text-[#3C3F41]">
@@ -54,14 +54,14 @@ const auth = useAuthStore()
                 <section>
                     <h2 class="text-lg font-semibold text-[#1A1A2E] mb-3">1. Quem somos</h2>
                     <p>
-                        O <strong>AVA SEMED</strong> (Ambiente Virtual de Aprendizagem) é um serviço digital oferecido pela
-                        <strong>Secretaria Municipal de Educação de Grajaú (MA)</strong>, responsável pelo tratamento dos dados
+                        O <strong>Orbi Maker</strong> (Ambiente Virtual de Aprendizagem) é um serviço digital oferecido pela
+                        <strong>Orbi Maker · OrbiHub Sistemas</strong>, responsável pelo tratamento dos dados
                         pessoais coletados neste portal.
                     </p>
                     <div class="bg-white border border-[#E3E6E8] rounded-lg p-4 mt-3 text-sm space-y-1">
-                        <p><strong>Controlador:</strong> Secretaria Municipal de Educação de Grajaú (MA)</p>
+                        <p><strong>Controlador:</strong> Orbi Maker · OrbiHub Sistemas</p>
                         <p><strong>Encarregado (DPO):</strong> A ser designado pelo município</p>
-                        <p><strong>Contato:</strong> Ouvidoria municipal ou setor de TI da SEMED</p>
+                        <p><strong>Contato:</strong> canal de privacidade ou suporte Orbi Maker</p>
                     </div>
                 </section>
 
@@ -140,7 +140,7 @@ const auth = useAuthStore()
                     <h2 class="text-lg font-semibold text-[#1A1A2E] mb-3">5. Compartilhamento de dados</h2>
                     <p>
                         Os dados coletados <strong>não são compartilhados com terceiros</strong> para fins comerciais.
-                        O acesso interno é restrito aos servidores da SEMED com necessidade operacional justificada.
+                        O acesso interno é restrito aos pessoas da equipe Orbi Maker com necessidade operacional justificada.
                         Eventuais compartilhamentos com outros órgãos públicos seguem o art. 26 da LGPD,
                         mediante instrumento formal e finalidade determinada.
                     </p>
@@ -158,7 +158,7 @@ const auth = useAuthStore()
                         <li>Receber informações sobre compartilhamentos realizados</li>
                     </ul>
                     <p class="mt-3">
-                        Para exercer seus direitos, entre em contato com a ouvidoria municipal ou o setor de TI da SEMED.
+                        Para exercer seus direitos, entre em contato com a ouvidoria municipal ou o suporte Orbi Maker.
                         O prazo de resposta é de <strong>até 15 dias</strong>.
                     </p>
                 </section>
@@ -169,7 +169,7 @@ const auth = useAuthStore()
                         Os dados são retidos pelo tempo necessário à finalidade que motivou a coleta:
                     </p>
                     <ul class="list-disc list-inside space-y-1 mt-2">
-                        <li>Dados de cadastro: enquanto o vínculo com a rede municipal estiver ativo, acrescido de 5 anos.</li>
+                        <li>Dados de cadastro: enquanto a conta estiver ativa, acrescido de 5 anos.</li>
                         <li>Registros de acesso (hash de IP): até 6 meses.</li>
                         <li>Feedback voluntário: até 2 anos, ou mediante solicitação de exclusão.</li>
                     </ul>
@@ -188,13 +188,13 @@ const auth = useAuthStore()
                 <section>
                     <h2 class="text-lg font-semibold text-[#1A1A2E] mb-3">9. Contato e reclamações</h2>
                     <p>
-                        Em caso de dúvidas ou para exercer seus direitos, acesse a ouvidoria da Prefeitura de Grajaú (MA)
-                        ou o setor de Tecnologia da Secretaria Municipal de Educação.
+                        Em caso de dúvidas ou para exercer seus direitos, acesse a o canal de privacidade do Orbi Maker
+                        ou o setor de Tecnologia da Orbi Maker.
                     </p>
                     <p class="mt-2">
                         Se considerar que seus direitos não foram atendidos, você pode contatar a
                         <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong> em
-                        <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer" class="text-[#F48024] hover:underline">gov.br/anpd</a>.
+                        <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer" class="text-[#6A42C2] hover:underline">gov.br/anpd</a>.
                     </p>
                 </section>
 
@@ -204,8 +204,8 @@ const auth = useAuthStore()
         <!-- FOOTER -->
         <footer class="bg-[#0C0D0E] text-white/55 pt-6 pb-5 mt-8 border-t border-white/5">
             <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-between gap-4 text-xs text-white/30">
-                <span>© 2025 Secretaria Municipal de Educação de Grajaú (MA)</span>
-                <span>Desenvolvido para a rede municipal de ensino</span>
+                <span>© 2025 Orbi Maker · OrbiHub Sistemas</span>
+                <span>Orbi Maker · OrbiHub Sistemas</span>
             </div>
         </footer>
 

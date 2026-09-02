@@ -90,11 +90,11 @@ function onPaginar(event: { first: number }) {
   <div class="min-h-screen bg-[#F8F9F9] text-[#3C3F41] font-[Inter,sans-serif] antialiased flex flex-col">
 
     <!-- HEADER -->
-    <header class="bg-[#14532D] text-white sticky top-0 z-[100] border-b border-white/5" role="banner">
+    <header class="bg-[#1B1B4B] text-white sticky top-0 z-[100] border-b border-white/5" role="banner">
       <div class="max-w-7xl mx-auto px-6 h-[60px] flex items-center justify-between gap-4">
         <RouterLink to="/" class="flex items-center gap-2 text-white font-semibold text-lg no-underline"
-          aria-label="Portal da Educação de Grajaú – página inicial">
-          <img src="/images/logo-colors.svg" alt="AVA Grajaú" class="h-8" />
+          aria-label="Portal Orbi Maker – página inicial">
+          <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-8" />
         </RouterLink>
 
         <nav class="hidden md:flex gap-0.5" role="navigation" aria-label="Menu principal">
@@ -113,7 +113,7 @@ function onPaginar(event: { first: number }) {
         <div class="hidden md:block">
           <UserMenu v-if="auth.isAuthenticated" />
           <RouterLink v-else to="/login"
-            class="inline-flex items-center gap-1.5 bg-[#F48024] text-white font-medium text-sm px-4 py-1.5 rounded hover:bg-[#DA6B0F] transition-colors">
+            class="inline-flex items-center gap-1.5 bg-[#6A42C2] text-white font-medium text-sm px-4 py-1.5 rounded hover:bg-[#5A34AD] transition-colors">
             Entrar
           </RouterLink>
         </div>
@@ -132,12 +132,12 @@ function onPaginar(event: { first: number }) {
         <RouterLink to="/formadores" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white"
           @click="menuAberto = false">Formadores</RouterLink>
         <RouterLink v-if="auth.isAuthenticated" to="/ava"
-          class="mt-3 bg-[#02643A] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#024d2d] transition-colors"
+          class="mt-3 bg-[#1B1B4B] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#024d2d] transition-colors"
           @click="menuAberto = false">
           Ir para o AVA
         </RouterLink>
         <RouterLink v-else to="/login"
-          class="mt-3 bg-[#F48024] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#DA6B0F] transition-colors"
+          class="mt-3 bg-[#6A42C2] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#5A34AD] transition-colors"
           @click="menuAberto = false">
           Entrar
         </RouterLink>
@@ -156,7 +156,7 @@ function onPaginar(event: { first: number }) {
           Eventos
         </h1>
         <p class="text-white/70 text-base max-w-xl drop-shadow-lg">
-          Seminários, workshops e webinars para os profissionais da rede municipal de Grajaú.
+          Seminários, workshops e webinars para os profissionais.
         </p>
       </div>
     </div>
@@ -206,7 +206,7 @@ function onPaginar(event: { first: number }) {
         <i class="pi pi-calendar text-5xl text-[#E3E6E8]" />
         <p class="text-[#9199A1] text-base">Nenhum evento encontrado.</p>
         <button v-if="busca || filtroModalidade?.value || filtroPeriodo?.value"
-          class="text-sm text-[#F48024] font-semibold bg-transparent border-none cursor-pointer hover:underline"
+          class="text-sm text-[#6A42C2] font-semibold bg-transparent border-none cursor-pointer hover:underline"
           @click="busca = ''; filtroModalidade = opcoesModalidade[0]; filtroPeriodo = opcoesPeriodo[0]; onFiltrar()">
           Limpar filtros
         </button>
@@ -268,7 +268,7 @@ function onPaginar(event: { first: number }) {
               <span :class="['text-[11px] font-semibold', esgotado(evento) ? 'text-red-500' : 'text-[#9199A1]']">
                 {{ vagasRestantes(evento) }}
               </span>
-              <span class="text-[12px] font-semibold text-[#F48024]">Ver detalhes →</span>
+              <span class="text-[12px] font-semibold text-[#6A42C2]">Ver detalhes →</span>
             </div>
           </div>
         </RouterLink>
@@ -284,14 +284,14 @@ function onPaginar(event: { first: number }) {
     <footer class="bg-[#0C0D0E] text-white/55 pt-10 pb-6 mt-6 border-t border-white/5">
       <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] gap-8 mb-8">
         <div>
-          <img src="/images/logo-footer.png" alt="AVA Grajaú" class="h-32 -mb-2" />
+          <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-32 -mb-2" />
           <p class="text-sm leading-relaxed">
-            Secretaria Municipal de Educação de Grajaú, comprometida com a formação continuada e a valorização
+            Orbi Maker, comprometida com a formação continuada e a valorização
             dos profissionais da educação da rede pública municipal.
           </p>
         </div>
         <div>
-          <h4 class="text-[#F48024] text-xs uppercase tracking-wider font-medium mb-4">Acesso rápido</h4>
+          <h4 class="text-[#6A42C2] text-xs uppercase tracking-wider font-medium mb-4">Acesso rápido</h4>
           <ul class="space-y-2 list-none p-0 m-0">
             <li>
               <RouterLink to="/trilhas" class="text-white/50 text-sm hover:text-white transition-colors">Trilhas de
@@ -312,11 +312,11 @@ function onPaginar(event: { first: number }) {
           </ul>
         </div>
         <div>
-          <h4 class="text-[#F48024] text-xs uppercase tracking-wider font-medium mb-4">Institucional</h4>
+          <h4 class="text-[#6A42C2] text-xs uppercase tracking-wider font-medium mb-4">Institucional</h4>
           <ul class="space-y-2 list-none p-0 m-0">
-            <li><a href="https://www.grajau.ma.gov.br" target="_blank" rel="noopener noreferrer"
-                class="text-white/50 text-sm hover:text-white transition-colors">Prefeitura de Grajaú</a></li>
-            <li><a href="#" class="text-white/50 text-sm hover:text-white transition-colors">SEMED – Secretaria</a></li>
+            <li><a href="https://www.orbihub.com.br" target="_blank" rel="noopener noreferrer"
+                class="text-white/50 text-sm hover:text-white transition-colors">OrbiHub</a></li>
+            <li><a href="#" class="text-white/50 text-sm hover:text-white transition-colors">Orbi Maker</a></li>
             <li><a href="#" class="text-white/50 text-sm hover:text-white transition-colors">Política de privacidade</a>
             </li>
             <li><a href="#" class="text-white/50 text-sm hover:text-white transition-colors">Fale conosco</a></li>
@@ -325,8 +325,8 @@ function onPaginar(event: { first: number }) {
       </div>
       <div
         class="max-w-7xl mx-auto px-6 border-t border-white/8 pt-5 flex flex-wrap justify-between gap-4 text-xs text-white/30">
-        <span>© 2025 Secretaria Municipal de Educação de Grajaú (MA)</span>
-        <span>Desenvolvido para a rede municipal de ensino</span>
+        <span>© 2025 Orbi Maker · OrbiHub Sistemas</span>
+        <span>Orbi Maker · OrbiHub Sistemas</span>
       </div>
     </footer>
 

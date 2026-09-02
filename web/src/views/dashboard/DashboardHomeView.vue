@@ -74,9 +74,9 @@ const stats = computed(() => [
     label: 'Notícias',
     value: store.noticias.length,
     subtitle: `${store.noticias.filter(n => n.publicada).length} publicadas`,
-    borderColor: '#F48024',
+    borderColor: '#6A42C2',
     iconBg: '#FFF4EC',
-    iconColor: '#F48024',
+    iconColor: '#6A42C2',
     icon: 'pi pi-file-edit',
     linkLabel: 'Ver notícias',
     linkTo: '/dashboard/noticias',
@@ -109,7 +109,7 @@ const stats = computed(() => [
 const ultimasNoticias = computed(() => store.noticias.slice(0, 5))
 
 const tipoColorMap: Record<string, string> = {
-  orange: '#F48024',
+  orange: '#6A42C2',
   green: '#10B981',
   amber: '#F59E0B',
   blue: '#3B82F6',
@@ -133,7 +133,7 @@ const trilhasRecentes = computed(() =>
     <!-- Page header -->
     <div class="home-header">
       <h1 class="home-title">Dashboard</h1>
-      <p class="home-subtitle">Visão geral do AVA · SEMED Grajaú.</p>
+      <p class="home-subtitle">Visão geral do AVA · Orbi Maker.</p>
     </div>
 
     <!-- Stat cards -->
@@ -367,7 +367,7 @@ const trilhasRecentes = computed(() =>
 }
 
 .stat-card__link:hover {
-  color: #F48024;
+  color: #6A42C2;
 }
 
 /* Dashboard grid: Two columns */
@@ -405,7 +405,7 @@ const trilhasRecentes = computed(() =>
 
 .section-link {
   font-size: 13px;
-  color: #F48024;
+  color: #6A42C2;
   text-decoration: none;
   font-weight: 500;
 }

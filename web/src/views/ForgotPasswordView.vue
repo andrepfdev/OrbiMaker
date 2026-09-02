@@ -113,13 +113,13 @@ async function redefinirSenha() {
   <div class="min-h-screen bg-[#F8F9F9] flex flex-col">
 
     <!-- Header com logo -->
-    <header class="bg-[#14532D] px-6 h-[60px] flex items-center">
+    <header class="bg-[#1B1B4B] px-6 h-[60px] flex items-center">
       <RouterLink
         to="/"
         class="flex items-center gap-2 text-white font-semibold text-lg no-underline"
         aria-label="Voltar à página inicial"
       >
-        <img src="/images/logo-colors.svg" alt="AVA Grajaú" class="h-8" />
+        <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-8" />
       </RouterLink>
     </header>
 
@@ -130,8 +130,8 @@ async function redefinirSenha() {
         <!-- ── Etapa 1: Informe o e-mail ── -->
         <div v-if="etapa === 'email'" class="bg-white rounded-xl border border-[#E3E6E8] shadow-sm px-8 py-10 flex flex-col gap-6">
           <div class="text-center flex flex-col gap-2">
-            <div class="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center mx-auto">
-              <i class="pi pi-lock text-[#F48024] text-xl" />
+            <div class="w-12 h-12 rounded-full bg-violet-50 flex items-center justify-center mx-auto">
+              <i class="pi pi-lock text-[#6A42C2] text-xl" />
             </div>
             <h1 class="font-bold text-[22px] text-[#0C0D0E] m-0">Recuperar senha</h1>
             <p class="text-[14px] text-[#6A737C] m-0">
@@ -207,7 +207,7 @@ async function redefinirSenha() {
             <p class="text-[13px] text-[#6A737C] m-0">Não recebeu?</p>
             <button
               class="text-[13px] font-semibold bg-transparent border-none cursor-pointer p-0 transition-colors"
-              :class="tempoReenvio > 0 ? 'text-gray-400 cursor-not-allowed' : 'text-[#F48024] hover:text-[#DA6B0F]'"
+              :class="tempoReenvio > 0 ? 'text-gray-400 cursor-not-allowed' : 'text-[#6A42C2] hover:text-[#5A34AD]'"
               :disabled="tempoReenvio > 0 || carregando"
               @click="reenviarCodigo"
             >
@@ -302,8 +302,8 @@ async function redefinirSenha() {
             :key="e"
             class="h-1.5 rounded-full transition-all duration-300"
             :class="[
-              etapa === e ? 'w-6 bg-[#F48024]' :
-              (['email', 'codigo', 'nova-senha'].indexOf(etapa) > i) ? 'w-4 bg-[#F48024] opacity-40' :
+              etapa === e ? 'w-6 bg-[#6A42C2]' :
+              (['email', 'codigo', 'nova-senha'].indexOf(etapa) > i) ? 'w-4 bg-[#6A42C2] opacity-40' :
               'w-4 bg-gray-200'
             ]"
           />
@@ -313,7 +313,7 @@ async function redefinirSenha() {
     </main>
 
     <footer class="text-center text-xs text-[#9199A1] py-5 border-t border-[#E3E6E8]">
-      © {{ new Date().getFullYear() }} Secretaria Municipal de Educação de Grajaú (MA)
+      © {{ new Date().getFullYear() }} Orbi Maker · OrbiHub Sistemas
     </footer>
   </div>
 </template>

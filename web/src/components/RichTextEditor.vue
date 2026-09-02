@@ -303,7 +303,7 @@ function addImage() {
 }
 
 .rich-editor:focus-within {
-  border-color: #F48024;
+  border-color: #6A42C2;
   box-shadow: 0 0 0 2px rgba(244, 128, 36, 0.1);
 }
 
@@ -358,7 +358,7 @@ function addImage() {
 
 .toolbar-btn.active {
   background: #FFF4EC;
-  color: #F48024;
+  color: #6A42C2;
 }
 
 .toolbar-btn:disabled {
@@ -425,7 +425,7 @@ function addImage() {
 }
 
 .rich-editor__content :deep(.tiptap blockquote) {
-  border-left: 3px solid #F48024;
+  border-left: 3px solid #6A42C2;
   padding-left: 1em;
   margin: 0.8em 0;
   color: #6B7280;
@@ -440,7 +440,7 @@ function addImage() {
 
 .rich-editor__content :deep(.tiptap a),
 .rich-editor__content :deep(.tiptap .editor-link) {
-  color: #F48024;
+  color: #6A42C2;
   text-decoration: underline;
   cursor: pointer;
 }

@@ -155,7 +155,7 @@ function estaEsgotado(e: { vagas: number | null; inscritos?: number }): boolean 
         <i class="pi pi-calendar text-5xl text-gray-200" />
         <p class="text-gray-400 text-[15px]">Você ainda não está inscrito em nenhum evento.</p>
         <button
-          class="text-[13px] text-[#02643A] font-semibold bg-transparent border-none cursor-pointer"
+          class="text-[13px] text-[#1B1B4B] font-semibold bg-transparent border-none cursor-pointer"
           @click="router.push('/ava/eventos')"
         >
           Ver eventos disponíveis →
@@ -167,7 +167,7 @@ function estaEsgotado(e: { vagas: number | null; inscritos?: number }): boolean 
         <i class="pi pi-calendar text-5xl text-gray-200" />
         <p class="text-gray-400 text-[15px]">Nenhum evento encontrado com esses filtros.</p>
         <button
-          class="text-[13px] text-[#02643A] font-semibold bg-transparent border-none cursor-pointer"
+          class="text-[13px] text-[#1B1B4B] font-semibold bg-transparent border-none cursor-pointer"
           @click="busca = ''; filtroPeriodo = 'todos'"
         >
           Limpar filtros
@@ -287,7 +287,7 @@ function estaEsgotado(e: { vagas: number | null; inscritos?: number }): boolean 
                   Certificado
                 </button>
                 <button
-                  class="px-4 py-1.5 rounded-lg text-[13px] font-semibold bg-[#02643A] text-white hover:bg-[#014d2c] transition-colors border-none cursor-pointer"
+                  class="px-4 py-1.5 rounded-lg text-[13px] font-semibold bg-[#1B1B4B] text-white hover:bg-[#014d2c] transition-colors border-none cursor-pointer"
                   @click.stop="router.push(`/ava/eventos/${evento.hash}`)"
                 >
                   Ver detalhes

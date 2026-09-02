@@ -150,7 +150,7 @@ const modalidadeConfig: Record<string, { label: string; icon: string; color: str
     <template v-else-if="evento">
 
       <!-- Hero do evento (capa como background quando disponível) -->
-      <div class="bg-gradient-to-br from-[#02643A] to-[#014d2c] relative overflow-hidden" :style="evento.capa_url_publica
+      <div class="bg-gradient-to-br from-[#1B1B4B] to-[#014d2c] relative overflow-hidden" :style="evento.capa_url_publica
         ? `background-image: url('${evento.capa_url_publica}'); background-size: cover; background-position: center;`
         : ''">
         <div v-if="evento.capa_url_publica"
@@ -240,7 +240,7 @@ const modalidadeConfig: Record<string, { label: string; icon: string; color: str
             <ul class="list-none m-0 p-0 flex flex-col gap-4">
               <li v-if="evento.data_inicio" class="flex items-start gap-3">
                 <div
-                  class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-[#02643A] text-[14px] shrink-0">
+                  class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-[#1B1B4B] text-[14px] shrink-0">
                   <i class="pi pi-calendar" />
                 </div>
                 <div>
@@ -250,7 +250,7 @@ const modalidadeConfig: Record<string, { label: string; icon: string; color: str
               </li>
               <li v-if="evento.data_fim" class="flex items-start gap-3">
                 <div
-                  class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-[#02643A] text-[14px] shrink-0">
+                  class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-[#1B1B4B] text-[14px] shrink-0">
                   <i class="pi pi-calendar-times" />
                 </div>
                 <div>
@@ -260,14 +260,14 @@ const modalidadeConfig: Record<string, { label: string; icon: string; color: str
               </li>
               <li v-if="evento.local" class="flex items-start gap-3">
                 <div
-                  class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-[#02643A] text-[14px] shrink-0">
+                  class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-[#1B1B4B] text-[14px] shrink-0">
                   <i class="pi pi-map-marker" />
                 </div>
                 <div>
                   <p class="text-[12px] font-bold text-gray-400 uppercase tracking-wide m-0 mb-0.5">Local / Link</p>
                   <a v-if="evento.local?.startsWith('http')" :href="evento.local" target="_blank"
                     rel="noopener noreferrer"
-                    class="text-[14px] text-[#02643A] hover:underline break-all m-0 flex items-center gap-1">
+                    class="text-[14px] text-[#1B1B4B] hover:underline break-all m-0 flex items-center gap-1">
                     {{ evento.local }}
                     <i class="pi pi-external-link text-[11px] shrink-0" />
                   </a>
@@ -276,7 +276,7 @@ const modalidadeConfig: Record<string, { label: string; icon: string; color: str
               </li>
               <li v-if="evento.carga_horaria" class="flex items-start gap-3">
                 <div
-                  class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-[#02643A] text-[14px] shrink-0">
+                  class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-[#1B1B4B] text-[14px] shrink-0">
                   <i class="pi pi-clock" />
                 </div>
                 <div>
@@ -287,7 +287,7 @@ const modalidadeConfig: Record<string, { label: string; icon: string; color: str
               </li>
               <li class="flex items-start gap-3">
                 <div
-                  class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-[#02643A] text-[14px] shrink-0">
+                  class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-[#1B1B4B] text-[14px] shrink-0">
                   <i class="pi pi-star" />
                 </div>
                 <div>
@@ -396,7 +396,7 @@ const modalidadeConfig: Record<string, { label: string; icon: string; color: str
                 :disabled="!podeInscrever" @click="inscrever" />
 
               <p v-if="!estaAutenticado" class="text-[12px] text-center text-gray-400 m-0">
-                <button class="text-[#02643A] font-semibold bg-transparent border-none cursor-pointer"
+                <button class="text-[#1B1B4B] font-semibold bg-transparent border-none cursor-pointer"
                   @click="router.push('/login')">
                   Faça login
                 </button>

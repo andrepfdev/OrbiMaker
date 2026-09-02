@@ -439,7 +439,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
   <div v-else-if="store.erro" class="flex flex-col items-center justify-center gap-3 min-h-[calc(100vh-58px)] bg-[#F8F9F9]">
     <i class="pi pi-exclamation-circle text-3xl text-red-400" />
     <p class="text-[14px] text-[#6A737C]">{{ store.erro }}</p>
-    <button class="text-[13px] text-[#F48024] underline cursor-pointer bg-transparent border-none" @click="store.carregarTrilha(route.params.hash as string)">Tentar novamente</button>
+    <button class="text-[13px] text-[#6A42C2] underline cursor-pointer bg-transparent border-none" @click="store.carregarTrilha(route.params.hash as string)">Tentar novamente</button>
   </div>
 
   <div v-else-if="trilha" class="flex flex-col min-h-[calc(100vh-58px)] bg-[#F8F9F9]">
@@ -450,7 +450,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
       <!-- Voltar -->
       <RouterLink
         :to="`/ava/trilhas/${trilha.hash}`"
-        class="flex items-center gap-1.5 text-[13px] font-semibold text-[#3C3F41] no-underline hover:text-[#F48024] transition-colors shrink-0"
+        class="flex items-center gap-1.5 text-[13px] font-semibold text-[#3C3F41] no-underline hover:text-[#6A42C2] transition-colors shrink-0"
       >
         <i class="pi pi-arrow-left text-[12px]" />
         <span class="hidden sm:block truncate max-w-[200px]">{{ trilha.titulo }}</span>
@@ -464,9 +464,9 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
       <!-- Progresso (professor) -->
       <div v-if="!isFormador" class="flex items-center gap-2 ml-auto shrink-0">
         <span class="text-[11px] text-[#9199A1] hidden sm:block whitespace-nowrap">{{ aulasConcluidas }}/{{ totalAulas }} ·</span>
-        <span class="text-[12px] font-bold text-[#F48024]">{{ progresso }}%</span>
+        <span class="text-[12px] font-bold text-[#6A42C2]">{{ progresso }}%</span>
         <div class="w-12 sm:w-24 h-[5px] bg-[#E3E6E8] rounded-full overflow-hidden">
-          <div class="h-full bg-[#F48024] rounded-full transition-all duration-500" :style="{ width: `${progresso}%` }" />
+          <div class="h-full bg-[#6A42C2] rounded-full transition-all duration-500" :style="{ width: `${progresso}%` }" />
         </div>
       </div>
       <div v-else class="ml-auto hidden sm:flex items-center gap-1.5 text-[12px] text-[#9199A1]">
@@ -475,7 +475,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
 
       <!-- Toggle sidebar (mobile) -->
       <button
-        class="lg:hidden shrink-0 flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[#E3E6E8] bg-white text-[12px] font-semibold text-[#3C3F41] cursor-pointer hover:border-[#F48024] hover:text-[#F48024] transition-colors"
+        class="lg:hidden shrink-0 flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[#E3E6E8] bg-white text-[12px] font-semibold text-[#3C3F41] cursor-pointer hover:border-[#6A42C2] hover:text-[#6A42C2] transition-colors"
         @click="sidebarAberta = !sidebarAberta"
       >
         <i class="pi pi-list text-[11px]" />
@@ -560,10 +560,10 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
 
               <!-- Form edição módulo -->
               <div v-if="isFormador && modoEdicaoModulo === modulo.hash" class="px-4 py-3 bg-white border-b border-gray-100 flex flex-col gap-2">
-                <input v-model="tituloModuloEdit" class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[#3C3F41] outline-none focus:border-[#F48024]" placeholder="Título do módulo" />
-                <input v-model="descricaoModuloEdit" class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[#3C3F41] outline-none focus:border-[#F48024]" placeholder="Descrição (opcional)" />
+                <input v-model="tituloModuloEdit" class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[#3C3F41] outline-none focus:border-[#6A42C2]" placeholder="Título do módulo" />
+                <input v-model="descricaoModuloEdit" class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[#3C3F41] outline-none focus:border-[#6A42C2]" placeholder="Descrição (opcional)" />
                 <div class="flex gap-2">
-                  <button class="px-3 py-1 bg-[#F48024] hover:bg-[#e06b00] text-white text-[12px] font-semibold rounded-md border-none cursor-pointer transition-colors" @click="salvarModulo(modulo)">Salvar</button>
+                  <button class="px-3 py-1 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[12px] font-semibold rounded-md border-none cursor-pointer transition-colors" @click="salvarModulo(modulo)">Salvar</button>
                   <button class="px-3 py-1 border border-[#E3E6E8] text-[12px] text-[#9199A1] rounded-md bg-transparent cursor-pointer hover:bg-gray-50" @click="modoEdicaoModulo = null">Cancelar</button>
                 </div>
               </div>
@@ -589,7 +589,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                     <template #item="{ element: aula }">
                       <div
                         class="flex items-center gap-2 w-full pr-3 py-3 transition-colors group"
-                        :class="aulaAtual?.hash === aula.hash ? 'bg-orange-50 border-r-[3px] border-r-[#F48024]' : 'hover:bg-gray-100'"
+                        :class="aulaAtual?.hash === aula.hash ? 'bg-violet-50 border-r-[3px] border-r-[#6A42C2]' : 'hover:bg-gray-100'"
                       >
                         <!-- Handle de drag (só formador) -->
                         <i
@@ -632,7 +632,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                     <input
                       ref="inputNovaAula"
                       v-model="novaAulaTitulo"
-                      class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[#3C3F41] outline-none focus:border-[#F48024]"
+                      class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[#3C3F41] outline-none focus:border-[#6A42C2]"
                       placeholder="Título da aula"
                       @keydown.enter="confirmarNovaAula(modulo)"
                       @keydown.esc="novaAulaModuloId = null"
@@ -641,14 +641,14 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                       <button
                         v-for="t in tiposAula" :key="t.tipo"
                         class="flex items-center gap-1.5 px-2 py-1.5 rounded-md border text-[11px] font-semibold cursor-pointer transition-all"
-                        :class="novaAulaTipo === t.tipo ? 'border-[#F48024] bg-orange-50 text-[#F48024]' : 'border-[#E3E6E8] bg-transparent text-[#6A737C] hover:bg-gray-50'"
+                        :class="novaAulaTipo === t.tipo ? 'border-[#6A42C2] bg-violet-50 text-[#6A42C2]' : 'border-[#E3E6E8] bg-transparent text-[#6A737C] hover:bg-gray-50'"
                         @click="novaAulaTipo = t.tipo"
                       >
                         <i :class="[t.icon, 'text-[10px]']" /> {{ t.label }}
                       </button>
                     </div>
                     <div class="flex gap-1.5">
-                      <button class="flex-1 py-1.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[12px] font-semibold rounded-md border-none cursor-pointer transition-colors" @click="confirmarNovaAula(modulo)">Criar aula</button>
+                      <button class="flex-1 py-1.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[12px] font-semibold rounded-md border-none cursor-pointer transition-colors" @click="confirmarNovaAula(modulo)">Criar aula</button>
                       <button class="px-3 py-1.5 border border-[#E3E6E8] text-[12px] text-[#9199A1] rounded-md bg-transparent cursor-pointer hover:bg-gray-50" @click="novaAulaModuloId = null">Cancelar</button>
                     </div>
                   </div>
@@ -656,7 +656,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                   <!-- Btn adicionar aula -->
                   <button
                     v-else-if="isFormador"
-                    class="flex items-center gap-1.5 w-full pl-9 pr-3 py-2.5 bg-transparent border-none cursor-pointer text-[12px] text-[#F48024] hover:bg-orange-50 transition-colors"
+                    class="flex items-center gap-1.5 w-full pl-9 pr-3 py-2.5 bg-transparent border-none cursor-pointer text-[12px] text-[#6A42C2] hover:bg-violet-50 transition-colors"
                     @click="abrirPickerNovaAula(modulo)"
                   >
                     <i class="pi pi-plus text-[11px]" /> Adicionar aula
@@ -709,19 +709,19 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
               <input
                 ref="inputNovoModulo"
                 v-model="novoModuloTitulo"
-                class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[#3C3F41] outline-none focus:border-[#F48024]"
+                class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[#3C3F41] outline-none focus:border-[#6A42C2]"
                 placeholder="Nome do módulo"
                 @keydown.enter="confirmarNovoModulo"
                 @keydown.esc="novoModuloVisivel = false"
               />
               <div class="flex gap-1.5">
-                <button class="flex-1 py-1.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[12px] font-semibold rounded-md border-none cursor-pointer transition-colors" @click="confirmarNovoModulo">Criar módulo</button>
+                <button class="flex-1 py-1.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[12px] font-semibold rounded-md border-none cursor-pointer transition-colors" @click="confirmarNovoModulo">Criar módulo</button>
                 <button class="px-3 py-1.5 border border-[#E3E6E8] text-[12px] text-[#9199A1] rounded-md bg-transparent cursor-pointer hover:bg-gray-50" @click="novoModuloVisivel = false">✕</button>
               </div>
             </div>
             <button
               v-else
-              class="flex items-center justify-center gap-1.5 w-full py-2 rounded-lg border border-dashed border-[#BABFC4] text-[12px] font-semibold text-[#9199A1] bg-transparent cursor-pointer hover:border-[#F48024] hover:text-[#F48024] hover:bg-orange-50 transition-all"
+              class="flex items-center justify-center gap-1.5 w-full py-2 rounded-lg border border-dashed border-[#BABFC4] text-[12px] font-semibold text-[#9199A1] bg-transparent cursor-pointer hover:border-[#6A42C2] hover:text-[#6A42C2] hover:bg-violet-50 transition-all"
               @click="abrirNovoModulo"
             >
               <i class="pi pi-plus text-[11px]" /> Novo módulo
@@ -800,12 +800,12 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                 </h2>
                 <div class="flex flex-col gap-1.5">
                   <label class="text-[12px] font-semibold text-[#6A737C]">Título</label>
-                  <input v-model="aulaAtual.titulo" class="w-full px-3 py-2.5 border border-[#E3E6E8] rounded-lg text-[14px] text-[#3C3F41] outline-none focus:border-[#F48024] transition-colors bg-white" placeholder="Título da aula" />
+                  <input v-model="aulaAtual.titulo" class="w-full px-3 py-2.5 border border-[#E3E6E8] rounded-lg text-[14px] text-[#3C3F41] outline-none focus:border-[#6A42C2] transition-colors bg-white" placeholder="Título da aula" />
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                   <div class="flex flex-col gap-1.5">
                     <label class="text-[12px] font-semibold text-[#6A737C]">Duração</label>
-                    <input v-model="aulaAtual.duracao" class="w-full px-3 py-2.5 border border-[#E3E6E8] rounded-lg text-[13px] text-[#3C3F41] outline-none focus:border-[#F48024] transition-colors bg-white" placeholder="Ex: 20min" />
+                    <input v-model="aulaAtual.duracao" class="w-full px-3 py-2.5 border border-[#E3E6E8] rounded-lg text-[13px] text-[#3C3F41] outline-none focus:border-[#6A42C2] transition-colors bg-white" placeholder="Ex: 20min" />
                   </div>
                   <div class="flex flex-col gap-1.5">
                     <label class="text-[12px] font-semibold text-[#6A737C]">Tipo</label>
@@ -813,7 +813,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                       <button
                         v-for="t in tiposAula" :key="t.tipo"
                         class="flex items-center gap-1 px-2 py-1 rounded-md border text-[10px] font-semibold cursor-pointer transition-all"
-                        :class="aulaAtual.tipo === t.tipo ? 'border-[#F48024] bg-orange-50 text-[#F48024]' : 'border-[#E3E6E8] text-[#6A737C] hover:bg-gray-50'"
+                        :class="aulaAtual.tipo === t.tipo ? 'border-[#6A42C2] bg-violet-50 text-[#6A42C2]' : 'border-[#E3E6E8] text-[#6A737C] hover:bg-gray-50'"
                         @click="aulaAtual.tipo = t.tipo"
                       >
                         <i :class="[t.icon, 'text-[9px]']" /> {{ t.label }}
@@ -830,7 +830,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                 </h2>
                 <div class="flex flex-col gap-2">
                   <label class="text-[12px] font-semibold text-[#6A737C]">URL (YouTube ou Vimeo)</label>
-                  <input v-model="aulaAtual.videoUrl" class="w-full px-3 py-2.5 border border-[#E3E6E8] rounded-lg text-[13px] text-[#3C3F41] outline-none focus:border-[#F48024] transition-colors bg-white" placeholder="https://youtube.com/watch?v=..." />
+                  <input v-model="aulaAtual.videoUrl" class="w-full px-3 py-2.5 border border-[#E3E6E8] rounded-lg text-[13px] text-[#3C3F41] outline-none focus:border-[#6A42C2] transition-colors bg-white" placeholder="https://youtube.com/watch?v=..." />
                   <p class="text-[11px] text-[#9199A1] m-0">Deixe em branco para omitir.</p>
                 </div>
                 <div v-if="aulaAtual.videoUrl" class="rounded-xl overflow-hidden border border-[#E3E6E8]">
@@ -861,12 +861,12 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                 <div v-else-if="aulaAtual.url" class="flex items-center gap-2 p-3 bg-gray-50 rounded-lg border border-[#E3E6E8]">
                   <i class="pi pi-paperclip text-amber-600" />
                   <span class="text-[13px] flex-1 truncate">{{ aulaAtual.url.split('/').pop() }}</span>
-                  <button class="text-[12px] text-[#F48024] bg-transparent border-none cursor-pointer" @click="arquivoFileInputRef?.click()">Trocar</button>
+                  <button class="text-[12px] text-[#6A42C2] bg-transparent border-none cursor-pointer" @click="arquivoFileInputRef?.click()">Trocar</button>
                 </div>
                 <!-- Zona vazia -->
                 <div
                   v-else
-                  class="border-2 border-dashed border-[#E3E6E8] rounded-lg p-6 text-center cursor-pointer hover:border-[#F48024] transition-colors"
+                  class="border-2 border-dashed border-[#E3E6E8] rounded-lg p-6 text-center cursor-pointer hover:border-[#6A42C2] transition-colors"
                   @click="arquivoFileInputRef?.click()"
                   @dragover.prevent
                   @drop.prevent="aoSoltarArquivo"
@@ -883,7 +883,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
               <!-- Botão salvar -->
               <div class="flex justify-end pt-2">
                 <button
-                  class="px-4 py-2 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-semibold rounded-lg border-none cursor-pointer transition-colors disabled:opacity-50"
+                  class="px-4 py-2 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-semibold rounded-lg border-none cursor-pointer transition-colors disabled:opacity-50"
                   :disabled="salvandoAula"
                   @click="salvarAulaAtual"
                 >
@@ -934,7 +934,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                   :href="aulaAtual.url"
                   target="_blank"
                   rel="noopener"
-                  class="flex items-center gap-3 px-4 py-3.5 bg-white border border-[#E3E6E8] rounded-xl no-underline hover:border-[#F48024] hover:shadow-md transition-all"
+                  class="flex items-center gap-3 px-4 py-3.5 bg-white border border-[#E3E6E8] rounded-xl no-underline hover:border-[#6A42C2] hover:shadow-md transition-all"
                 >
                   <div class="w-9 h-9 rounded-lg flex items-center justify-center text-[16px] shrink-0"
                     :class="aulaAtual.url.endsWith('.pdf') ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'"
@@ -1019,5 +1019,5 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
 .prose-content :deep(p)  { margin-bottom: 16px; }
 .prose-content :deep(ul), .prose-content :deep(ol) { margin: 12px 0 16px 24px; }
 .prose-content :deep(li) { margin-bottom: 6px; }
-.prose-content :deep(blockquote) { border-left: 3px solid #F48024; padding: 10px 16px; background: #fff7ed; border-radius: 0 8px 8px 0; color: #92400e; font-style: italic; margin: 16px 0; }
+.prose-content :deep(blockquote) { border-left: 3px solid #6A42C2; padding: 10px 16px; background: #fff7ed; border-radius: 0 8px 8px 0; color: #92400e; font-style: italic; margin: 16px 0; }
 </style>

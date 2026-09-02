@@ -26,7 +26,7 @@ const { consentGiven, acceptConsent } = useCookieConsent()
                         stroke-width="1.8"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        class="text-[#F48024] shrink-0 mt-0.5"
+                        class="text-[#6A42C2] shrink-0 mt-0.5"
                         aria-hidden="true"
                     >
                         <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
@@ -41,7 +41,7 @@ const { consentGiven, acceptConsent } = useCookieConsent()
                         Nenhum dado é usado para rastreamento ou compartilhado com terceiros.
                         <RouterLink
                             to="/politica-de-privacidade"
-                            class="text-[#F48024] hover:text-[#DA6B0F] underline underline-offset-2 transition-colors whitespace-nowrap ml-0.5"
+                            class="text-[#6A42C2] hover:text-[#5A34AD] underline underline-offset-2 transition-colors whitespace-nowrap ml-0.5"
                         >
                             Política de Privacidade
                         </RouterLink>
@@ -50,7 +50,7 @@ const { consentGiven, acceptConsent } = useCookieConsent()
 
                 <!-- Botão de aceite -->
                 <button
-                    class="shrink-0 bg-[#F48024] hover:bg-[#DA6B0F] active:bg-[#C4600D] text-white text-sm font-medium px-4 py-2 rounded transition-colors cursor-pointer border-none whitespace-nowrap"
+                    class="shrink-0 bg-[#6A42C2] hover:bg-[#5A34AD] active:bg-[#4B2E8A] text-white text-sm font-medium px-4 py-2 rounded transition-colors cursor-pointer border-none whitespace-nowrap"
                     @click="acceptConsent"
                     aria-label="Aceitar e fechar aviso de cookies"
                 >

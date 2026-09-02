@@ -418,7 +418,7 @@ onMounted(() => {
 }
 
 .cell-title strong {
-  color: #F48024;
+  color: #6A42C2;
 }
 
 .cell-badge {
@@ -475,7 +475,7 @@ onMounted(() => {
 }
 
 .empty-state__icon.pi-filter-slash {
-  color: #F48024;
+  color: #6A42C2;
 }
 
 .empty-state__text {
@@ -497,7 +497,7 @@ onMounted(() => {
 
 .loading-state__icon {
   font-size: 32px;
-  color: #F48024;
+  color: #6A42C2;
   margin-bottom: 12px;
 }
 

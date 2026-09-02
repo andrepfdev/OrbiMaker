@@ -165,7 +165,7 @@ onMounted(async () => {
     <!-- ── Município ── -->
     <section class="bg-white rounded-xl border border-[#E3E6E8] overflow-hidden">
       <div class="px-6 py-4 border-b border-[#E3E6E8] flex items-center gap-2">
-        <i class="pi pi-building text-[#02643A]" />
+        <i class="pi pi-building text-[#1B1B4B]" />
         <h2 class="text-[15px] font-semibold text-[#0C0D0E] m-0">Município</h2>
       </div>
       <div class="px-6 py-5 space-y-4">
@@ -194,7 +194,7 @@ onMounted(async () => {
     <!-- ── SMTP ── -->
     <section class="bg-white rounded-xl border border-[#E3E6E8] overflow-hidden">
       <div class="px-6 py-4 border-b border-[#E3E6E8] flex items-center gap-2">
-        <i class="pi pi-envelope text-[#02643A]" />
+        <i class="pi pi-envelope text-[#1B1B4B]" />
         <h2 class="text-[15px] font-semibold text-[#0C0D0E] m-0">E-mail (SMTP)</h2>
       </div>
       <div class="px-6 py-5 space-y-4">
@@ -230,11 +230,11 @@ onMounted(async () => {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="flex flex-col gap-1">
             <label class="text-[13px] font-medium text-[#3C3F41]">Nome do remetente</label>
-            <InputText v-model="smtp.de_nome" placeholder="AVA SEMED" class="w-full" />
+            <InputText v-model="smtp.de_nome" placeholder="Orbi Maker" class="w-full" />
           </div>
           <div class="flex flex-col gap-1">
             <label class="text-[13px] font-medium text-[#3C3F41]">E-mail do remetente</label>
-            <InputText v-model="smtp.de_email" placeholder="noreply@semedgrajau.ma.gov.br" class="w-full" />
+            <InputText v-model="smtp.de_email" placeholder="noreply@orbimaker.com.br" class="w-full" />
           </div>
         </div>
         <div class="flex flex-col gap-1 max-w-[200px]">
@@ -255,7 +255,7 @@ onMounted(async () => {
     <!-- ── WhatsApp ── -->
     <section class="bg-white rounded-xl border border-[#E3E6E8] overflow-hidden">
       <div class="px-6 py-4 border-b border-[#E3E6E8] flex items-center gap-2">
-        <i class="pi pi-whatsapp text-[#02643A]" />
+        <i class="pi pi-whatsapp text-[#1B1B4B]" />
         <h2 class="text-[15px] font-semibold text-[#0C0D0E] m-0">WhatsApp</h2>
       </div>
       <div class="px-6 py-5 space-y-4">
@@ -265,7 +265,7 @@ onMounted(async () => {
         </div>
         <div class="flex flex-col gap-1">
           <label class="text-[13px] font-medium text-[#3C3F41]">Sessão <span class="text-[11px] text-[#6C757D] font-normal">(session)</span></label>
-          <InputText v-model="whatsapp.instancia_id" placeholder="semed-grajau" class="w-full" />
+          <InputText v-model="whatsapp.instancia_id" placeholder="orbi-maker" class="w-full" />
         </div>
         <div class="flex flex-col gap-1">
           <label class="text-[13px] font-medium text-[#3C3F41]">Token da instância</label>

@@ -238,7 +238,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
       <div class="max-w-[1100px] mx-auto py-7 px-4 md:px-7 relative z-10">
         <!-- Breadcrumb -->
         <nav class="flex items-center gap-1.5 mb-4 overflow-x-auto">
-          <RouterLink to="/ava" class="text-[12px] text-[#6A737C] no-underline hover:text-[#F48024] transition-colors whitespace-nowrap">AVA</RouterLink>
+          <RouterLink to="/ava" class="text-[12px] text-[#6A737C] no-underline hover:text-[#6A42C2] transition-colors whitespace-nowrap">AVA</RouterLink>
           <i class="pi pi-chevron-right text-[9px] text-[#BABFC4] shrink-0" />
           <span class="text-[12px] text-[#3C3F41] font-medium whitespace-nowrap">Meu Perfil</span>
         </nav>
@@ -252,7 +252,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
     <main class="max-w-[900px] mx-auto px-4 md:px-7 py-8 pb-16">
 
       <div v-if="carregando" class="flex items-center justify-center py-20">
-        <i class="pi pi-spinner pi-spin text-3xl text-[#F48024]" />
+        <i class="pi pi-spinner pi-spin text-3xl text-[#6A42C2]" />
       </div>
 
       <div v-else-if="erroCarregar" class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-5 text-center">
@@ -304,14 +304,14 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                 <p v-if="perfilFormador.bio" class="text-[13px] text-[#3C3F41] leading-relaxed mb-3">{{ perfilFormador.bio }}</p>
                 <div v-if="perfilFormador.formacao || perfilFormador.instituicao" class="flex flex-wrap gap-4 mb-3">
                   <div v-if="perfilFormador.formacao" class="flex items-start gap-1.5">
-                    <i class="pi pi-book text-[#02643A] text-[12px] mt-0.5 shrink-0" />
+                    <i class="pi pi-book text-[#1B1B4B] text-[12px] mt-0.5 shrink-0" />
                     <div>
                       <p class="text-[10px] font-semibold text-[#9199A1] uppercase tracking-wide m-0">Formação</p>
                       <p class="text-[13px] text-[#0C0D0E] font-medium m-0">{{ perfilFormador.formacao }}</p>
                     </div>
                   </div>
                   <div v-if="perfilFormador.instituicao" class="flex items-start gap-1.5">
-                    <i class="pi pi-building text-[#02643A] text-[12px] mt-0.5 shrink-0" />
+                    <i class="pi pi-building text-[#1B1B4B] text-[12px] mt-0.5 shrink-0" />
                     <div>
                       <p class="text-[10px] font-semibold text-[#9199A1] uppercase tracking-wide m-0">Instituição</p>
                       <p class="text-[13px] text-[#0C0D0E] font-medium m-0">{{ perfilFormador.instituicao }}</p>
@@ -320,7 +320,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                 </div>
                 <div v-if="especialidades.length" class="flex flex-wrap gap-1.5">
                   <span v-for="esp in especialidades" :key="esp"
-                        class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#02643A]/10 text-[#02643A] border border-[#02643A]/15">
+                        class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#1B1B4B]/10 text-[#1B1B4B] border border-[#1B1B4B]/15">
                     {{ esp }}
                   </span>
                 </div>
@@ -340,7 +340,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
         <!-- Dados pessoais -->
         <div class="bg-white border border-[#E3E6E8] rounded-xl p-5 md:p-6">
           <h3 class="text-[16px] font-bold text-[#0C0D0E] mb-5 flex items-center gap-2">
-            <i class="pi pi-user-edit text-[#F48024]" />
+            <i class="pi pi-user-edit text-[#6A42C2]" />
             Dados Pessoais
           </h3>
 
@@ -357,7 +357,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
               <input
                 v-model="perfil.name"
                 type="text"
-                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#F48024] focus:bg-white transition-colors"
+                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors"
               />
             </div>
             <div>
@@ -365,7 +365,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
               <input
                 v-model="perfil.email"
                 type="email"
-                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#F48024] focus:bg-white transition-colors"
+                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors"
               />
             </div>
             <div>
@@ -374,7 +374,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                 :value="perfil.whatsapp"
                 type="text"
                 placeholder="(98) 99999-0000"
-                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#F48024] focus:bg-white transition-colors"
+                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors"
                 @input="mascaraWhatsApp"
               />
               <p class="text-[11px] text-[#9199A1] mt-1.5">Usado para notificações de eventos.</p>
@@ -385,7 +385,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                 v-model="perfil.matricula"
                 type="text"
                 placeholder="Ex: 20240001"
-                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#F48024] focus:bg-white transition-colors"
+                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors"
               />
             </div>
             <div>
@@ -400,7 +400,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                 placeholder="— Nenhuma —"
                 class="w-full"
                 overlayClass="escola-select-overlay"
-                pt:root:class="!w-full !h-11 !border-[#E3E6E8] !rounded-lg !bg-[#F8F9F9] !text-[14px] !text-[#3C3F41] focus-within:!border-[#F48024] focus-within:!bg-white !transition-colors"
+                pt:root:class="!w-full !h-11 !border-[#E3E6E8] !rounded-lg !bg-[#F8F9F9] !text-[14px] !text-[#3C3F41] focus-within:!border-[#6A42C2] focus-within:!bg-white !transition-colors"
               />
             </div>
           </div>
@@ -408,7 +408,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
           <div class="mt-6 flex justify-end">
             <button
               :disabled="saving"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#F48024] hover:bg-[#e06b00] disabled:opacity-50 text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer border-none"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#6A42C2] hover:bg-[#5A34AD] disabled:opacity-50 text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer border-none"
               @click="salvarPerfil"
             >
               <i class="pi pi-check" />
@@ -420,7 +420,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
         <!-- Perfil de Formador -->
         <div v-if="isFormador" class="bg-white border border-[#E3E6E8] rounded-xl p-5 md:p-6">
           <h3 class="text-[16px] font-bold text-[#0C0D0E] mb-5 flex items-center gap-2">
-            <i class="pi pi-id-card text-[#F48024]" />
+            <i class="pi pi-id-card text-[#6A42C2]" />
             Perfil de Formador
           </h3>
 
@@ -438,7 +438,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                 v-model="perfilFormador.formacao"
                 type="text"
                 placeholder="Ex: Mestrado em Ciências da Educação"
-                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#F48024] focus:bg-white transition-colors"
+                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors"
               />
             </div>
             <div>
@@ -447,7 +447,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                 v-model="perfilFormador.instituicao"
                 type="text"
                 placeholder="Ex: Universidade Federal do Maranhão"
-                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#F48024] focus:bg-white transition-colors"
+                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors"
               />
             </div>
             <div class="md:col-span-2">
@@ -456,18 +456,18 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                 v-model="perfilFormador.bio"
                 rows="3"
                 placeholder="Descreva sua trajetória e experiência profissional..."
-                class="w-full px-3.5 py-2.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#F48024] focus:bg-white transition-colors resize-none"
+                class="w-full px-3.5 py-2.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors resize-none"
               />
             </div>
             <div class="md:col-span-2">
               <label class="block text-[13px] font-semibold text-[#6A737C] mb-2">Especialidades</label>
-              <div class="min-h-[44px] flex flex-wrap gap-1.5 items-center px-3 py-2 border border-[#E3E6E8] rounded-lg bg-[#F8F9F9] focus-within:border-[#F48024] focus-within:bg-white transition-colors">
+              <div class="min-h-[44px] flex flex-wrap gap-1.5 items-center px-3 py-2 border border-[#E3E6E8] rounded-lg bg-[#F8F9F9] focus-within:border-[#6A42C2] focus-within:bg-white transition-colors">
                 <span
                   v-for="(tag, i) in especialidades" :key="tag"
-                  class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#02643A]/10 text-[#02643A] border border-[#02643A]/15"
+                  class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#1B1B4B]/10 text-[#1B1B4B] border border-[#1B1B4B]/15"
                 >
                   {{ tag }}
-                  <button type="button" class="text-[#02643A]/60 hover:text-[#02643A] leading-none border-none bg-transparent cursor-pointer p-0" @click="removerTag(i)">×</button>
+                  <button type="button" class="text-[#1B1B4B]/60 hover:text-[#1B1B4B] leading-none border-none bg-transparent cursor-pointer p-0" @click="removerTag(i)">×</button>
                 </span>
                 <input
                   v-model="tagInput"
@@ -485,7 +485,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
           <div class="mt-6 flex justify-end">
             <button
               :disabled="savingFormador"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#F48024] hover:bg-[#e06b00] disabled:opacity-50 text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer border-none"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#6A42C2] hover:bg-[#5A34AD] disabled:opacity-50 text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer border-none"
               @click="salvarPerfilFormador"
             >
               <i class="pi pi-check" />
@@ -497,7 +497,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
         <!-- Alterar senha -->
         <div class="bg-white border border-[#E3E6E8] rounded-xl p-5 md:p-6">
           <h3 class="text-[16px] font-bold text-[#0C0D0E] mb-5 flex items-center gap-2">
-            <i class="pi pi-lock text-[#F48024]" />
+            <i class="pi pi-lock text-[#6A42C2]" />
             Alterar Senha
           </h3>
 
@@ -515,7 +515,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                 v-model="senha.current"
                 type="password"
                 placeholder="••••••••"
-                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#F48024] focus:bg-white transition-colors"
+                class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors"
               />
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -525,7 +525,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                   v-model="senha.new"
                   type="password"
                   placeholder="Mínimo 8 caracteres"
-                  class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#F48024] focus:bg-white transition-colors"
+                  class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors"
                 />
                 <!-- Indicador de força da senha -->
                 <div v-if="senha.new" class="mt-2">
@@ -549,7 +549,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                   v-model="senha.confirm"
                   type="password"
                   placeholder="Repita a senha"
-                  class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#F48024] focus:bg-white transition-colors"
+                  class="w-full h-11 px-3.5 border border-[#E3E6E8] rounded-lg text-[14px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors"
                 />
                 <p v-if="senha.confirm && senha.new !== senha.confirm" class="text-[11px] text-red-500 mt-1.5">
                   As senhas não coincidem
@@ -564,7 +564,7 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
           <div class="mt-6 flex justify-end">
             <button
               :disabled="savingPassword || !senha.current || !senha.new || !senha.confirm || senha.new !== senha.confirm"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#F48024] hover:bg-[#e06b00] disabled:opacity-50 disabled:cursor-not-allowed text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer border-none"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#6A42C2] hover:bg-[#5A34AD] disabled:opacity-50 disabled:cursor-not-allowed text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer border-none"
               @click="salvarSenha"
             >
               <i class="pi pi-lock" />

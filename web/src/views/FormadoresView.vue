@@ -78,7 +78,7 @@ const gradientes = [
   'from-emerald-400 to-teal-500',
   'from-blue-400 to-indigo-500',
   'from-violet-400 to-purple-500',
-  'from-amber-400 to-orange-500',
+  'from-amber-400 to-violet-500',
   'from-rose-400 to-pink-500',
   'from-cyan-400 to-blue-500',
 ]
@@ -100,11 +100,11 @@ function gradiente(hash: string): string {
   <div class="min-h-screen bg-[#F8F9F9] text-[#3C3F41] font-[Inter,sans-serif] antialiased flex flex-col">
 
     <!-- HEADER -->
-    <header class="bg-[#14532D] text-white sticky top-0 z-[100] border-b border-white/5" role="banner">
+    <header class="bg-[#1B1B4B] text-white sticky top-0 z-[100] border-b border-white/5" role="banner">
       <div class="max-w-7xl mx-auto px-6 h-[60px] flex items-center justify-between gap-4">
         <RouterLink to="/" class="flex items-center gap-2 text-white font-semibold text-lg no-underline"
-          aria-label="Portal da Educação de Grajaú – página inicial">
-          <img src="/images/logo-colors.svg" alt="AVA Grajaú" class="h-8" />
+          aria-label="Portal Orbi Maker – página inicial">
+          <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-8" />
         </RouterLink>
 
         <nav class="hidden md:flex gap-0.5" role="navigation" aria-label="Menu principal">
@@ -124,7 +124,7 @@ function gradiente(hash: string): string {
         <div class="hidden md:block">
           <UserMenu v-if="auth.isAuthenticated" />
           <RouterLink v-else to="/login"
-            class="inline-flex items-center gap-1.5 bg-[#F48024] text-white font-medium text-sm px-4 py-1.5 rounded hover:bg-[#DA6B0F] transition-colors">
+            class="inline-flex items-center gap-1.5 bg-[#6A42C2] text-white font-medium text-sm px-4 py-1.5 rounded hover:bg-[#5A34AD] transition-colors">
             Entrar
           </RouterLink>
         </div>
@@ -145,12 +145,12 @@ function gradiente(hash: string): string {
         <RouterLink to="/formadores" class="text-white text-sm py-2.5 border-b border-white/8"
           @click="menuAberto = false">Formadores</RouterLink>
         <RouterLink v-if="auth.isAuthenticated" to="/ava"
-          class="mt-3 bg-[#02643A] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#024d2d] transition-colors"
+          class="mt-3 bg-[#1B1B4B] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#024d2d] transition-colors"
           @click="menuAberto = false">
           Ir para o AVA
         </RouterLink>
         <RouterLink v-else to="/login"
-          class="mt-3 bg-[#F48024] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#DA6B0F] transition-colors"
+          class="mt-3 bg-[#6A42C2] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#5A34AD] transition-colors"
           @click="menuAberto = false">
           Entrar
         </RouterLink>
@@ -158,16 +158,16 @@ function gradiente(hash: string): string {
     </header>
 
     <!-- HERO -->
-    <div class="h-[320px] text-white px-6 pt-20 pb-12 relative overflow-hidden bg-[#02643A]">
+    <div class="h-[320px] text-white px-6 pt-20 pb-12 relative overflow-hidden bg-[#1B1B4B]">
       <div class="absolute inset-0 opacity-10 pointer-events-none"
         style="background-image: url('/images/bg-humanas.png'); background-size: cover; background-position: center; mix-blend-mode: multiply;" />
       <div class="max-w-7xl mx-auto relative z-10 pl-6">
-        <p class="text-[#F48024] text-xs uppercase tracking-widest font-bold mb-2">Portal AVA</p>
+        <p class="text-[#6A42C2] text-xs uppercase tracking-widest font-bold mb-2">Portal AVA</p>
         <h1 class="font-['Fraunces',serif] font-black text-3xl md:text-4xl mb-3">
           Equipe de Formadores
         </h1>
         <p class="text-white/70 text-base max-w-xl">
-          Profissionais responsáveis pelas trilhas de aprendizagem da rede municipal de Grajaú.
+          Profissionais responsáveis pelas trilhas de aprendizagem.
         </p>
       </div>
     </div>
@@ -283,14 +283,14 @@ function gradiente(hash: string): string {
       <div v-if="formadorSelecionado?.formacao || formadorSelecionado?.instituicao"
            class="flex flex-wrap gap-5 mb-4">
         <div v-if="formadorSelecionado?.formacao" class="flex items-start gap-2">
-          <i class="pi pi-book text-[#02643A] text-[13px] mt-0.5 shrink-0" />
+          <i class="pi pi-book text-[#1B1B4B] text-[13px] mt-0.5 shrink-0" />
           <div>
             <p class="text-[10px] font-semibold text-[#9199A1] uppercase tracking-wide m-0">Formação</p>
             <p class="text-[13px] text-[#0C0D0E] font-medium m-0">{{ formadorSelecionado.formacao }}</p>
           </div>
         </div>
         <div v-if="formadorSelecionado?.instituicao" class="flex items-start gap-2">
-          <i class="pi pi-building text-[#02643A] text-[13px] mt-0.5 shrink-0" />
+          <i class="pi pi-building text-[#1B1B4B] text-[13px] mt-0.5 shrink-0" />
           <div>
             <p class="text-[10px] font-semibold text-[#9199A1] uppercase tracking-wide m-0">Instituição</p>
             <p class="text-[13px] text-[#0C0D0E] font-medium m-0">{{ formadorSelecionado.instituicao }}</p>
@@ -302,7 +302,7 @@ function gradiente(hash: string): string {
       <div v-if="formadorSelecionado?.especialidades?.length" class="flex flex-wrap gap-1.5 mb-4">
         <span class="text-[13px]">Especialidades: </span>
         <span v-for="esp in formadorSelecionado.especialidades" :key="esp"
-              class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#02643A]/10 text-[#02643A] border border-[#02643A]/15">
+              class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#1B1B4B]/10 text-[#1B1B4B] border border-[#1B1B4B]/15">
           {{ esp }}
         </span>
       </div>
@@ -336,7 +336,7 @@ function gradiente(hash: string): string {
           <p class="text-[11px] text-[#9199A1] shrink-0 m-0">{{ trilha.duracao }} · {{ trilha.totalAulas ?? 0 }} aulas
           </p>
           <i
-            class="pi pi-arrow-right text-[11px] text-[#BABFC4] group-hover:text-[#F48024] transition-colors shrink-0" />
+            class="pi pi-arrow-right text-[11px] text-[#BABFC4] group-hover:text-[#6A42C2] transition-colors shrink-0" />
         </RouterLink>
       </div>
     </Dialog>
@@ -344,8 +344,8 @@ function gradiente(hash: string): string {
     <!-- FOOTER -->
     <footer class="bg-[#0C0D0E] text-white/55 pt-8 pb-5 mt-8 border-t border-white/5">
       <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-between gap-4 text-xs text-white/30">
-        <span>© 2026 Secretaria Municipal de Educação de Grajaú (MA)</span>
-        <span>Desenvolvido para a rede municipal de ensino</span>
+        <span>© 2026 Orbi Maker · OrbiHub Sistemas</span>
+        <span>Orbi Maker · OrbiHub Sistemas</span>
       </div>
     </footer>
 

@@ -212,7 +212,7 @@ function cancelar() {
             v-model="formulario.descricao"
             placeholder="Breve descrição exibida nos cards e na listagem..."
             rows="3"
-            class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-[#02643A]/30"
+            class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-[#1B1B4B]/30"
             :disabled="carregando"
           />
         </div>

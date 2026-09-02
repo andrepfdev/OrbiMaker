@@ -105,9 +105,9 @@ async function redefinirSenha() {
 <template>
   <div class="min-h-screen bg-[#F8F9F9] flex flex-col">
 
-    <header class="bg-[#14532D] px-6 h-[60px] flex items-center">
+    <header class="bg-[#1B1B4B] px-6 h-[60px] flex items-center">
       <RouterLink to="/" class="flex items-center gap-2 text-white font-semibold text-lg no-underline">
-        <img src="/images/logo-colors.svg" alt="AVA Grajaú" class="h-8" />
+        <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-8" />
       </RouterLink>
     </header>
 
@@ -123,7 +123,7 @@ async function redefinirSenha() {
 
           <!-- Loading -->
           <div v-if="carregando && !validado" class="py-10 text-center">
-            <i class="pi pi-spin pi-spinner text-3xl text-[#14532D]" />
+            <i class="pi pi-spin pi-spinner text-3xl text-[#1B1B4B]" />
             <p class="mt-3 text-sm text-[#6A737C]">Validando token...</p>
           </div>
 
@@ -180,7 +180,7 @@ async function redefinirSenha() {
           </form>
 
           <div class="mt-6 pt-5 border-t border-[#E3E6E8] text-center">
-            <RouterLink to="/login" class="inline-flex items-center gap-2 text-sm text-[#6A737C] hover:text-[#14532D] transition-colors no-underline">
+            <RouterLink to="/login" class="inline-flex items-center gap-2 text-sm text-[#6A737C] hover:text-[#1B1B4B] transition-colors no-underline">
               <i class="pi pi-arrow-left text-xs" />
               Voltar para o login
             </RouterLink>

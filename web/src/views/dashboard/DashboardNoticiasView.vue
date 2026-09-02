@@ -65,7 +65,7 @@ async function toggleDestaque(hash: string) {
 }
 
 const tipoBgMap: Record<string, { text: string; bg: string }> = {
-  orange: { text: '#F48024', bg: '#FFF4EC' },
+  orange: { text: '#6A42C2', bg: '#FFF4EC' },
   green:  { text: '#10B981', bg: '#ECFDF5' },
   amber:  { text: '#F59E0B', bg: '#FFFBEB' },
   blue:   { text: '#3B82F6', bg: '#EFF6FF' },

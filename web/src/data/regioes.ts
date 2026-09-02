@@ -16,6 +16,8 @@ export interface Regiao {
   tagline: string
   pos: { x: number; y: number }
   destino: string
+  /** arte isométrica da ilha (em /public/orbi/regioes/) */
+  imagem: string
 }
 
 export const regioes: Regiao[] = [
@@ -28,6 +30,7 @@ export const regioes: Regiao[] = [
     tagline: 'A cidade ficou no escuro. Reacenda Orbis.',
     pos: { x: 25, y: 17 },
     destino: '/ava/trilhas?regiao=orbicity',
+    imagem: '/orbi/regioes/orbicity.png',
   },
   {
     slug: 'orbiwater',
@@ -38,6 +41,7 @@ export const regioes: Regiao[] = [
     tagline: 'As comportas travaram. Faça a água voltar a correr.',
     pos: { x: 66, y: 16 },
     destino: '/ava/trilhas?regiao=orbiwater',
+    imagem: '/orbi/regioes/orbiwater.png',
   },
   {
     slug: 'orbifactory',
@@ -48,6 +52,7 @@ export const regioes: Regiao[] = [
     tagline: 'A linha de montagem parou. Automatize a fábrica.',
     pos: { x: 83, y: 40 },
     destino: '/ava/trilhas?regiao=orbifactory',
+    imagem: '/orbi/regioes/orbifactory.png',
   },
   {
     slug: 'orbicontrol',
@@ -58,6 +63,7 @@ export const regioes: Regiao[] = [
     tagline: 'O centro de comando perdeu a lógica. Reprograme o núcleo.',
     pos: { x: 57, y: 40 },
     destino: '/ava/trilhas?regiao=orbicontrol',
+    imagem: '/orbi/regioes/orbicontrol.png',
   },
   {
     slug: 'orbilab',
@@ -68,6 +74,7 @@ export const regioes: Regiao[] = [
     tagline: 'Os experimentos falharam. Teste, erre e descubra.',
     pos: { x: 35, y: 44 },
     destino: '/ava/trilhas?regiao=orbilab',
+    imagem: '/orbi/regioes/orbilab.png',
   },
   {
     slug: 'orbistation',
@@ -78,6 +85,7 @@ export const regioes: Regiao[] = [
     tagline: 'As rotas se perderam. Coloque Orbis em movimento.',
     pos: { x: 75, y: 70 },
     destino: '/ava/trilhas?regiao=orbistation',
+    imagem: '/orbi/regioes/orbistation.png',
   },
   {
     slug: 'orbihome',
@@ -88,6 +96,7 @@ export const regioes: Regiao[] = [
     tagline: 'As casas ficaram sem automação. Traga a tecnologia para o dia a dia.',
     pos: { x: 16, y: 70 },
     destino: '/ava/trilhas?regiao=orbihome',
+    imagem: '/orbi/regioes/orbihome.png',
   },
   {
     slug: 'orbifarm',
@@ -98,6 +107,7 @@ export const regioes: Regiao[] = [
     tagline: 'A colheita parou. Cultive soluções com sensores e dados.',
     pos: { x: 46, y: 78 },
     destino: '/ava/trilhas?regiao=orbifarm',
+    imagem: '/orbi/regioes/orbifarm.png',
   },
 ]
 

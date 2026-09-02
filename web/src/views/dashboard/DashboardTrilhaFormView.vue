@@ -1249,7 +1249,7 @@ const modulos = computed(() => store.trilhaAtual?.modulos ?? [])
 }
 
 .tf__capa-zone:hover {
-  border-color: #F48024;
+  border-color: #6A42C2;
   background: #FFF9F5;
 }
 
@@ -1618,7 +1618,7 @@ const modulos = computed(() => store.trilhaAtual?.modulos ?? [])
 }
 
 .tf__arquivo-zone:hover:not(.is-disabled) {
-  border-color: #F48024;
+  border-color: #6A42C2;
   background: #FFF9F5;
 }
 

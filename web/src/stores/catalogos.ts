@@ -28,7 +28,7 @@ export interface TipoEscola {
 
 export const coresDisponiveis: { color: string; label: string; classes: string }[] = [
   { color: 'red',    label: 'Vermelho', classes: 'bg-red-100 border-red-300 text-red-700' },
-  { color: 'orange', label: 'Laranja',  classes: 'bg-orange-100 border-orange-300 text-orange-700' },
+  { color: 'orange', label: 'Laranja',  classes: 'bg-violet-100 border-violet-300 text-violet-700' },
   { color: 'amber',  label: 'Âmbar',   classes: 'bg-amber-100 border-amber-300 text-amber-700' },
   { color: 'yellow', label: 'Amarelo',  classes: 'bg-yellow-100 border-yellow-300 text-yellow-700' },
   { color: 'green',  label: 'Verde',    classes: 'bg-green-100 border-green-300 text-green-700' },

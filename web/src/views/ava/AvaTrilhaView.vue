@@ -151,7 +151,7 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
   <div v-else-if="store.erro" class="min-h-[calc(100vh-58px)] flex flex-col items-center justify-center gap-3 bg-[#F8F9F9]">
     <i class="pi pi-exclamation-circle text-3xl text-red-400" />
     <p class="text-[14px] text-[#6A737C]">{{ store.erro }}</p>
-    <button class="text-[13px] text-[#F48024] underline cursor-pointer bg-transparent border-none" @click="store.carregarTrilha(route.params.hash as string)">Tentar novamente</button>
+    <button class="text-[13px] text-[#6A42C2] underline cursor-pointer bg-transparent border-none" @click="store.carregarTrilha(route.params.hash as string)">Tentar novamente</button>
   </div>
 
   <div v-else-if="trilha" class="min-h-[calc(100vh-58px)] bg-[#F8F9F9]">
@@ -238,12 +238,12 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
                 </div>
 
                 <label class="text-[12px] font-semibold text-white/60">Título</label>
-                <input v-model="tituloEdit" class="w-full px-3 py-2.5 bg-white/8 border border-white/15 rounded-lg text-white text-[14px] outline-none focus:border-[#F48024]/60 transition-colors" />
+                <input v-model="tituloEdit" class="w-full px-3 py-2.5 bg-white/8 border border-white/15 rounded-lg text-white text-[14px] outline-none focus:border-[#6A42C2]/60 transition-colors" />
                 <label class="text-[12px] font-semibold text-white/60">Descrição</label>
-                <textarea v-model="descricaoEdit" rows="3" class="w-full px-3 py-2.5 bg-white/8 border border-white/15 rounded-lg text-white text-[14px] outline-none resize-y focus:border-[#F48024]/60 transition-colors font-[inherit]" />
+                <textarea v-model="descricaoEdit" rows="3" class="w-full px-3 py-2.5 bg-white/8 border border-white/15 rounded-lg text-white text-[14px] outline-none resize-y focus:border-[#6A42C2]/60 transition-colors font-[inherit]" />
                 <div class="flex gap-2.5 mt-1">
                   <button
-                    class="inline-flex items-center gap-1.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-semibold px-4 py-2 rounded-lg border-none cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    class="inline-flex items-center gap-1.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-semibold px-4 py-2 rounded-lg border-none cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     :disabled="enviandoCapa"
                     @click="salvarInfoGeral"
                   >
@@ -268,10 +268,10 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
               <div class="h-px bg-white/10" />
               <div class="flex justify-between text-[12px] text-white/60">
                 <span>Progresso</span>
-                <span class="font-bold text-[#F48024]">{{ progresso }}%</span>
+                <span class="font-bold text-[#6A42C2]">{{ progresso }}%</span>
               </div>
               <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <div class="h-full bg-[#F48024] rounded-full transition-all duration-500" :style="{ width: `${progresso}%` }" />
+                <div class="h-full bg-[#6A42C2] rounded-full transition-all duration-500" :style="{ width: `${progresso}%` }" />
               </div>
             </template>
 
@@ -294,7 +294,7 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
               <RouterLink
                 v-if="isFormador || progresso > 0"
                 :to="`/ava/trilhas/${trilha.hash}/modulos`"
-                class="flex items-center justify-center gap-2 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-bold px-4 py-3 rounded-[9px] no-underline transition-colors text-center"
+                class="flex items-center justify-center gap-2 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-bold px-4 py-3 rounded-[9px] no-underline transition-colors text-center"
               >
                 <i :class="isFormador ? 'pi pi-pencil' : 'pi pi-play'" />
                 {{ isFormador ? 'Gerenciar módulos' : 'Continuar trilha' }}
@@ -304,7 +304,7 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
                 v-else
                 @click="comecarTrilha"
                 :disabled="inscrevendo"
-                class="flex items-center justify-center gap-2 bg-[#F48024] hover:bg-[#e06b00] disabled:opacity-70 text-white text-[13px] font-bold px-4 py-3 rounded-[9px] transition-colors w-full cursor-pointer border-none"
+                class="flex items-center justify-center gap-2 bg-[#6A42C2] hover:bg-[#5A34AD] disabled:opacity-70 text-white text-[13px] font-bold px-4 py-3 rounded-[9px] transition-colors w-full cursor-pointer border-none"
               >
                 <i :class="inscrevendo ? 'pi pi-spin pi-spinner' : 'pi pi-play-circle'" />
                 {{ inscrevendo ? 'Entrando...' : 'Começar trilha' }}
@@ -326,7 +326,7 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
                 </p>
                 <RouterLink
                   :to="{ path: '/login', query: { redirect: `/ava/trilhas/${trilha.hash}` } }"
-                  class="flex items-center justify-center gap-2 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-bold px-4 py-3 rounded-[9px] no-underline transition-colors"
+                  class="flex items-center justify-center gap-2 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-bold px-4 py-3 rounded-[9px] no-underline transition-colors"
                 >
                   <i class="pi pi-sign-in" /> Entrar para cursar
                 </RouterLink>
@@ -343,7 +343,7 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
             <template v-else>
               <RouterLink
                 :to="`/ava/trilhas/${trilha.hash}/modulos`"
-                class="flex items-center justify-center gap-2 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-bold px-4 py-3 rounded-[9px] no-underline transition-colors"
+                class="flex items-center justify-center gap-2 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-bold px-4 py-3 rounded-[9px] no-underline transition-colors"
               >
                 <i class="pi pi-play-circle" /> Iniciar trilha
               </RouterLink>
@@ -408,7 +408,7 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
           <RouterLink
             v-if="isFormador || progresso > 0"
             :to="`/ava/trilhas/${trilha.hash}/modulos`"
-            class="inline-flex items-center gap-2.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[15px] font-bold px-8 py-3.5 rounded-[10px] no-underline transition-colors"
+            class="inline-flex items-center gap-2.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[15px] font-bold px-8 py-3.5 rounded-[10px] no-underline transition-colors"
           >
             <i :class="isFormador ? 'pi pi-pencil' : 'pi pi-play'" />
             {{ isFormador ? 'Gerenciar módulos e aulas' : 'Continuar estudo' }}
@@ -418,7 +418,7 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
             v-else
             @click="comecarTrilha"
             :disabled="inscrevendo"
-            class="inline-flex items-center gap-2.5 bg-[#F48024] hover:bg-[#e06b00] disabled:opacity-70 text-white text-[15px] font-bold px-8 py-3.5 rounded-[10px] transition-colors cursor-pointer border-none"
+            class="inline-flex items-center gap-2.5 bg-[#6A42C2] hover:bg-[#5A34AD] disabled:opacity-70 text-white text-[15px] font-bold px-8 py-3.5 rounded-[10px] transition-colors cursor-pointer border-none"
           >
             <i :class="inscrevendo ? 'pi pi-spin pi-spinner' : 'pi pi-play'" />
             {{ inscrevendo ? 'Entrando...' : 'Começar agora' }}
@@ -427,7 +427,7 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
         <RouterLink
           v-else-if="trilha.restrita"
           :to="{ path: '/login', query: { redirect: `/ava/trilhas/${trilha.hash}` } }"
-          class="inline-flex items-center gap-2.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[15px] font-bold px-8 py-3.5 rounded-[10px] no-underline transition-colors"
+          class="inline-flex items-center gap-2.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[15px] font-bold px-8 py-3.5 rounded-[10px] no-underline transition-colors"
         >
           <i class="pi pi-sign-in" />
           Entrar para começar
@@ -435,7 +435,7 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
         <RouterLink
           v-else
           :to="`/ava/trilhas/${trilha.hash}/modulos`"
-          class="inline-flex items-center gap-2.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[15px] font-bold px-8 py-3.5 rounded-[10px] no-underline transition-colors"
+          class="inline-flex items-center gap-2.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[15px] font-bold px-8 py-3.5 rounded-[10px] no-underline transition-colors"
         >
           <i class="pi pi-play-circle" />
           Iniciar trilha

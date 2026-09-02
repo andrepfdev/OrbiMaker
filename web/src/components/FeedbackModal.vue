@@ -174,9 +174,9 @@ async function enviar() {
                         class="mt-0.5 h-4 w-4 shrink-0 rounded border-border accent-primary cursor-pointer"
                     />
                     <span class="text-xs text-muted-foreground leading-relaxed">
-                        Li e concordo com o uso dos dados fornecidos <strong>exclusivamente para melhoria do AVA SEMED</strong>.
+                        Li e concordo com o uso dos dados fornecidos <strong>exclusivamente para melhoria do Orbi Maker</strong>.
                         Os dados poderão ser excluídos mediante solicitação ao
-                        <strong>responsável pelo tratamento: Secretaria Municipal de Educação de Grajaú (MA)</strong>.
+                        <strong>responsável pelo tratamento: Orbi Maker · OrbiHub Sistemas</strong>.
                         Consulte nossa
                         <a href="/politica-de-privacidade" target="_blank" class="underline text-primary hover:text-primary/80 transition-colors">
                             Política de Privacidade

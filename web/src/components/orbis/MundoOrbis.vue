@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
+import { ref, reactive, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { regioes, type Regiao } from '@/data/regioes'
 import IlhaHotspot from './IlhaHotspot.vue'
 
@@ -10,6 +10,10 @@ const simpleMode = ref(false)
 const par = reactive({ x: 0, y: 0 })
 const stageEl = ref<HTMLElement | null>(null)
 
+/** região aguardando confirmação no balão do robô */
+const pending = ref<Regiao | null>(null)
+const confirmBtn = ref<HTMLButtonElement | null>(null)
+
 let mqReduce: MediaQueryList | null = null
 let mqSmall: MediaQueryList | null = null
 
@@ -18,7 +22,7 @@ function refreshMode() {
 }
 
 function onPointerMove(e: PointerEvent) {
-  if (simpleMode.value) return
+  if (simpleMode.value || pending.value) return
   const w = window.innerWidth
   const h = window.innerHeight
   par.x = (e.clientX / w - 0.5) * 2
@@ -37,7 +41,35 @@ function focusHotspot(i: number) {
   btns?.[activeIndex.value]?.focus()
 }
 
+function askConfirm(regiao: Regiao) {
+  pending.value = regiao
+  activeIndex.value = regioes.findIndex((r) => r.slug === regiao.slug)
+  par.x = 0
+  par.y = 0
+  nextTick(() => confirmBtn.value?.focus())
+}
+
+function confirmEnter() {
+  if (pending.value) emit('enter', pending.value)
+}
+
+function cancelEnter() {
+  const i = activeIndex.value
+  pending.value = null
+  nextTick(() => {
+    const btns = stageEl.value?.querySelectorAll<HTMLButtonElement>('.ilha-hotspot')
+    btns?.[i]?.focus()
+  })
+}
+
 function onKeydown(e: KeyboardEvent) {
+  if (pending.value) {
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      cancelEnter()
+    }
+    return
+  }
   if (simpleMode.value) return
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
     e.preventDefault()
@@ -75,7 +107,7 @@ onBeforeUnmount(() => {
           type="button"
           class="orbis-card"
           :style="{ '--c': r.corVar }"
-          @click="emit('enter', r)"
+          @click="askConfirm(r)"
         >
           <span class="orbis-card__nome">{{ r.nome }}</span>
           <span class="orbis-card__area">{{ r.area }}</span>
@@ -110,12 +142,13 @@ onBeforeUnmount(() => {
           :regiao="r"
           :index="i"
           :active="i === activeIndex"
-          @select="emit('enter', $event)"
+          @select="askConfirm($event)"
         />
       </div>
 
       <img
         class="mundo__mascote"
+        :class="{ 'is-talking': pending }"
         src="/orbi/robo.png"
         alt=""
         aria-hidden="true"
@@ -123,7 +156,31 @@ onBeforeUnmount(() => {
       />
     </div>
 
-    <p class="mundo__hint">Passe o mouse pelas ilhas e clique para entrar · use as setas do teclado</p>
+    <p v-if="!pending" class="mundo__hint">
+      Passe o mouse pelas ilhas e clique para entrar · use as setas do teclado
+    </p>
+  </div>
+
+  <!-- ================= Balão de fala do robô ================= -->
+  <div
+    v-if="pending"
+    class="fala"
+    :class="{ 'fala--grid': simpleMode }"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="'Confirmar viagem a ' + pending.nome"
+    :style="{ '--c': pending.corVar }"
+  >
+    <img class="fala__art" :src="pending.imagem" :alt="'Ilha ' + pending.nome" />
+    <p class="fala__title">Vamos para <strong>{{ pending.nome }}</strong>?</p>
+    <p class="fala__area">{{ pending.area }}</p>
+    <p class="fala__tag">{{ pending.tagline }}</p>
+    <div class="fala__actions">
+      <button ref="confirmBtn" type="button" class="fala__go" @click="confirmEnter">
+        Vamos! 🚀
+      </button>
+      <button type="button" class="fala__cancel" @click="cancelEnter">Agora não</button>
+    </div>
   </div>
 </template>
 
@@ -195,6 +252,10 @@ onBeforeUnmount(() => {
   filter: drop-shadow(0 16px 26px rgba(20, 20, 70, 0.3));
   animation: mascote-bob 5s ease-in-out infinite;
   user-select: none;
+  transform-origin: bottom center;
+}
+.mundo__mascote.is-talking {
+  animation: mascote-talk 0.6s ease-in-out infinite;
 }
 
 .mundo__hint {
@@ -213,6 +274,99 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 
+/* ---------------- balão de fala ---------------- */
+.fala {
+  position: fixed;
+  z-index: 50;
+  right: clamp(96px, 22vw, 300px);
+  bottom: clamp(96px, 18vh, 210px);
+  width: min(280px, calc(100vw - 32px));
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 2px solid var(--c);
+  box-shadow: 0 20px 44px rgba(20, 20, 60, 0.28);
+  animation: fala-in 0.22s ease-out;
+}
+.fala::after {
+  /* seta apontando para o robô (canto inferior direito) */
+  content: '';
+  position: absolute;
+  right: 26px;
+  bottom: -12px;
+  width: 22px;
+  height: 22px;
+  background: var(--card);
+  border-right: 2px solid var(--c);
+  border-bottom: 2px solid var(--c);
+  transform: rotate(45deg);
+}
+.fala--grid {
+  right: 50%;
+  bottom: auto;
+  top: 50%;
+  transform: translate(50%, -50%);
+}
+.fala--grid::after { display: none; }
+
+.fala__art {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin: -6px auto 4px;
+  filter: drop-shadow(0 10px 16px color-mix(in srgb, var(--c) 45%, transparent));
+}
+.fala__title {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+.fala__title strong { color: var(--c); }
+.fala__area {
+  margin: 2px 0 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--c);
+}
+.fala__tag {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+.fala__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.fala__go {
+  flex: 1;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 800;
+  font-size: 14px;
+  color: #fff;
+  background: var(--c);
+  cursor: pointer;
+}
+.fala__go:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+.fala__cancel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--muted-foreground);
+  background: transparent;
+  cursor: pointer;
+}
+
 @keyframes planet-bob {
   0%, 100% { transform: translateY(0) rotate(-0.4deg); }
   50% { transform: translateY(-14px) rotate(0.4deg); }
@@ -221,6 +375,15 @@ onBeforeUnmount(() => {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
+@keyframes mascote-talk {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+}
+@keyframes fala-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.fala--grid { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .mundo__planet-wrap,
@@ -228,6 +391,7 @@ onBeforeUnmount(() => {
   .mundo__sky,
   .mundo__stars,
   .mundo__stage { transform: none; }
+  .fala { animation: none; }
 }
 
 /* ---------------- modo simples ---------------- */

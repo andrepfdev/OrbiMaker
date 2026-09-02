@@ -11,10 +11,10 @@ const auth = useAuthStore()
     <div class="min-h-screen bg-[#F8F9F9] text-[#3C3F41] font-[Inter,sans-serif] antialiased flex flex-col">
 
         <!-- HEADER -->
-        <header class="bg-[#14532D] text-white sticky top-0 z-[100] border-b border-white/5" role="banner">
+        <header class="bg-[#1B1B4B] text-white sticky top-0 z-[100] border-b border-white/5" role="banner">
             <div class="max-w-7xl mx-auto px-6 h-[60px] flex items-center justify-between gap-4">
-                <RouterLink to="/" class="flex items-center no-underline" aria-label="Portal da Educação de Grajaú – página inicial">
-                    <img src="/images/logo-colors.svg" alt="AVA Grajaú" class="h-8" />
+                <RouterLink to="/" class="flex items-center no-underline" aria-label="Portal Orbi Maker – página inicial">
+                    <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-8" />
                 </RouterLink>
 
                 <nav class="hidden md:flex items-center gap-1" aria-label="Navegação principal">
@@ -26,7 +26,7 @@ const auth = useAuthStore()
 
                 <div class="hidden md:block">
                     <UserMenu v-if="auth.isAuthenticated" />
-                    <RouterLink v-else to="/login" class="inline-flex items-center gap-1.5 bg-[#F48024] text-white font-medium text-sm px-4 py-1.5 rounded hover:bg-[#DA6B0F] transition-colors">
+                    <RouterLink v-else to="/login" class="inline-flex items-center gap-1.5 bg-[#6A42C2] text-white font-medium text-sm px-4 py-1.5 rounded hover:bg-[#5A34AD] transition-colors">
                         Entrar
                     </RouterLink>
                 </div>
@@ -35,7 +35,7 @@ const auth = useAuthStore()
 
         <!-- CONTEÚDO -->
         <main class="flex-1 max-w-3xl mx-auto w-full px-6 py-16 flex flex-col items-center text-center" id="main-content">
-            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#F48024" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#6A42C2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mb-6">
                 <circle cx="12" cy="12" r="10"/>
                 <line x1="12" y1="8" x2="12" y2="12"/>
                 <line x1="12" y1="16" x2="12.01" y2="16"/>
@@ -48,7 +48,7 @@ const auth = useAuthStore()
                 Verifique o link ou volte para a página inicial.
             </p>
 
-            <RouterLink to="/" class="inline-flex items-center gap-1.5 bg-[#F48024] text-white font-medium text-sm px-5 py-2 rounded hover:bg-[#DA6B0F] transition-colors">
+            <RouterLink to="/" class="inline-flex items-center gap-1.5 bg-[#6A42C2] text-white font-medium text-sm px-5 py-2 rounded hover:bg-[#5A34AD] transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
                 Voltar ao início
             </RouterLink>
@@ -57,8 +57,8 @@ const auth = useAuthStore()
         <!-- FOOTER -->
         <footer class="bg-[#0C0D0E] text-white/55 pt-6 pb-5 mt-8 border-t border-white/5">
             <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-between gap-4 text-xs text-white/30">
-                <span>© 2025 Secretaria Municipal de Educação de Grajaú (MA)</span>
-                <span>Desenvolvido para a rede municipal de ensino</span>
+                <span>© 2025 Orbi Maker · OrbiHub Sistemas</span>
+                <span>Orbi Maker · OrbiHub Sistemas</span>
             </div>
         </footer>
 

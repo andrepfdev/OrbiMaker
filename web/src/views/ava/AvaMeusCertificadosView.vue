@@ -128,7 +128,7 @@ onMounted(() => certStore.carregarMeusCertificados())
         <div class="flex gap-3 mt-2">
           <RouterLink
             to="/ava/trilhas"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#02643A] text-white text-[13px] font-medium no-underline hover:bg-[#014d2c] transition-colors"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1B1B4B] text-white text-[13px] font-medium no-underline hover:bg-[#014d2c] transition-colors"
           >
             <i class="pi pi-bookmark" />
             Ver Trilhas

@@ -287,39 +287,39 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
       <button
         class="px-5 py-2.5 text-[14px] font-semibold border-none bg-transparent cursor-pointer transition-colors relative"
         :class="tabAtiva === 'areas'
-          ? 'text-[#F48024] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:bg-[#F48024] after:rounded-t'
+          ? 'text-[#6A42C2] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:bg-[#6A42C2] after:rounded-t'
           : 'text-[#6B7280] hover:text-[#111827]'"
         @click="tabAtiva = 'areas'"
       >
         <i class="pi pi-palette mr-1.5 text-[13px]" /> Áreas de conhecimento
         <span class="ml-1.5 text-[11px] font-bold px-1.5 py-0.5 rounded-full"
-          :class="tabAtiva === 'areas' ? 'bg-orange-100 text-[#F48024]' : 'bg-gray-100 text-[#6B7280]'">
+          :class="tabAtiva === 'areas' ? 'bg-violet-100 text-[#6A42C2]' : 'bg-gray-100 text-[#6B7280]'">
           {{ store.areas.length }}
         </span>
       </button>
       <button
         class="px-5 py-2.5 text-[14px] font-semibold border-none bg-transparent cursor-pointer transition-colors relative"
         :class="tabAtiva === 'etapas'
-          ? 'text-[#F48024] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:bg-[#F48024] after:rounded-t'
+          ? 'text-[#6A42C2] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:bg-[#6A42C2] after:rounded-t'
           : 'text-[#6B7280] hover:text-[#111827]'"
         @click="tabAtiva = 'etapas'"
       >
         <i class="pi pi-list-check mr-1.5 text-[13px]" /> Etapas de ensino
         <span class="ml-1.5 text-[11px] font-bold px-1.5 py-0.5 rounded-full"
-          :class="tabAtiva === 'etapas' ? 'bg-orange-100 text-[#F48024]' : 'bg-gray-100 text-[#6B7280]'">
+          :class="tabAtiva === 'etapas' ? 'bg-violet-100 text-[#6A42C2]' : 'bg-gray-100 text-[#6B7280]'">
           {{ store.etapas.length }}
         </span>
       </button>
       <button
         class="px-5 py-2.5 text-[14px] font-semibold border-none bg-transparent cursor-pointer transition-colors relative"
         :class="tabAtiva === 'tipos_escola'
-          ? 'text-[#F48024] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:bg-[#F48024] after:rounded-t'
+          ? 'text-[#6A42C2] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:bg-[#6A42C2] after:rounded-t'
           : 'text-[#6B7280] hover:text-[#111827]'"
         @click="tabAtiva = 'tipos_escola'"
       >
         <i class="pi pi-building mr-1.5 text-[13px]" /> Tipos de escola
         <span class="ml-1.5 text-[11px] font-bold px-1.5 py-0.5 rounded-full"
-          :class="tabAtiva === 'tipos_escola' ? 'bg-orange-100 text-[#F48024]' : 'bg-gray-100 text-[#6B7280]'">
+          :class="tabAtiva === 'tipos_escola' ? 'bg-violet-100 text-[#6A42C2]' : 'bg-gray-100 text-[#6B7280]'">
           {{ store.tiposEscola.length }}
         </span>
       </button>
@@ -338,7 +338,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
           />
         </div>
         <button
-          class="flex items-center gap-2 px-4 py-2 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-semibold rounded-lg border-none cursor-pointer transition-colors ml-auto"
+          class="flex items-center gap-2 px-4 py-2 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-semibold rounded-lg border-none cursor-pointer transition-colors ml-auto"
           @click="abrirNovArea"
         >
           <i class="pi pi-plus text-[12px]" /> Nova área
@@ -432,7 +432,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
           />
         </div>
         <button
-          class="flex items-center gap-2 px-4 py-2 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-semibold rounded-lg border-none cursor-pointer transition-colors ml-auto"
+          class="flex items-center gap-2 px-4 py-2 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-semibold rounded-lg border-none cursor-pointer transition-colors ml-auto"
           @click="abrirNovaEtapa"
         >
           <i class="pi pi-plus text-[12px]" /> Nova etapa
@@ -518,7 +518,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
           />
         </div>
         <button
-          class="flex items-center gap-2 px-4 py-2 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-semibold rounded-lg border-none cursor-pointer transition-colors ml-auto"
+          class="flex items-center gap-2 px-4 py-2 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-semibold rounded-lg border-none cursor-pointer transition-colors ml-auto"
           @click="abrirNovoTipoEscola"
         >
           <i class="pi pi-plus text-[12px]" /> Novo tipo
@@ -613,7 +613,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
               <label class="text-[12px] font-bold text-[#374151] uppercase tracking-wider">Nome *</label>
               <input
                 v-model="formArea.label"
-                class="w-full px-3 py-2.5 border rounded-lg text-[14px] text-[#111827] outline-none focus:border-[#F48024] transition-colors bg-white"
+                class="w-full px-3 py-2.5 border rounded-lg text-[14px] text-[#111827] outline-none focus:border-[#6A42C2] transition-colors bg-white"
                 :class="errosArea.label ? 'border-red-300' : 'border-[#D1D5DB]'"
                 placeholder="Ex: Linguagem, Matemática..."
                 @keydown.enter="salvarArea"
@@ -631,7 +631,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
                   :title="c.label"
                   class="w-9 h-9 rounded-lg border-2 cursor-pointer transition-all flex items-center justify-center"
                   :class="formArea.color === c.color
-                    ? `${c.classes} border-current ring-2 ring-offset-1 ring-[#F48024]`
+                    ? `${c.classes} border-current ring-2 ring-offset-1 ring-[#6A42C2]`
                     : `${c.classes} border-transparent hover:scale-110`"
                   @click="formArea.color = c.color"
                 >
@@ -656,7 +656,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
               </div>
               <button
                 class="relative w-10 h-6 rounded-full transition-colors cursor-pointer border-none"
-                :class="formArea.ativa ? 'bg-[#F48024]' : 'bg-[#E5E7EB]'"
+                :class="formArea.ativa ? 'bg-[#6A42C2]' : 'bg-[#E5E7EB]'"
                 @click="formArea.ativa = !formArea.ativa"
               >
                 <span class="absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all duration-200"
@@ -666,7 +666,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
           </div>
 
           <div class="flex gap-2 px-6 py-4 border-t border-[#F3F4F6] bg-[#FAFAFA]">
-            <button class="flex-1 py-2.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[14px] font-semibold rounded-lg border-none cursor-pointer transition-colors" @click="salvarArea">
+            <button class="flex-1 py-2.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[14px] font-semibold rounded-lg border-none cursor-pointer transition-colors" @click="salvarArea">
               {{ editandoArea !== null ? 'Salvar alterações' : 'Criar área' }}
             </button>
             <button class="px-4 py-2.5 border border-[#E5E7EB] text-[14px] text-[#6B7280] rounded-lg bg-white cursor-pointer hover:bg-gray-50 transition-colors" @click="modalAreaAberto = false">
@@ -703,7 +703,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
               <label class="text-[12px] font-bold text-[#374151] uppercase tracking-wider">Nome *</label>
               <input
                 v-model="formEtapa.label"
-                class="w-full px-3 py-2.5 border rounded-lg text-[14px] text-[#111827] outline-none focus:border-[#F48024] transition-colors bg-white"
+                class="w-full px-3 py-2.5 border rounded-lg text-[14px] text-[#111827] outline-none focus:border-[#6A42C2] transition-colors bg-white"
                 :class="errosEtapa.label ? 'border-red-300' : 'border-[#D1D5DB]'"
                 placeholder="Ex: Anos Iniciais, EJA..."
                 @keydown.enter="salvarEtapa"
@@ -718,7 +718,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
                 v-model.number="formEtapa.ordem"
                 type="number"
                 min="1"
-                class="w-full px-3 py-2.5 border border-[#D1D5DB] rounded-lg text-[14px] text-[#111827] outline-none focus:border-[#F48024] transition-colors bg-white"
+                class="w-full px-3 py-2.5 border border-[#D1D5DB] rounded-lg text-[14px] text-[#111827] outline-none focus:border-[#6A42C2] transition-colors bg-white"
               />
               <p class="text-[11px] text-[#9CA3AF] m-0">Define a sequência na listagem e nos formulários</p>
             </div>
@@ -731,7 +731,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
               </div>
               <button
                 class="relative w-10 h-6 rounded-full transition-colors cursor-pointer border-none"
-                :class="formEtapa.ativa ? 'bg-[#F48024]' : 'bg-[#E5E7EB]'"
+                :class="formEtapa.ativa ? 'bg-[#6A42C2]' : 'bg-[#E5E7EB]'"
                 @click="formEtapa.ativa = !formEtapa.ativa"
               >
                 <span class="absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all duration-200"
@@ -741,7 +741,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
           </div>
 
           <div class="flex gap-2 px-6 py-4 border-t border-[#F3F4F6] bg-[#FAFAFA]">
-            <button class="flex-1 py-2.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[14px] font-semibold rounded-lg border-none cursor-pointer transition-colors" @click="salvarEtapa">
+            <button class="flex-1 py-2.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[14px] font-semibold rounded-lg border-none cursor-pointer transition-colors" @click="salvarEtapa">
               {{ editandoEtapa !== null ? 'Salvar alterações' : 'Criar etapa' }}
             </button>
             <button class="px-4 py-2.5 border border-[#E5E7EB] text-[14px] text-[#6B7280] rounded-lg bg-white cursor-pointer hover:bg-gray-50 transition-colors" @click="modalEtapaAberto = false">
@@ -777,7 +777,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
               <label class="text-[12px] font-bold text-[#374151] uppercase tracking-wider">Nome *</label>
               <input
                 v-model="formTipoEscola.label"
-                class="w-full px-3 py-2.5 border rounded-lg text-[14px] text-[#111827] outline-none focus:border-[#F48024] transition-colors bg-white"
+                class="w-full px-3 py-2.5 border rounded-lg text-[14px] text-[#111827] outline-none focus:border-[#6A42C2] transition-colors bg-white"
                 :class="errosTipoEscola.label ? 'border-red-300' : 'border-[#D1D5DB]'"
                 placeholder="Ex: CEMEI, EM, EJA..."
                 @keydown.enter="salvarTipoEscola"
@@ -793,7 +793,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
               </div>
               <button
                 class="relative w-10 h-6 rounded-full transition-colors cursor-pointer border-none"
-                :class="formTipoEscola.ativa ? 'bg-[#F48024]' : 'bg-[#E5E7EB]'"
+                :class="formTipoEscola.ativa ? 'bg-[#6A42C2]' : 'bg-[#E5E7EB]'"
                 @click="formTipoEscola.ativa = !formTipoEscola.ativa"
               >
                 <span class="absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all duration-200"
@@ -803,7 +803,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
           </div>
 
           <div class="flex gap-2 px-6 py-4 border-t border-[#F3F4F6] bg-[#FAFAFA]">
-            <button class="flex-1 py-2.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[14px] font-semibold rounded-lg border-none cursor-pointer transition-colors" @click="salvarTipoEscola">
+            <button class="flex-1 py-2.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[14px] font-semibold rounded-lg border-none cursor-pointer transition-colors" @click="salvarTipoEscola">
               {{ editandoTipoEscola !== null ? 'Salvar alterações' : 'Criar tipo' }}
             </button>
             <button class="px-4 py-2.5 border border-[#E5E7EB] text-[14px] text-[#6B7280] rounded-lg bg-white cursor-pointer hover:bg-gray-50 transition-colors" @click="modalTipoEscolaAberto = false">

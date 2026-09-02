@@ -93,7 +93,7 @@ const badgeMap: Record<string, string> = {
         </div>
         <RouterLink
           to="/ava/trilhas"
-          class="inline-flex items-center gap-2 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg no-underline transition-colors shrink-0"
+          class="inline-flex items-center gap-2 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg no-underline transition-colors shrink-0"
         >
           <i class="pi pi-bookmark" />
           {{ isFormador ? 'Gerenciar Trilhas' : 'Ver todas as trilhas' }}
@@ -111,7 +111,7 @@ const badgeMap: Record<string, string> = {
             <div><p class="text-[26px] font-extrabold text-[#0C0D0E] leading-none">{{ trilhasDisponiveis }}</p><p class="text-[12px] text-[#9199A1] mt-1">Trilhas disponíveis</p></div>
           </div>
           <div class="bg-white border border-[#E3E6E8] rounded-xl p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
-            <div class="w-11 h-11 rounded-[10px] bg-orange-50 flex items-center justify-center text-[#F48024] text-lg shrink-0"><i class="pi pi-sync" /></div>
+            <div class="w-11 h-11 rounded-[10px] bg-violet-50 flex items-center justify-center text-[#6A42C2] text-lg shrink-0"><i class="pi pi-sync" /></div>
             <div><p class="text-[26px] font-extrabold text-[#0C0D0E] leading-none">{{ trilhasEmAndamento }}</p><p class="text-[12px] text-[#9199A1] mt-1">Em andamento</p></div>
           </div>
           <div class="bg-white border border-[#E3E6E8] rounded-xl p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
@@ -129,7 +129,7 @@ const badgeMap: Record<string, string> = {
             <div><p class="text-[26px] font-extrabold text-[#0C0D0E] leading-none">{{ trilhasPublicadasFormador }}</p><p class="text-[12px] text-[#9199A1] mt-1">Publicadas</p></div>
           </div>
           <div class="bg-white border border-[#E3E6E8] rounded-xl p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
-            <div class="w-11 h-11 rounded-[10px] bg-orange-50 flex items-center justify-center text-[#F48024] text-lg shrink-0"><i class="pi pi-file-edit" /></div>
+            <div class="w-11 h-11 rounded-[10px] bg-violet-50 flex items-center justify-center text-[#6A42C2] text-lg shrink-0"><i class="pi pi-file-edit" /></div>
             <div><p class="text-[26px] font-extrabold text-[#0C0D0E] leading-none">{{ trilhasRascunho }}</p><p class="text-[12px] text-[#9199A1] mt-1">Rascunhos</p></div>
           </div>
         </template>
@@ -140,7 +140,7 @@ const badgeMap: Record<string, string> = {
         <section v-if="emAndamento.length > 0">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-[17px] font-bold text-[#0C0D0E]">Continuar estudando</h2>
-            <RouterLink to="/ava/trilhas" class="flex items-center gap-1.5 text-[13px] text-[#F48024] no-underline font-medium hover:opacity-75 transition-opacity">
+            <RouterLink to="/ava/trilhas" class="flex items-center gap-1.5 text-[13px] text-[#6A42C2] no-underline font-medium hover:opacity-75 transition-opacity">
               Ver todas <i class="pi pi-arrow-right text-[11px]" />
             </RouterLink>
           </div>
@@ -160,9 +160,9 @@ const badgeMap: Record<string, string> = {
                 <h3 class="text-[14px] font-semibold text-[#0C0D0E] mt-2 mb-2 leading-snug">{{ trilha.titulo }}</h3>
                 <div class="flex items-center gap-2 mb-1.5">
                   <div class="flex-1 h-[5px] bg-[#E3E6E8] rounded-full overflow-hidden">
-                    <div class="h-full bg-[#F48024] rounded-full transition-all duration-500" :style="{ width: `${store.getProgresso(trilha.hash)}%` }" />
+                    <div class="h-full bg-[#6A42C2] rounded-full transition-all duration-500" :style="{ width: `${store.getProgresso(trilha.hash)}%` }" />
                   </div>
-                  <span class="text-[11px] font-bold text-[#F48024] min-w-[28px] text-right">{{ store.getProgresso(trilha.hash) }}%</span>
+                  <span class="text-[11px] font-bold text-[#6A42C2] min-w-[28px] text-right">{{ store.getProgresso(trilha.hash) }}%</span>
                 </div>
                 <p class="text-[11px] text-[#9199A1] m-0">{{ store.getTotalAulas(trilha) }} aulas · {{ trilha.duracao }}</p>
               </div>
@@ -174,7 +174,7 @@ const badgeMap: Record<string, string> = {
         <section v-if="trilhasConcluidasList.length > 0">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-[17px] font-bold text-[#0C0D0E]">Concluídas</h2>
-            <RouterLink to="/ava/trilhas" class="flex items-center gap-1.5 text-[13px] text-[#F48024] no-underline font-medium hover:opacity-75 transition-opacity">
+            <RouterLink to="/ava/trilhas" class="flex items-center gap-1.5 text-[13px] text-[#6A42C2] no-underline font-medium hover:opacity-75 transition-opacity">
               Ver todas <i class="pi pi-arrow-right text-[11px]" />
             </RouterLink>
           </div>
@@ -210,7 +210,7 @@ const badgeMap: Record<string, string> = {
         <section v-if="paraIniciar.length > 0">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-[17px] font-bold text-[#0C0D0E]">Começar agora</h2>
-            <RouterLink to="/ava/trilhas" class="flex items-center gap-1.5 text-[13px] text-[#F48024] no-underline font-medium hover:opacity-75 transition-opacity">
+            <RouterLink to="/ava/trilhas" class="flex items-center gap-1.5 text-[13px] text-[#6A42C2] no-underline font-medium hover:opacity-75 transition-opacity">
               Ver todas <i class="pi pi-arrow-right text-[11px]" />
             </RouterLink>
           </div>
@@ -248,14 +248,14 @@ const badgeMap: Record<string, string> = {
                 v-model="termoBusca"
                 type="text"
                 placeholder="Buscar trilha..."
-                class="w-full pl-9 pr-3 py-2 border border-[#E3E6E8] rounded-lg text-[13px] text-[#3C3F41] bg-white outline-none focus:border-[#F48024] transition-colors"
+                class="w-full pl-9 pr-3 py-2 border border-[#E3E6E8] rounded-lg text-[13px] text-[#3C3F41] bg-white outline-none focus:border-[#6A42C2] transition-colors"
               />
             </div>
             <div class="flex items-center gap-3 sm:ml-auto">
-              <RouterLink to="/ava/trilhas" class="flex items-center gap-1.5 text-[13px] text-[#F48024] no-underline font-medium hover:opacity-75 transition-opacity shrink-0">
+              <RouterLink to="/ava/trilhas" class="flex items-center gap-1.5 text-[13px] text-[#6A42C2] no-underline font-medium hover:opacity-75 transition-opacity shrink-0">
                 Ver todas <i class="pi pi-arrow-right text-[11px]" />
               </RouterLink>
-              <RouterLink to="/ava/trilhas/nova" class="inline-flex items-center gap-1.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-semibold px-3.5 py-2 rounded-lg no-underline transition-colors shrink-0">
+              <RouterLink to="/ava/trilhas/nova" class="inline-flex items-center gap-1.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-semibold px-3.5 py-2 rounded-lg no-underline transition-colors shrink-0">
                 <i class="pi pi-plus" /> Nova trilha
               </RouterLink>
             </div>
@@ -292,7 +292,7 @@ const badgeMap: Record<string, string> = {
           <div v-else class="flex flex-col items-center justify-center py-16 text-[#9199A1] gap-3">
             <i class="pi pi-search text-[32px] text-[#BABFC4]" />
             <p class="m-0 text-[14px]">{{ termoBusca ? 'Nenhuma trilha encontrada.' : 'Você ainda não criou nenhuma trilha.' }}</p>
-            <RouterLink v-if="!termoBusca" to="/ava/trilhas/nova" class="inline-flex items-center gap-1.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-semibold px-4 py-2 rounded-lg no-underline transition-colors mt-1">
+            <RouterLink v-if="!termoBusca" to="/ava/trilhas/nova" class="inline-flex items-center gap-1.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-semibold px-4 py-2 rounded-lg no-underline transition-colors mt-1">
               <i class="pi pi-plus" /> Criar primeira trilha
             </RouterLink>
           </div>

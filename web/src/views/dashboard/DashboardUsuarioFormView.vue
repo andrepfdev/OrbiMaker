@@ -254,7 +254,7 @@ async function salvar() {
               <label class="text-[13px] font-semibold text-gray-700">
                 E-mail <span class="text-red-500">*</span>
               </label>
-              <InputText v-model="email" type="email" placeholder="Ex: usuario@semed.gov.br"
+              <InputText v-model="email" type="email" placeholder="Ex: usuario@escola.com.br"
                 :class="{ 'p-invalid': erros.email }" class="w-full" @input="normalizarEmailInput" />
               <small v-if="erros.email" class="text-[12px] text-red-500">{{ erros.email }}</small>
             </div>
@@ -299,7 +299,7 @@ async function salvar() {
               <Select v-model="escolaId" :options="esclasStore.opcoes" optionLabel="nome" optionValue="hash"
                 placeholder="Selecione a escola" filter filterPlaceholder="Buscar escola..." showClear class="w-full"
                 overlayClass="escola-select-overlay" :loading="carregandoEscolas" />
-              <small class="text-[12px] text-gray-400">Deixe em branco para usuários da SEMED central.</small>
+              <small class="text-[12px] text-gray-400">Deixe em branco para usuários da Orbi Maker central.</small>
             </div>
 
             <!-- Status -->
@@ -447,7 +447,7 @@ async function salvar() {
           <i class="pi pi-lightbulb text-[15px] text-amber-500 mt-0.5 shrink-0" />
           <p class="text-[13px] text-gray-500 leading-relaxed m-0">
             Campos com <strong class="text-red-500">*</strong> são obrigatórios.
-            O campo escola é opcional para usuários da SEMED central.
+            O campo escola é opcional para usuários da Orbi Maker central.
           </p>
         </div>
 

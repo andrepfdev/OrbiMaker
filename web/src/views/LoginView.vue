@@ -48,13 +48,13 @@ async function entrar() {
     <div class="min-h-screen bg-[#F8F9F9] flex flex-col">
 
         <!-- Topo com logo -->
-        <header class="bg-[#14532D] px-6 h-[60px] flex items-center">
+        <header class="bg-[#1B1B4B] px-6 h-[60px] flex items-center">
             <RouterLink
                 to="/"
                 class="flex items-center gap-2 text-white font-semibold text-lg no-underline"
                 aria-label="Voltar à página inicial"
             >
-                <img src="/images/logo-colors.svg" alt="AVA Grajaú" class="h-8" />
+                <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-8" />
             </RouterLink>
         </header>
 
@@ -71,7 +71,7 @@ async function entrar() {
                             Acesse sua conta
                         </h1>
                         <p class="text-sm text-[#6A737C]">
-                            Portal de formação continuada de {{ confStore.configuracoes.municipio_nome }}
+                            Portal de formação continuada Orbi Maker
                         </p>
                     </div>
 
@@ -110,7 +110,7 @@ async function entrar() {
                                 </label>
                                 <RouterLink
                                     to="/forgot-password"
-                                    class="text-xs text-[#F48024] hover:underline"
+                                    class="text-xs text-[#6A42C2] hover:underline"
                                 >
                                     Esqueci minha senha
                                 </RouterLink>
@@ -134,8 +134,8 @@ async function entrar() {
                             :loading="carregando"
                             class="w-full mt-1"
                             :style="{
-                                background: '#F48024',
-                                borderColor: '#F48024',
+                                background: '#6A42C2',
+                                borderColor: '#6A42C2',
                             }"
                         />
 
@@ -157,14 +157,14 @@ async function entrar() {
                 <!-- Rodapé do card -->
                 <p class="text-center text-xs text-[#9199A1] mt-6">
                     Problemas para acessar?
-                    <a href="#" class="text-[#F48024] hover:underline">Fale com a SEMED</a>
+                    <a href="#" class="text-[#6A42C2] hover:underline">Fale com a Orbi Maker</a>
                 </p>
             </div>
         </main>
 
         <!-- Footer mínimo -->
         <footer class="text-center text-xs text-[#9199A1] py-5 border-t border-[#E3E6E8]">
-            © 2025 Secretaria Municipal de Educação de {{ confStore.configuracoes.municipio_nome }} ({{ confStore.configuracoes.municipio_uf }})
+            © {{ new Date().getFullYear() }} Orbi Maker · OrbiHub Sistemas
         </footer>
     </div>
 </template>

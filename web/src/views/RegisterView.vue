@@ -57,13 +57,13 @@ async function cadastrar() {
     <div class="min-h-screen bg-[#F8F9F9] flex flex-col">
 
         <!-- Topo com logo -->
-        <header class="bg-[#14532D] px-6 h-[60px] flex items-center">
+        <header class="bg-[#1B1B4B] px-6 h-[60px] flex items-center">
             <RouterLink
                 to="/"
                 class="flex items-center gap-2 text-white font-semibold text-lg no-underline"
                 aria-label="Voltar à página inicial"
             >
-                <img src="/images/logo-colors.svg" alt="AVA Grajaú" class="h-8" />
+                <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-8" />
             </RouterLink>
         </header>
 
@@ -85,12 +85,12 @@ async function cadastrar() {
                         Cadastro enviado!
                     </h2>
                     <p class="text-sm text-[#6A737C] mb-7 leading-relaxed">
-                        Seu cadastro foi recebido e será analisado pela equipe da SEMED.
+                        Seu cadastro foi recebido e será analisado pela equipe Orbi Maker.
                         Você receberá um e-mail quando o acesso for liberado.
                     </p>
                     <RouterLink
                         to="/login"
-                        class="text-sm font-medium text-[#F48024] hover:underline"
+                        class="text-sm font-medium text-[#6A42C2] hover:underline"
                     >
                         Ir para o login
                     </RouterLink>
@@ -105,7 +105,7 @@ async function cadastrar() {
                             Criar conta
                         </h1>
                         <p class="text-sm text-[#6A737C]">
-                            Acesso para profissionais da rede municipal de Grajaú
+                            Acesso para profissionais
                         </p>
                     </div>
 
@@ -209,15 +209,15 @@ async function cadastrar() {
                             :loading="carregando"
                             class="w-full mt-1"
                             :style="{
-                                background: '#F48024',
-                                borderColor: '#F48024',
+                                background: '#6A42C2',
+                                borderColor: '#6A42C2',
                             }"
                         />
                     </form>
 
                     <p class="text-center text-sm text-[#6A737C] mt-6">
                         Já tem conta?
-                        <RouterLink to="/login" class="text-[#F48024] font-medium hover:underline">
+                        <RouterLink to="/login" class="text-[#6A42C2] font-medium hover:underline">
                             Entrar
                         </RouterLink>
                     </p>
@@ -228,7 +228,7 @@ async function cadastrar() {
 
         <!-- Footer mínimo -->
         <footer class="text-center text-xs text-[#9199A1] py-5 border-t border-[#E3E6E8]">
-            © 2025 Secretaria Municipal de Educação de Grajaú (MA)
+            © 2025 Orbi Maker · OrbiHub Sistemas
         </footer>
     </div>
 </template>

@@ -29,7 +29,7 @@ onMounted(async () => {
   <div class="verificacao">
     <!-- Logo -->
     <div class="verificacao__topo">
-      <img src="/images/logo-blue.svg" alt="AVA" class="verificacao__logo" />
+      <img src="/images/logo-orbi.png" alt="AVA" class="verificacao__logo" />
       <span class="verificacao__plataforma">Ambiente Virtual de Aprendizagem</span>
     </div>
 
@@ -47,7 +47,7 @@ onMounted(async () => {
 
       <h1 class="verificacao__titulo">Certificado Válido</h1>
       <p class="verificacao__descricao">
-        Este certificado foi emitido pela Secretaria Municipal de Educação e sua autenticidade foi confirmada.
+        Este certificado foi emitido pela Orbi Maker e sua autenticidade foi confirmada.
       </p>
 
       <div class="verificacao__dados">
@@ -92,7 +92,7 @@ onMounted(async () => {
     </div>
 
     <p class="verificacao__rodape">
-      Verificação automática de autenticidade — AVA / SEMED
+      Verificação automática de autenticidade — AVA / Orbi Maker
     </p>
   </div>
 </template>

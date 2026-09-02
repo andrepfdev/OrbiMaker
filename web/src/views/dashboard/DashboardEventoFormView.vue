@@ -246,7 +246,7 @@ async function salvar() {
               <label class="text-[13px] font-semibold text-gray-700">Local / Link</label>
               <InputText
                 v-model="local"
-                placeholder="Ex: Auditório da SEMED ou https://meet.google.com/..."
+                placeholder="Ex: Auditório da Orbi Maker ou https://meet.google.com/..."
                 class="w-full"
               />
             </div>

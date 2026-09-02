@@ -6,6 +6,7 @@ import ConfirmDialog from 'primevue/confirmdialog'
 import AccessibilityBar from '@/components/AccessibilityBar.vue'
 import UserMenu from '@/components/UserMenu.vue'
 import { useAuthStore } from '@/stores/auth'
+import { getRegiao } from '@/data/regioes'
 
 const router = useRouter()
 const route = useRoute()
@@ -30,6 +31,12 @@ const usuario = computed(() => {
 const isFormador = computed(() => usuario.value.role === 'formador')
 const isAutenticado = computed(() => authStore.isAuthenticated)
 const homeLink = computed(() => isAutenticado.value ? '/ava' : '/')
+
+/** Região de Orbis pela qual o professor "entrou" (?regiao=slug) */
+const regiaoAtual = computed(() => {
+  const slug = route.query.regiao
+  return typeof slug === 'string' ? getRegiao(slug) ?? null : null
+})
 
 function logout() {
   authStore.logout()
@@ -56,12 +63,12 @@ function isAtivo(to: string) {
     <AccessibilityBar />
 
     <!-- Topbar -->
-    <header class="sticky top-0 z-50 bg-[#02643A] border-b border-white/7">
+    <header class="sticky top-0 z-50 bg-white border-b border-[#eceef5]">
       <div class="max-w-[1440px] mx-auto h-[58px] px-6 flex items-center gap-4">
 
         <!-- Brand -->
         <RouterLink :to="homeLink" class="flex items-center gap-2.5 no-underline shrink-0">
-          <img src="/images/logo.svg" alt="AVA Logo" class="h-[34px] w-auto" />
+          <img src="/images/logo-orbi.png" alt="Orbi Maker" class="h-[34px] w-auto" />
         </RouterLink>
 
         <!-- Nav central (desktop) -->
@@ -72,8 +79,8 @@ function isAtivo(to: string) {
             :to="item.to"
             class="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[13px] font-medium no-underline transition-all duration-150"
             :class="isAtivo(item.to)
-              ? 'bg-[#F48024]/15 text-[#FFFFFF] border-[#F48024]/25'
-              : 'text-white/60 hover:bg-white/8 hover:text-white'"
+              ? 'bg-violet-50 text-[#6A42C2]'
+              : 'text-[#1b1b4b]/55 hover:bg-[#1b1b4b]/5 hover:text-[#1b1b4b]'"
           >
             <i :class="item.icon" class="text-[13px]" />
             {{ item.label }}
@@ -87,10 +94,10 @@ function isAtivo(to: string) {
         <RouterLink
           to="/"
           target="_blank"
-          class="hidden lg:flex items-center gap-1.5 text-[12px] text-white/85 no-underline px-2.5 py-1.5 border border-white/12 rounded-md transition-all hover:text-white/80 hover:border-white/25"
+          class="hidden lg:flex items-center gap-1.5 text-[12px] text-[#1b1b4b]/70 no-underline px-2.5 py-1.5 border border-[#1b1b4b]/15 rounded-md transition-all hover:text-[#1b1b4b] hover:border-[#1b1b4b]/30"
         >
           <i class="pi pi-external-link" />
-          <span>Portal</span>
+          <span>Mapa de Orbis</span>
         </RouterLink>
 
         <!-- Avatar + dropdown (desktop) -->
@@ -99,7 +106,7 @@ function isAtivo(to: string) {
           <RouterLink
             v-else
             to="/login"
-            class="inline-flex items-center gap-1.5 bg-[#F48024] text-white font-medium text-[13px] px-4 py-1.5 rounded-md hover:bg-[#DA6B0F] transition-colors no-underline"
+            class="inline-flex items-center gap-1.5 bg-[#6A42C2] text-white font-medium text-[13px] px-4 py-1.5 rounded-md hover:bg-[#5A34AD] transition-colors no-underline"
           >
             Entrar
           </RouterLink>
@@ -107,7 +114,7 @@ function isAtivo(to: string) {
 
         <!-- Hamburger (mobile) -->
         <button
-          class="flex md:hidden items-center justify-center w-9 h-9 bg-white/8 border border-white/12 rounded-lg text-white/70 text-[15px] cursor-pointer transition-all hover:bg-white/14 hover:text-white"
+          class="flex md:hidden items-center justify-center w-9 h-9 bg-[#1b1b4b]/5 border border-[#1b1b4b]/12 rounded-lg text-[#1b1b4b]/70 text-[15px] cursor-pointer transition-all hover:bg-[#1b1b4b]/10 hover:text-[#1b1b4b]"
           @click="menuAberto = !menuAberto"
           aria-label="Abrir menu"
         >
@@ -115,6 +122,24 @@ function isAtivo(to: string) {
         </button>
       </div>
     </header>
+
+    <!-- Faixa de contexto da região de Orbis -->
+    <div
+      v-if="regiaoAtual"
+      class="sticky top-[58px] z-40 text-white"
+      :style="{ background: regiaoAtual.corVar }"
+    >
+      <div class="max-w-[1440px] mx-auto min-h-9 py-1.5 px-6 flex items-center justify-between gap-3 text-[12.5px] font-semibold">
+        <span>Explorando <strong>{{ regiaoAtual.nome }}</strong> — {{ regiaoAtual.area }}</span>
+        <RouterLink
+          to="/"
+          class="inline-flex items-center gap-1 text-white/90 no-underline hover:text-white shrink-0"
+        >
+          <i class="pi pi-arrow-left text-[11px]" />
+          <span>mapa</span>
+        </RouterLink>
+      </div>
+    </div>
 
     <!-- Mobile nav — backdrop -->
     <Transition
@@ -157,7 +182,7 @@ function isAtivo(to: string) {
         <RouterLink
           v-else
           to="/login"
-          class="flex items-center gap-3 px-5 py-4 text-[14px] font-semibold text-[#F48024] no-underline border-b border-gray-100 hover:bg-orange-50 transition-colors"
+          class="flex items-center gap-3 px-5 py-4 text-[14px] font-semibold text-[#6A42C2] no-underline border-b border-gray-100 hover:bg-violet-50 transition-colors"
           @click="menuAberto = false"
         >
           <i class="pi pi-sign-in text-[15px]" />
@@ -170,7 +195,7 @@ function isAtivo(to: string) {
             :key="item.to"
             :to="item.to"
             class="flex items-center gap-3 px-5 py-3 text-[14px] font-medium no-underline transition-colors"
-            :class="isAtivo(item.to) ? 'text-[#F48024] bg-orange-50' : 'text-[#3C3F41] hover:bg-gray-50'"
+            :class="isAtivo(item.to) ? 'text-[#6A42C2] bg-violet-50' : 'text-[#3C3F41] hover:bg-gray-50'"
             @click="menuAberto = false"
           >
             <i :class="item.icon" class="text-[15px] w-5 text-center" />

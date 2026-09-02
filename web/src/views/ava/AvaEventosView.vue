@@ -85,7 +85,7 @@ function estaEsgotado(e: { vagas: number | null; inscritos?: number }): boolean 
   <div class="min-h-[calc(100vh-58px)] bg-[#F8F9F9]">
 
     <!-- Hero -->
-    <div class="h-[280px] bg-gradient-to-br from-[#02643A] to-[#014d2c] px-0 py-10 relative overflow-hidden">
+    <div class="h-[280px] bg-gradient-to-br from-[#1B1B4B] to-[#014d2c] px-0 py-10 relative overflow-hidden">
       <!-- Imagem decorativa à direita — mesmo padrão de /ava/trilhas -->
       <div
         class="absolute right-0 top-0 bottom-0 w-full md:w-1/3 opacity-10 md:opacity-30 mix-blend-multiply pointer-events-none"
@@ -93,13 +93,13 @@ function estaEsgotado(e: { vagas: number | null; inscritos?: number }): boolean 
       />
       <div class="max-w-[1100px] mx-auto py-7 px-7 flex items-end justify-between gap-5 flex-wrap relative z-10">
         <div>
-          <p class="flex items-center gap-1.5 text-[11px] font-bold text-[#F48024] uppercase tracking-widest mb-1.5">
+          <p class="flex items-center gap-1.5 text-[11px] font-bold text-[#6A42C2] uppercase tracking-widest mb-1.5">
             <i class="pi pi-calendar" />
             Formação Continuada
           </p>
           <h1 class="text-[28px] font-extrabold text-white mb-1.5">Eventos de Formação</h1>
           <p class="text-base text-white/60 max-w-lg">
-            Inscreva-se em seminários, workshops e webinars da rede municipal.
+            Inscreva-se em seminários, workshops e webinars para professores.
           </p>
         </div>
       </div>
@@ -151,7 +151,7 @@ function estaEsgotado(e: { vagas: number | null; inscritos?: number }): boolean 
         <p class="text-gray-400 text-[15px]">Nenhum evento encontrado.</p>
         <button
           v-if="busca || filtroModalidade !== 'todas' || filtroPeriodo !== 'todos'"
-          class="text-[13px] text-[#02643A] font-semibold bg-transparent border-none cursor-pointer"
+          class="text-[13px] text-[#1B1B4B] font-semibold bg-transparent border-none cursor-pointer"
           @click="busca = ''; filtroModalidade = 'todas'; filtroPeriodo = 'todos'"
         >
           Limpar filtros
@@ -262,7 +262,7 @@ function estaEsgotado(e: { vagas: number | null; inscritos?: number }): boolean 
                 {{ vagasRestantes(evento) }}
               </span>
               <button
-                class="px-4 py-1.5 rounded-lg text-[13px] font-semibold bg-[#02643A] text-white hover:bg-[#014d2c] transition-colors border-none cursor-pointer"
+                class="px-4 py-1.5 rounded-lg text-[13px] font-semibold bg-[#1B1B4B] text-white hover:bg-[#014d2c] transition-colors border-none cursor-pointer"
                   @click.stop="router.push(`/ava/eventos/${evento.hash}`)"
               >
                 Ver detalhes

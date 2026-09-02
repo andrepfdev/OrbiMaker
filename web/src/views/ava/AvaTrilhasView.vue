@@ -97,7 +97,7 @@ const badgeMap: Record<string, string> = {
 
       <div class="max-w-[1100px] mx-auto py-7 px-7 flex items-end justify-between gap-5 flex-wrap relative z-10">
         <div>
-          <p class="flex items-center gap-1.5 text-[11px] font-bold text-[#F48024] uppercase tracking-widest mb-1.5">
+          <p class="flex items-center gap-1.5 text-[11px] font-bold text-[#6A42C2] uppercase tracking-widest mb-1.5">
             <i class="pi pi-bookmark" />
             {{ isFormador ? 'Gerenciar Trilhas' : 'Trilhas de Formação' }}
           </p>
@@ -106,7 +106,7 @@ const badgeMap: Record<string, string> = {
             {{ isFormador ? 'Crie, edite e publique percursos formativos para os professores da rede.' : 'Percursos formativos organizados por etapa e área do conhecimento.' }}
           </p>
         </div>
-        <RouterLink v-if="isFormador" to="/ava/trilhas/nova" class="inline-flex items-center gap-1.5 bg-[#F48024] hover:bg-[#e06b00] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl no-underline transition-colors shrink-0">
+        <RouterLink v-if="isFormador" to="/ava/trilhas/nova" class="inline-flex items-center gap-1.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl no-underline transition-colors shrink-0">
           <i class="pi pi-plus" /> Nova trilha
         </RouterLink>
       </div>
@@ -121,7 +121,7 @@ const badgeMap: Record<string, string> = {
             v-model="termoBusca"
             type="search"
             placeholder="Buscar por título ou área..."
-            class="w-full h-9 pl-8 pr-3 border border-[#E3E6E8] rounded-lg text-[13px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#F48024] focus:bg-white transition-colors"
+            class="w-full h-9 pl-8 pr-3 border border-[#E3E6E8] rounded-lg text-[13px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors"
           />
         </div>
 
@@ -129,7 +129,7 @@ const badgeMap: Record<string, string> = {
           <button
             class="px-3 py-1 rounded-full text-[12px] font-medium transition-all border cursor-pointer"
             :class="etapaSelecionada === ''
-              ? 'bg-orange-50 border-orange-200 text-[#F48024] font-semibold'
+              ? 'bg-violet-50 border-violet-200 text-[#6A42C2] font-semibold'
               : 'bg-transparent border-transparent text-[#6A737C] hover:bg-gray-50 hover:border-[#E3E6E8]'"
             @click="etapaSelecionada = ''"
           >
@@ -140,7 +140,7 @@ const badgeMap: Record<string, string> = {
             :key="etapa.hash"
             class="px-3 py-1 rounded-full text-[12px] font-medium transition-all border cursor-pointer"
             :class="etapaSelecionada === etapa.label
-              ? 'bg-orange-50 border-orange-200 text-[#F48024] font-semibold'
+              ? 'bg-violet-50 border-violet-200 text-[#6A42C2] font-semibold'
               : 'bg-transparent border-transparent text-[#6A737C] hover:bg-gray-50 hover:border-[#E3E6E8]'"
             @click="etapaSelecionada = etapa.label"
           >
@@ -232,9 +232,9 @@ const badgeMap: Record<string, string> = {
                   <!-- Progresso (professor) -->
                   <div v-if="!isFormador" class="flex items-center gap-2">
                     <div class="flex-1 h-[5px] bg-[#E3E6E8] rounded-full overflow-hidden">
-                      <div class="h-full bg-[#F48024] rounded-full transition-all duration-500" :style="{ width: `${store.getProgresso(trilha.hash)}%` }" />
+                      <div class="h-full bg-[#6A42C2] rounded-full transition-all duration-500" :style="{ width: `${store.getProgresso(trilha.hash)}%` }" />
                     </div>
-                    <span class="text-[11px] font-bold text-[#F48024] min-w-[28px]">{{ store.getProgresso(trilha.hash) }}%</span>
+                    <span class="text-[11px] font-bold text-[#6A42C2] min-w-[28px]">{{ store.getProgresso(trilha.hash) }}%</span>
                   </div>
 
                   <!-- Footer -->

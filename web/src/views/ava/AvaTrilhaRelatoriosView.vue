@@ -74,7 +74,7 @@ const alunosFiltrados = computed(() => {
 
 function barColor(p: number) {
   if (p === 100) return '#22c55e'
-  if (p >= 50)   return '#F48024'
+  if (p >= 50)   return '#6A42C2'
   if (p > 0)     return '#f59e0b'
   return '#E3E6E8'
 }
@@ -122,7 +122,7 @@ function iniciais(nome: string) {
         <div class="flex items-end justify-between gap-4 flex-wrap">
           <div>
             <h1 class="flex items-center gap-2.5 text-[24px] font-extrabold text-white mb-1">
-              <i class="pi pi-chart-bar text-[#F48024] text-[20px]" />
+              <i class="pi pi-chart-bar text-[#6A42C2] text-[20px]" />
               Relatório de Progresso
             </h1>
             <p class="text-[13px] text-white/45 m-0">{{ trilha?.titulo ?? '...' }}</p>
@@ -142,7 +142,7 @@ function iniciais(nome: string) {
 
       <!-- Estado de carregamento -->
       <div v-if="carregando" class="flex flex-col items-center justify-center py-24 gap-4 text-[#9199A1]">
-        <i class="pi pi-spin pi-spinner text-3xl text-[#F48024]" />
+        <i class="pi pi-spin pi-spinner text-3xl text-[#6A42C2]" />
         <p class="text-[14px] m-0">Carregando relatório...</p>
       </div>
 
@@ -165,7 +165,7 @@ function iniciais(nome: string) {
             <div><p class="text-[26px] font-extrabold text-[#0C0D0E] leading-none m-0">{{ concluiram }}</p><p class="text-[12px] text-[#9199A1] mt-1 m-0">Concluíram</p></div>
           </div>
           <div class="bg-white border border-[#E3E6E8] rounded-xl p-5 flex items-center gap-3.5 hover:shadow-md transition-shadow">
-            <div class="w-10 h-10 rounded-[9px] bg-orange-50 flex items-center justify-center text-[#F48024] text-[17px] shrink-0"><i class="pi pi-sync" /></div>
+            <div class="w-10 h-10 rounded-[9px] bg-violet-50 flex items-center justify-center text-[#6A42C2] text-[17px] shrink-0"><i class="pi pi-sync" /></div>
             <div><p class="text-[26px] font-extrabold text-[#0C0D0E] leading-none m-0">{{ emAndamento }}</p><p class="text-[12px] text-[#9199A1] mt-1 m-0">Em andamento</p></div>
           </div>
           <div class="bg-white border border-[#E3E6E8] rounded-xl p-5 flex items-center gap-3.5 hover:shadow-md transition-shadow">
@@ -197,7 +197,7 @@ function iniciais(nome: string) {
             <div class="flex items-center gap-3">
               <span class="text-[13px] text-[#6A737C] w-40 shrink-0">Em andamento</span>
               <div class="flex-1 h-2.5 bg-gray-100 rounded-full overflow-hidden">
-                <div class="h-full bg-[#F48024] rounded-full transition-all duration-500" :style="{ width: totalMatriculados ? `${(emAndamento / totalMatriculados) * 100}%` : '0%' }" />
+                <div class="h-full bg-[#6A42C2] rounded-full transition-all duration-500" :style="{ width: totalMatriculados ? `${(emAndamento / totalMatriculados) * 100}%` : '0%' }" />
               </div>
               <span class="text-[13px] font-bold text-[#3C3F41] w-7 text-right">{{ emAndamento }}</span>
             </div>

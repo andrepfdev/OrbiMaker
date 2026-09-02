@@ -42,7 +42,7 @@ const gradientOpcoes = [
   { label: 'Escuro intenso (90% → 60%)',   value: 'from-black/90 to-black/60' },
   { label: 'Azul profundo',                value: 'from-blue-950/90 to-blue-900/40' },
   { label: 'Verde profundo',               value: 'from-emerald-950/90 to-emerald-900/40' },
-  { label: 'Laranja AVA',                  value: 'from-orange-950/85 to-orange-600/30' },
+  { label: 'Laranja AVA',                  value: 'from-violet-950/85 to-violet-600/30' },
   { label: 'Roxo elegante',                value: 'from-purple-950/90 to-purple-800/35' },
   { label: 'Slate moderno',                value: 'from-slate-900/90 to-slate-700/30' },
   { label: 'Transparente suave',           value: 'from-black/50 to-black/10' },
@@ -84,7 +84,7 @@ const gradientStyle = computed(() => {
     'from-black/90 to-black/60': 'linear-gradient(to right, rgba(0,0,0,0.90), rgba(0,0,0,0.60))',
     'from-blue-950/90 to-blue-900/40': 'linear-gradient(to right, rgba(23,37,84,0.90), rgba(30,58,138,0.40))',
     'from-emerald-950/90 to-emerald-900/40': 'linear-gradient(to right, rgba(2,44,34,0.90), rgba(6,78,59,0.40))',
-    'from-orange-950/85 to-orange-600/30': 'linear-gradient(to right, rgba(67,20,7,0.85), rgba(234,88,12,0.30))',
+    'from-violet-950/85 to-violet-600/30': 'linear-gradient(to right, rgba(67,20,7,0.85), rgba(234,88,12,0.30))',
     'from-purple-950/90 to-purple-800/35': 'linear-gradient(to right, rgba(59,7,100,0.90), rgba(107,33,168,0.35))',
     'from-slate-900/90 to-slate-700/30': 'linear-gradient(to right, rgba(15,23,42,0.90), rgba(51,65,85,0.30))',
     'from-black/50 to-black/10': 'linear-gradient(to right, rgba(0,0,0,0.50), rgba(0,0,0,0.10))',
@@ -693,8 +693,8 @@ function cancelar() {
 
 .cta-primary-btn.is-primary {
   background: #FFF4EC;
-  border-color: #F48024;
-  color: #F48024;
+  border-color: #6A42C2;
+  color: #6A42C2;
 }
 
 .cta-remove-btn {
@@ -734,7 +734,7 @@ function cancelar() {
 }
 
 .upload-zone:hover {
-  border-color: #F48024;
+  border-color: #6A42C2;
   background: #FFF9F5;
 }
 
