@@ -8,6 +8,7 @@ interface User {
   email: string
   role?: string
   avatar?: string | null
+  avatarPreset?: string | null
   matricula?: string | null
   schoolHash?: string | null
   xp?: number
@@ -16,7 +17,7 @@ interface User {
 
 interface LoginResponse {
   token: string
-  user: User
+  user: User & { avatar_preset?: string | null }
 }
 
 interface MeResponse {
@@ -25,6 +26,7 @@ interface MeResponse {
   name: string
   email: string
   avatar: string | null
+  avatar_preset: string | null
   school_id: number | null
   role: string
   xp: number
@@ -47,10 +49,10 @@ export const useAuthStore = defineStore('auth', () => {
     const res = await api.post<LoginResponse>('/login', { email, password })
 
     token.value = res.token
-    user.value = res.user
+    user.value = { ...res.user, avatarPreset: res.user.avatar_preset ?? null }
 
     localStorage.setItem('token', res.token)
-    localStorage.setItem('auth_user', JSON.stringify(res.user))
+    localStorage.setItem('auth_user', JSON.stringify(user.value))
     localStorage.setItem('role', res.user.role ?? 'professor')
   }
 
@@ -65,6 +67,7 @@ export const useAuthStore = defineStore('auth', () => {
         name: me.name,
         email: me.email,
         avatar: me.avatar,
+        avatarPreset: me.avatar_preset ?? null,
         role: me.role,
         xp: me.xp,
         nivel: me.nivel,
@@ -72,6 +75,14 @@ export const useAuthStore = defineStore('auth', () => {
       persist()
     } catch {
       /* rede/sessão — mantém o que já tinha */
+    }
+  }
+
+  /** Atualiza o personagem escolhido no store (após salvar no backend). */
+  function setAvatarPreset(id: string | null): void {
+    if (user.value) {
+      user.value.avatarPreset = id
+      persist()
     }
   }
 
@@ -83,5 +94,5 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem('role')
   }
 
-  return { token, user, isAuthenticated, xp, nivel, login, carregarMe, logout }
+  return { token, user, isAuthenticated, xp, nivel, login, carregarMe, setAvatarPreset, logout }
 })

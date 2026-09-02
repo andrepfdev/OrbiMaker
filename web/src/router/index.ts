@@ -54,6 +54,12 @@ const router = createRouter({
       meta: { title: 'Verificação de Certificado' },
     },
     {
+      // Onboarding: escolha do personagem no primeiro acesso ao AVA (fora do chrome do AVA)
+      path: '/bem-vindo',
+      component: () => import('@/views/ava/AvaBemVindoView.vue'),
+      meta: { requiresAuth: true, title: 'Escolha seu personagem — Orbi Maker' },
+    },
+    {
       path: '/jornadas',
       component: () => import('@/views/JornadasView.vue'),
     },
@@ -282,6 +288,14 @@ router.beforeEach(async (to) => {
   const requiresAuth = to.matched.some((record) => record.meta.requiresAuth)
   if (requiresAuth && !token) {
     return { path: '/login', query: { redirect: to.fullPath } }
+  }
+
+  // Primeiro acesso ao AVA sem personagem escolhido → onboarding obrigatório
+  if (token && to.path !== '/bem-vindo' && (to.path === '/ava' || to.path.startsWith('/ava/'))) {
+    const u = JSON.parse(localStorage.getItem('auth_user') || '{}')
+    if (['professor', 'formador'].includes(u?.role) && !u?.avatarPreset) {
+      return { path: '/bem-vindo', query: { redirect: to.fullPath } }
+    }
   }
 
   // Jornada individual: verifica se é restrita antes de permitir acesso

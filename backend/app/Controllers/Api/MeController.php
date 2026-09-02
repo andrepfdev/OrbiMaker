@@ -58,7 +58,7 @@ class MeController extends BaseController
         }
 
         $model = new UserModel();
-        $user  = $model->select('id, hash, name, email, avatar, school_id, xp, status')->find($userId);
+        $user  = $model->select('id, hash, name, email, avatar, avatar_preset, school_id, xp, status')->find($userId);
 
         if (!$user) {
             return $this->response->setStatusCode(404)->setJSON(['error' => 'Usuário não encontrado.']);
@@ -72,6 +72,7 @@ class MeController extends BaseController
             'name'      => $user['name'],
             'email'     => $user['email'],
             'avatar'    => $user['avatar'] ?? null,
+            'avatar_preset' => $user['avatar_preset'] ?? null,
             'school_id' => $user['school_id'] ? (int) $user['school_id'] : null,
             'role'      => $model->getRole($userId),
             'xp'        => $xp,
