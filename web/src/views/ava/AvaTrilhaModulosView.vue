@@ -8,8 +8,8 @@ import type { Aula, Modulo, AulaFormData, AvaliacaoResumo } from '@/stores/trilh
 import RichTextEditor from '@/components/RichTextEditor.vue'
 import AvaliacaoEditor from '@/components/avaliacao/AvaliacaoEditor.vue'
 import AvaliacaoPlayer from '@/components/avaliacao/AvaliacaoPlayer.vue'
-import { safeHtml } from '@/composables/useSafeHtml'
 import { getHabilidade } from '@/data/bncc-orbicity'
+import ConteudoAula from '@/components/ConteudoAula.vue'
 import draggable from 'vuedraggable'
 import { useConfirm } from 'primevue/useconfirm'
 import { useToast } from 'primevue/usetoast'
@@ -108,6 +108,7 @@ onMounted(async () => {
   await store.carregarTrilha(route.params.hash as string)
   if (token && trilha.value) {
     store.ingressarTrilha(trilha.value.hash)
+    authStore.carregarMe()
   }
 })
 
@@ -126,11 +127,13 @@ async function marcarConcluida() {
     return
   }
   store.marcarAulaConcluida(trilha.value.slug, aulaAtual.value.hash)
+  authStore.carregarMe()
 
   // Se todas as aulas do módulo estão concluídas → persistir no backend
   const todasConcluidas = moduloAtual.value.aulas.every((a) => a.concluida)
   if (todasConcluidas) {
     await store.concluirModulo(moduloAtual.value.hash, trilha.value.hash)
+    authStore.carregarMe()
 
     // Verifica se a trilha inteira foi concluída agora
     const progressoAtual = store.getProgresso(trilha.value.hash)
@@ -212,6 +215,8 @@ function avancarParaProximoModulo() {
 const editorAvaliacaoModulo = ref<string | null>(null)
 const avaliacaoEditId = ref<string | undefined>(undefined)
 const avaliacaoAtual = ref<{ modulo: Modulo; resumo: AvaliacaoResumo } | null>(null)
+// Ao fechar o quiz, recarrega XP/nível (o backend concede XP na aprovação)
+watch(avaliacaoAtual, (val, old) => { if (old && !val) authStore.carregarMe() })
 
 function selecionarAvaliacao(modulo: Modulo) {
   if (!modulo.avaliacao) return
@@ -607,8 +612,13 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                 <div v-if="modulosAbertos.has(modulo.hash)" class="bg-[#FAFAFA]">
                   <!-- Objetivo da missão + habilidades BNCC -->
                   <div v-if="modulo.objetivo || (modulo.bnccCodigos && modulo.bnccCodigos.length)" class="px-4 py-3 border-b border-gray-100">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="font-bold text-[#3C3F41] uppercase tracking-wide text-[10px]">Objetivo</span>
+                      <span v-if="modulo.xp" class="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#8a6d00] bg-[#fff6d6] border border-[#ffe08a] px-1.5 py-0.5 rounded-full shrink-0">
+                        ⚡ +{{ modulo.xp }} XP
+                      </span>
+                    </div>
                     <p v-if="modulo.objetivo" class="text-[11px] leading-relaxed text-[#6A737C] m-0">
-                      <span class="font-bold text-[#3C3F41] uppercase tracking-wide text-[10px]">Objetivo</span><br>
                       {{ modulo.objetivo }}
                     </p>
                     <div v-if="modulo.bnccCodigos && modulo.bnccCodigos.length" class="flex flex-wrap gap-1 mt-2">
@@ -968,7 +978,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
 
               <!-- Texto -->
               <div v-if="temTexto(aulaAtual)" class="px-4 sm:px-6 lg:px-0 mb-5 sm:mb-8">
-                <div v-html="safeHtml(aulaAtual.conteudoHtml)" class="prose-content" />
+                <ConteudoAula :html="aulaAtual.conteudoHtml" />
               </div>
 
               <!-- Arquivo para download -->

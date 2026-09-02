@@ -13,7 +13,51 @@ class UserModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = true;
     protected $protectFields    = true;
-    protected $allowedFields    = ['name', 'email', 'matricula', 'whatsapp', 'password', 'school_id', 'status', 'avatar', 'last_login', 'recovery_token', 'recovery_token_expires_at', 'hash'];
+    protected $allowedFields    = ['name', 'email', 'matricula', 'whatsapp', 'password', 'school_id', 'status', 'avatar', 'xp', 'last_login', 'recovery_token', 'recovery_token_expires_at', 'hash'];
+
+    /**
+     * Faixas de XP → nível do Maker (só exibição). Nomes de `ideia_central.md`.
+     * @var array<int, array{min:int, nome:string}>
+     */
+    public const NIVEIS = [
+        ['min' => 0,    'nome' => 'Recruta'],
+        ['min' => 100,  'nome' => 'Explorador'],
+        ['min' => 300,  'nome' => 'Construtor'],
+        ['min' => 700,  'nome' => 'Engenheiro'],
+        ['min' => 1500, 'nome' => 'Arquiteto'],
+        ['min' => 3000, 'nome' => 'Mestre Maker'],
+    ];
+
+    public static function nivelPorXp(int $xp): string
+    {
+        $nome = self::NIVEIS[0]['nome'];
+        foreach (self::NIVEIS as $faixa) {
+            if ($xp >= $faixa['min']) {
+                $nome = $faixa['nome'];
+            }
+        }
+        return $nome;
+    }
+
+    /**
+     * Soma XP ao usuário (atômico). Retorna o total após a soma, ou null se o usuário não existe.
+     */
+    public function addXp(int $userId, int $delta): ?int
+    {
+        if ($delta === 0) {
+            $row = $this->select('xp')->find($userId);
+            return $row ? (int) $row['xp'] : null;
+        }
+
+        $this->db->table('users')
+            ->where('id', $userId)
+            ->set('xp', "xp + {$delta}", false)
+            ->set('updated_at', date('Y-m-d H:i:s'))
+            ->update();
+
+        $row = $this->db->table('users')->select('xp')->where('id', $userId)->get()->getRowArray();
+        return $row ? (int) $row['xp'] : null;
+    }
 
     protected bool $allowEmptyInserts = false;
 

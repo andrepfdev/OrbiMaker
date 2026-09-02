@@ -11,6 +11,7 @@ use App\Controllers\Api\ConfiguracoesController;
 use App\Controllers\Api\EscolaController;
 use App\Controllers\Api\EtapaEnsinoController;
 use App\Controllers\Api\EventosController;
+use App\Controllers\Api\MeController;
 use App\Controllers\Api\FeedbackController;
 use App\Controllers\Api\InscricoesController;
 use App\Controllers\Api\MateriaisController;
@@ -90,6 +91,9 @@ $routes->put('api/formadores/perfil', [UserController::class, 'updatePerfilForma
 
 // Rotas protegidas por JWT (com CORS)
 $routes->group('api', ['filter' => ['jwtauth', 'cors']], static function ($routes) {
+    // Usuário autenticado (XP, nível)
+    $routes->get('me', [MeController::class, 'index']);
+
     // Configurações — admin/gestor
     $routes->get('admin/configuracoes/whatsapp/status', [ConfiguracoesController::class, 'whatsappStatus']);
     $routes->post('admin/configuracoes/email/teste', [ConfiguracoesController::class, 'enviarEmailTeste']);

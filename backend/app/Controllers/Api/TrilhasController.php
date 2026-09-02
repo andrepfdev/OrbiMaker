@@ -25,7 +25,7 @@ class TrilhasController extends BaseController
         $regiao = (string)($this->request->getGet('regiao') ?? '');
 
         $builder = $db->table('trilhas t')
-            ->select('t.id, t.hash, t.titulo, t.descricao, t.slug, t.area_color, t.regiao, t.publicada, t.restrita, t.duracao, t.capa_url, t.criado_por, ac.area, ae.etapa, u.name AS formador_nome')
+            ->select('t.id, t.hash, t.titulo, t.descricao, t.slug, t.area_color, t.regiao, t.nivel, t.publicada, t.restrita, t.duracao, t.capa_url, t.criado_por, ac.area, ae.etapa, u.name AS formador_nome')
             ->join('area_conhecimento ac', 'ac.id = t.area_conhecimento_id', 'left')
             ->join('etapa_ensino ae', 'ae.id = t.etapa_ensino_id', 'left')
             ->join('users u', 'u.id = t.criado_por', 'left')
@@ -87,6 +87,7 @@ class TrilhasController extends BaseController
                 'titulo'     => $t['titulo'],
                 'descricao'  => $t['descricao'] ?? '',
                 'regiao'     => $t['regiao'] ?? null,
+                'nivel'      => $t['nivel'] ?? null,
                 'area'       => $t['area'] ?? '',
                 'areaColor'  => $t['area_color'] ?: 'blue',
                 'etapa'      => $t['etapa'] ?? '',
@@ -237,6 +238,7 @@ class TrilhasController extends BaseController
                 'descricao'    => $modulo['descricao'] ?? '',
                 'objetivo'     => $modulo['objetivo'] ?? null,
                 'bnccCodigos'  => $bnccCodigos,
+                'xp'           => (int) ($modulo['xp'] ?? 0),
                 'concluido'    => $concluido,
                 'aulas'        => $aulas,
                 'avaliacao'    => $avaliacao,
@@ -250,6 +252,7 @@ class TrilhasController extends BaseController
             'titulo'     => $trilha['titulo'],
             'descricao'  => $trilha['descricao'] ?? '',
             'regiao'     => $trilha['regiao'] ?? null,
+            'nivel'      => $trilha['nivel'] ?? null,
             'area'       => $trilha['area'] ?? '',
             'areaColor'  => $trilha['area_color'] ?: 'blue',
             'etapa'      => $trilha['etapa'] ?? '',

@@ -19,6 +19,7 @@ class ModuloModel extends Model
         'descricao',
         'objetivo',
         'bncc_codigos',
+        'xp',
         'ordem_exibicao',
         'status',
         'hash',

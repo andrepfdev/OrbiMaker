@@ -85,6 +85,15 @@ const coverMap: Record<string, string> = {
   teal: 'from-teal-50 to-teal-100', amber: 'from-amber-50 to-amber-100',
   red: 'from-red-50 to-red-100', purple: 'from-purple-50 to-purple-100',
 }
+const nivelLabel: Record<string, string> = {
+  iniciante: 'Iniciante', intermediario: 'Intermediário', avancado: 'Avançado',
+}
+const nivelBadge: Record<string, string> = {
+  iniciante: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+  intermediario: 'bg-amber-50 text-amber-700 border border-amber-200',
+  avancado: 'bg-rose-50 text-rose-700 border border-rose-200',
+}
+
 const badgeMap: Record<string, string> = {
   green: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
   blue: 'bg-blue-50 text-blue-700 border border-blue-200',
@@ -236,6 +245,9 @@ const badgeMap: Record<string, string> = {
                 <div class="p-4 flex flex-col gap-2 flex-1">
                   <div class="flex gap-1.5 flex-wrap">
                     <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" :class="badgeMap[trilha.areaColor]">{{ trilha.area }}</span>
+                    <span v-if="trilha.nivel" class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" :class="nivelBadge[trilha.nivel] || 'bg-gray-100 text-gray-600'">
+                      {{ nivelLabel[trilha.nivel] || trilha.nivel }}
+                    </span>
                     <span class="text-[10px] text-[#9199A1] border border-[#E3E6E8] px-2 py-0.5 rounded-full">{{ trilha.etapa }}</span>
                   </div>
 

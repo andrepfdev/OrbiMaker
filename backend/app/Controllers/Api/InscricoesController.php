@@ -71,7 +71,7 @@ class InscricoesController extends BaseController
 
         // Busca o trilha_id do módulo
         $modulo = $db->table('modulos')
-            ->select('id, trilha_id')
+            ->select('id, trilha_id, xp')
             ->where('hash', $moduloHash)
             ->where('deleted_at IS NULL', null, false)
             ->get()
@@ -120,6 +120,7 @@ class InscricoesController extends BaseController
                     'data_conclusao' => $agora,
                     'updated_at'     => $agora,
                 ]);
+            $xpGanho = 0;
         } else {
             $db->table('progresso_modulos')->insert([
                 'inscricao_id'   => $inscricaoId,
@@ -129,7 +130,10 @@ class InscricoesController extends BaseController
                 'created_at'     => $agora,
                 'updated_at'     => $agora,
             ]);
+            $xpGanho = (int) ($modulo['xp'] ?? 3); // XP da missão (configurável), só na 1ª vez
         }
+
+        $xpTotal = (new \App\Models\UserModel())->addXp($userId, $xpGanho);
 
         // Recalcula percentual de conclusão
         $totalModulos = $db->table('modulos')
@@ -154,6 +158,8 @@ class InscricoesController extends BaseController
             'percentual_conclusao' => $percentual,
             'modulos_concluidos'   => $concluidos,
             'total_modulos'        => $totalModulos,
+            'xp_ganho'             => $xpGanho,
+            'xp_total'             => $xpTotal,
         ]);
     }
 
@@ -295,6 +301,7 @@ class InscricoesController extends BaseController
                     'data_conclusao' => $agora,
                     'updated_at'     => $agora,
                 ]);
+            $xpGanho = 0;
         } else {
             $db->table('progresso_aulas')->insert([
                 'inscricao_id'   => $inscricaoId,
@@ -304,7 +311,10 @@ class InscricoesController extends BaseController
                 'created_at'     => $agora,
                 'updated_at'     => $agora,
             ]);
+            $xpGanho = 1; // aula concluída pela 1ª vez
         }
+
+        $xpTotal = (new \App\Models\UserModel())->addXp($userId, $xpGanho);
 
         // Recalcula percentual baseado em aulas (não módulos) e persiste
         $totalAulas = $db->table('materiais m')
@@ -329,6 +339,11 @@ class InscricoesController extends BaseController
             'updated_at'           => $agora,
         ]);
 
-        return $this->response->setJSON(['ok' => true, 'percentual_conclusao' => $percentual]);
+        return $this->response->setJSON([
+            'ok'                   => true,
+            'percentual_conclusao' => $percentual,
+            'xp_ganho'             => $xpGanho,
+            'xp_total'             => $xpTotal,
+        ]);
     }
 }

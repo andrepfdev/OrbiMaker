@@ -50,6 +50,7 @@ export interface Modulo {
   descricao: string
   objetivo?: string | null
   bnccCodigos?: string[]
+  xp?: number
   concluido?: boolean
   aulas: Aula[]
   avaliacao?: AvaliacaoResumo | null
@@ -61,6 +62,7 @@ export interface Trilha {
   titulo: string
   descricao: string
   regiao?: string | null
+  nivel?: string | null
   area: string
   areaColor: string
   etapa: string

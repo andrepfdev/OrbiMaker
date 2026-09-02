@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import Toast from 'primevue/toast'
 import ConfirmDialog from 'primevue/confirmdialog'
@@ -31,6 +31,8 @@ const usuario = computed(() => {
 const isFormador = computed(() => usuario.value.role === 'formador')
 const isAutenticado = computed(() => authStore.isAuthenticated)
 const homeLink = computed(() => isAutenticado.value ? '/ava' : '/')
+
+onMounted(() => { if (isAutenticado.value) authStore.carregarMe() })
 
 /** Região de Orbis pela qual o professor "entrou" (?regiao=slug) */
 const regiaoAtual = computed(() => {
@@ -99,6 +101,16 @@ function isAtivo(to: string) {
           <i class="pi pi-external-link" />
           <span>Mapa de Orbis</span>
         </RouterLink>
+
+        <!-- XP / nível (desktop) -->
+        <div
+          v-if="isAutenticado"
+          class="hidden md:inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#8a6d00] bg-[#fff6d6] border border-[#ffe08a] px-2.5 py-1 rounded-full"
+          :title="`Nível: ${authStore.nivel}`"
+        >
+          ⚡ {{ authStore.xp }} XP
+          <span class="font-bold text-[#a98a2b] hidden lg:inline">· {{ authStore.nivel }}</span>
+        </div>
 
         <!-- Avatar + dropdown (desktop) -->
         <div class="hidden md:block">

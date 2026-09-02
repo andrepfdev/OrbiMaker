@@ -116,6 +116,17 @@ async function salvarInfoGeral() {
   }
 }
 
+const nivelLabel: Record<string, string> = {
+  iniciante: 'Iniciante',
+  intermediario: 'Intermediário',
+  avancado: 'Avançado',
+}
+const nivelBadge: Record<string, string> = {
+  iniciante: 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30',
+  intermediario: 'bg-amber-500/20 text-amber-200 border border-amber-400/30',
+  avancado: 'bg-rose-500/20 text-rose-200 border border-rose-400/30',
+}
+
 const heroBgMap: Record<string, string> = {
   green:  'from-emerald-950 to-emerald-800',
   blue:   'from-blue-950 to-blue-700',
@@ -185,6 +196,9 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
             <template v-if="!modoEdicao">
               <div class="flex gap-2 flex-wrap my-3">
                 <span class="text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full" :class="badgeMap[trilha.areaColor] || 'bg-white/15 text-white border border-white/25'">{{ trilha.area }}</span>
+                <span v-if="trilha.nivel" class="text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full" :class="nivelBadge[trilha.nivel] || 'bg-white/15 text-white border border-white/25'">
+                  {{ nivelLabel[trilha.nivel] || trilha.nivel }}
+                </span>
                 <span class="text-[11px] text-white/50 border border-white/15 px-2.5 py-0.5 rounded-full">{{ trilha.etapa }}</span>
                 <span v-if="isFormador" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"
                   :class="trilha.publicada ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-white/8 text-white/50 border border-white/12'">

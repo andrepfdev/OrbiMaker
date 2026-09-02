@@ -16,7 +16,7 @@ class TrilhaModel extends Model
     protected $allowedFields = [
         'titulo', 'descricao', 'area_conhecimento_id', 'etapa_ensino_id', 'criado_por',
         'slug', 'area_color', 'publicada', 'restrita', 'duracao', 'capa_url', 'hash',
-        'regiao',
+        'regiao', 'nivel',
     ];
 
     protected bool $allowEmptyInserts = false;

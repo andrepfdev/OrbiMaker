@@ -2,8 +2,15 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useAccessibility } from '@/composables/useAccessibility'
+import { useAuthStore } from '@/stores/auth'
 
-/** Trilha ambiente do mundo de Orbis (coloque o arquivo em web/public/orbi/ambiente.mp3). */
+const auth = useAuthStore()
+
+/**
+ * Trilha ambiente do mundo de Orbis (web/public/orbi/ambiente.mp3).
+ * Áudio: "Lofi Hip Hop Rhythm (Rainy Night)" por Alex-Productions / Pixabay
+ * (Pixabay Content License — uso livre). Reencodado para ~112 kbps.
+ */
 const TRILHA_AMBIENTE = '/orbi/ambiente.mp3'
 const SOM_PREF = 'orbi_som'
 
@@ -86,7 +93,13 @@ onBeforeUnmount(() => {
 
     <div class="hud__actions">
       <RouterLink to="/portal" class="hud__btn hud__btn--text">Sobre</RouterLink>
-      <RouterLink to="/login" class="hud__btn hud__btn--text">Entrar</RouterLink>
+      <RouterLink v-if="!auth.isAuthenticated" to="/login" class="hud__btn hud__btn--text">Entrar</RouterLink>
+      <RouterLink
+        v-else
+        to="/ava"
+        class="hud__btn hud__btn--xp"
+        :title="`Nível: ${auth.nivel}`"
+      >⚡ {{ auth.xp }} XP</RouterLink>
 
       <button
         type="button"
@@ -186,6 +199,13 @@ onBeforeUnmount(() => {
 }
 .hud__btn:hover { background: rgba(20, 20, 60, 0.6); }
 .hud__btn:focus-visible { outline: 3px solid var(--orbi-yellow); outline-offset: 2px; }
+
+.hud__btn--xp {
+  background: var(--orbi-yellow);
+  color: #6b5200;
+  font-weight: 800;
+}
+.hud__btn--xp:hover { background: #ffcf33; }
 
 .hud__panel {
   position: absolute;

@@ -439,6 +439,21 @@ class AvaliacoesController extends BaseController
         $notaObtida = $totalQuestoes > 0 ? round(($acertos / $totalQuestoes) * 10, 2) : 0;
         $aprovado   = $notaObtida >= (float) $avaliacao['nota_minima'];
 
+        // XP por quiz aprovado — só na 1ª aprovação desta avaliação pelo usuário
+        $xpGanho = 0;
+        if ($aprovado) {
+            $jaAprovado = $db->table('tentativas_avaliacoes ta')
+                ->join('inscricoes i', 'i.id = ta.inscricao_id')
+                ->where('ta.avaliacao_id', $avaliacao['id'])
+                ->where('i.usuario_id', $userId)
+                ->where('ta.aprovado', 1)
+                ->where('ta.id !=', $tentativaId)
+                ->countAllResults();
+            if ($jaAprovado === 0) {
+                $xpGanho = 2;
+            }
+        }
+
         // Finaliza a tentativa
         $db->table('tentativas_avaliacoes')->where('id', $tentativaId)->update([
             'nota_obtida' => $notaObtida,
@@ -446,6 +461,8 @@ class AvaliacoesController extends BaseController
             'data_fim'    => $agora,
             'updated_at'  => $agora,
         ]);
+
+        $xpTotal = (new \App\Models\UserModel())->addXp($userId, $xpGanho);
 
         return $this->response->setJSON([
             'tentativa_hash' => $tentativaHash,
@@ -455,6 +472,8 @@ class AvaliacoesController extends BaseController
             'acertos'        => $acertos,
             'total'          => $totalQuestoes,
             'respostas'      => $resultado,
+            'xp_ganho'       => $xpGanho,
+            'xp_total'       => $xpTotal,
         ]);
     }
 
