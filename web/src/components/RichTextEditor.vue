@@ -303,8 +303,8 @@ function addImage() {
 }
 
 .rich-editor:focus-within {
-  border-color: #6A42C2;
-  box-shadow: 0 0 0 2px rgba(244, 128, 36, 0.1);
+  border-color: var(--ring, #6a42c2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring, #6a42c2) 22%, transparent);
 }
 
 .rich-editor.is-disabled {
@@ -357,8 +357,8 @@ function addImage() {
 }
 
 .toolbar-btn.active {
-  background: #FFF4EC;
-  color: #6A42C2;
+  background: var(--secondary, #f2effc);
+  color: var(--secondary-foreground, #4b2e8a);
 }
 
 .toolbar-btn:disabled {

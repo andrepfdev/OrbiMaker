@@ -176,7 +176,7 @@ function isAtivo(to: string) {
       <nav v-if="menuAberto" class="fixed top-[58px] left-0 right-0 bg-white border-b border-[#E3E6E8] shadow-lg z-40 md:hidden">
         <!-- User row -->
         <div v-if="isAutenticado" class="flex items-center gap-3 px-5 py-4 border-b border-gray-100">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white text-[13px] font-bold shrink-0 overflow-hidden">
+          <div class="w-9 h-9 rounded-full bg-[#6a42c2] flex items-center justify-center text-white text-[13px] font-bold shrink-0 overflow-hidden">
             <img v-if="usuario.avatar" :src="usuario.avatar" alt="Avatar" class="w-full h-full object-cover" />
             <i v-else class="pi pi-user text-[16px]" />
           </div>

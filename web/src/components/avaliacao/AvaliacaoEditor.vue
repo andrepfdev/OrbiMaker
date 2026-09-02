@@ -2,7 +2,7 @@
   <div class="space-y-6">
     <!-- Header -->
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <h3 class="text-base font-semibold text-slate-800">
+      <h3 class="text-base font-semibold text-[var(--foreground)]">
         {{ avaliacaoId ? 'Editar avaliação' : 'Criar avaliação' }}
       </h3>
       <div class="flex gap-2 flex-wrap">
@@ -24,25 +24,25 @@
     <!-- Metadados da avaliação -->
     <div class="grid gap-4 md:grid-cols-2">
       <div class="md:col-span-2">
-        <label class="mb-1 block text-xs font-medium text-slate-600">Título *</label>
+        <label class="mb-1 block text-xs font-medium text-[var(--muted-foreground)]">Título *</label>
         <InputText v-model="form.titulo" placeholder="Ex: Avaliação do Módulo 1" class="w-full" />
       </div>
       <div class="md:col-span-2">
-        <label class="mb-1 block text-xs font-medium text-slate-600">Descrição</label>
+        <label class="mb-1 block text-xs font-medium text-[var(--muted-foreground)]">Descrição</label>
         <Textarea v-model="form.descricao" rows="2" class="w-full" placeholder="Instruções para o aluno..." />
       </div>
       <div>
-        <label class="mb-1 block text-xs font-medium text-slate-600">Nota mínima (0–10) *</label>
+        <label class="mb-1 block text-xs font-medium text-[var(--muted-foreground)]">Nota mínima (0–10) *</label>
         <InputNumber v-model="form.nota_minima" :min="0" :max="10" :minFractionDigits="1" :maxFractionDigits="1" class="w-full" />
       </div>
       <div>
-        <label class="mb-1 block text-xs font-medium text-slate-600">Tentativas máximas *</label>
+        <label class="mb-1 block text-xs font-medium text-[var(--muted-foreground)]">Tentativas máximas *</label>
         <InputNumber v-model="form.tentativas_max" :min="1" :max="10" class="w-full" />
       </div>
       <div>
-        <label class="mb-1 block text-xs font-medium text-slate-600">Tipo *</label>
+        <label class="mb-1 block text-xs font-medium text-[var(--muted-foreground)]">Tipo *</label>
         <Select v-model="form.tipo" :options="tiposAvaliacao" optionLabel="label" optionValue="value" class="w-full" />
-        <p class="mt-1 text-[11px] text-slate-400 leading-snug">
+        <p class="mt-1 text-[11px] text-[var(--muted-foreground)] leading-snug">
           <span v-if="form.tipo === 'quiz'"><i class="pi pi-info-circle mr-1" />Quiz: atividade de fixação, sem peso formal no progresso.</span>
           <span v-else><i class="pi pi-info-circle mr-1" />Prova: avaliação formal. O aluno precisa atingir a nota mínima para concluir o módulo.</span>
         </p>
@@ -52,11 +52,11 @@
     <!-- Questões -->
     <div>
       <div class="mb-3 flex items-center justify-between">
-        <p class="text-sm font-medium text-slate-700">Questões ({{ questoes.length }})</p>
+        <p class="text-sm font-medium text-[var(--foreground)]">Questões ({{ questoes.length }})</p>
         <Button label="Adicionar questão" icon="pi pi-plus" severity="secondary" size="small" @click="adicionarQuestao" />
       </div>
 
-      <div v-if="questoes.length === 0" class="rounded-lg border border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">
+      <div v-if="questoes.length === 0" class="rounded-lg border border-dashed border-[var(--border)] p-6 text-center text-sm text-[var(--muted-foreground)]">
         Nenhuma questão adicionada ainda.
       </div>
 
@@ -64,13 +64,19 @@
         <div
           v-for="(q, qi) in questoes"
           :key="qi"
-          class="rounded-xl border border-slate-200 p-3 sm:p-4"
+          class="rounded-xl border border-[var(--border)] p-3 sm:p-4"
         >
           <!-- Questão header -->
           <div class="mb-3 flex items-start gap-2">
-            <span class="mt-1 text-sm font-semibold text-slate-400">{{ qi + 1 }}.</span>
+            <span class="mt-1 text-sm font-semibold text-[var(--muted-foreground)]">{{ qi + 1 }}.</span>
             <div class="flex-1 space-y-2">
               <InputText v-model="q.enunciado" placeholder="Enunciado da questão" class="w-full text-sm" />
+              <p
+                v-if="q.enunciado.includes('<')"
+                class="rounded-md bg-[var(--muted)] px-2.5 py-1.5 text-xs text-[var(--muted-foreground)]"
+              >
+                Prévia: <span class="text-[var(--foreground)]" v-html="safeHtml(q.enunciado)" />
+              </p>
               <Select
                 v-model="q.tipo"
                 :options="tiposQuestao"
@@ -130,6 +136,7 @@ import Select from 'primevue/select'
 import Checkbox from 'primevue/checkbox'
 import Message from 'primevue/message'
 import { useConfirm } from 'primevue/useconfirm'
+import { safeHtml } from '@/composables/useSafeHtml'
 import { useAvaliacoesStore } from '@/stores/avaliacoes'
 
 const props = defineProps<{

@@ -1,14 +1,14 @@
 <template>
   <!-- Estado: não logado -->
-  <div v-if="!logado" class="rounded-xl border border-blue-200 bg-blue-50 p-6 text-center">
-    <i class="pi pi-lock text-3xl text-blue-400 mb-3 block" />
-    <p class="font-medium text-slate-700 mb-1">{{ avaliacao.titulo }}</p>
-    <p class="text-sm text-slate-500 mb-4">
+  <div v-if="!logado" class="rounded-xl border border-violet-200 bg-violet-50 p-6 text-center">
+    <i class="pi pi-lock text-3xl text-[#6A42C2] mb-3 block" />
+    <p class="font-medium text-[var(--foreground)] mb-1">{{ avaliacao.titulo }}</p>
+    <p class="text-sm text-[var(--muted-foreground)] mb-4">
       Faça login para responder esta avaliação e salvar seu resultado.
     </p>
     <RouterLink
       :to="{ path: '/login', query: { redirect: currentPath } }"
-      class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+      class="inline-flex items-center gap-2 rounded-lg bg-[#6A42C2] px-4 py-2 text-sm font-medium text-white hover:bg-[#5A34AD] transition-colors"
     >
       <i class="pi pi-sign-in" /> Fazer login
     </RouterLink>
@@ -16,7 +16,7 @@
 
   <!-- Estado: carregando questões -->
   <div v-else-if="carregando" class="flex items-center justify-center py-10">
-    <i class="pi pi-spinner pi-spin text-2xl text-blue-500" />
+    <i class="pi pi-spinner pi-spin text-2xl text-[#6A42C2]" />
   </div>
 
   <!-- Estado: erro -->
@@ -25,7 +25,7 @@
   </div>
 
   <!-- Estado: resultado da última tentativa (ou tentativa recém-finalizada) -->
-  <div v-else-if="resultado" class="rounded-xl border bg-white p-6 shadow-sm">
+  <div v-else-if="resultado" class="rounded-xl border border-[var(--border)] bg-white p-6 shadow-sm">
     <div class="mb-4 flex items-center gap-3">
       <span
         class="flex h-10 w-10 items-center justify-center rounded-full text-lg font-bold"
@@ -34,10 +34,10 @@
         {{ resultado.aprovado ? '✓' : '✗' }}
       </span>
       <div>
-        <p class="font-semibold text-slate-800">
+        <p class="font-semibold text-[var(--foreground)]">
           {{ resultado.aprovado ? 'Aprovado!' : 'Não atingiu a nota mínima' }}
         </p>
-        <p class="text-sm text-slate-500">
+        <p class="text-sm text-[var(--muted-foreground)]">
           Nota: <strong>{{ resultado.nota_obtida.toFixed(1) }}</strong> / 10
           &nbsp;·&nbsp; Mínima: {{ avaliacao.nota_minima.toFixed(1) }}
           &nbsp;·&nbsp; {{ resultado.acertos }}/{{ resultado.total }} acertos
@@ -47,7 +47,7 @@
 
     <!-- Gabarito -->
     <div class="mb-5 space-y-2">
-      <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Gabarito</p>
+      <p class="text-xs font-medium uppercase tracking-wide text-[var(--muted-foreground)]">Gabarito</p>
       <div
         v-for="(r, i) in resultadoQuestoes"
         :key="r.questaoHash"
@@ -59,7 +59,7 @@
         >{{ i + 1 }}</span>
         <span :class="r.correta ? 'text-green-700' : 'text-red-600'">
           {{ r.correta ? 'Correta' : 'Incorreta' }}
-          <span class="text-slate-400"> — {{ r.texto_escolhido }}</span>
+          <span class="text-[var(--muted-foreground)]"> — <span v-html="safeHtml(r.texto_escolhido)" /></span>
         </span>
       </div>
     </div>
@@ -73,27 +73,27 @@
         size="small"
         @click="reiniciar"
       />
-      <span v-else class="text-xs text-slate-400 self-center">
+      <span v-else class="text-xs text-[var(--muted-foreground)] self-center">
         Tentativas esgotadas ({{ tentativasUsadas }}/{{ avaliacao.tentativas_max }})
       </span>
     </div>
   </div>
 
   <!-- Estado: pronto para iniciar -->
-  <div v-else-if="!tentativaAtiva" class="rounded-xl border bg-white p-6 shadow-sm">
+  <div v-else-if="!tentativaAtiva" class="rounded-xl border border-[var(--border)] bg-white p-6 shadow-sm">
     <div class="mb-4">
-      <h4 class="font-semibold text-slate-800">{{ avaliacao.titulo }}</h4>
-      <p v-if="avaliacao.descricao" class="mt-1 text-sm text-slate-500">{{ avaliacao.descricao }}</p>
+      <h4 class="font-semibold text-[var(--foreground)]">{{ avaliacao.titulo }}</h4>
+      <p v-if="avaliacao.descricao" class="mt-1 text-sm text-[var(--muted-foreground)]">{{ avaliacao.descricao }}</p>
     </div>
-    <div class="mb-5 flex flex-wrap gap-3 text-sm text-slate-600">
+    <div class="mb-5 flex flex-wrap gap-3 text-sm text-[var(--muted-foreground)]">
       <span class="flex items-center gap-1">
-        <i class="pi pi-list text-blue-400" /> {{ avaliacao.total_questoes }} questões
+        <i class="pi pi-list text-[#6A42C2]" /> {{ avaliacao.total_questoes }} questões
       </span>
       <span class="flex items-center gap-1">
-        <i class="pi pi-star text-amber-400" /> Nota mínima: {{ avaliacao.nota_minima.toFixed(1) }}
+        <i class="pi pi-star text-[#ffc107]" /> Nota mínima: {{ avaliacao.nota_minima.toFixed(1) }}
       </span>
       <span class="flex items-center gap-1">
-        <i class="pi pi-replay text-slate-400" />
+        <i class="pi pi-replay text-[var(--muted-foreground)]" />
         {{ tentativasUsadas > 0 ? `${tentativasUsadas}/${avaliacao.tentativas_max} tentativas usadas` : `${avaliacao.tentativas_max} tentativa(s)` }}
       </span>
     </div>
@@ -107,16 +107,23 @@
   </div>
 
   <!-- Estado: respondendo questões -->
-  <div v-else class="rounded-xl border bg-white p-6 shadow-sm">
+  <div v-else class="rounded-xl border border-[var(--border)] bg-white p-6 shadow-sm">
     <!-- Progresso -->
     <div class="mb-5">
-      <div class="mb-1 flex items-center justify-between text-xs text-slate-500">
+      <div class="mb-1 flex items-center justify-between text-xs text-[var(--muted-foreground)]">
         <span>Questão {{ questaoAtualIdx + 1 }} de {{ questoes.length }}</span>
         <span>{{ respostasMap.size }}/{{ questoes.length }} respondidas</span>
       </div>
-      <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+      <div
+        class="h-1.5 w-full overflow-hidden rounded-full bg-[var(--muted)]"
+        role="progressbar"
+        :aria-valuemin="0"
+        :aria-valuemax="questoes.length"
+        :aria-valuenow="respostasMap.size"
+        aria-label="Questões respondidas"
+      >
         <div
-          class="h-full rounded-full bg-blue-500 transition-all"
+          class="h-full rounded-full bg-[#6A42C2] transition-all"
           :style="{ width: `${(respostasMap.size / questoes.length) * 100}%` }"
         />
       </div>
@@ -124,44 +131,50 @@
 
     <!-- Questão atual -->
     <div v-if="questaoAtual" class="mb-6">
-      <p class="mb-4 font-medium text-slate-800">
-        <span class="mr-2 text-blue-500">{{ questaoAtualIdx + 1 }}.</span>{{ questaoAtual.enunciado }}
+      <p :id="`q-${questaoAtual.hash}`" class="mb-4 font-medium text-[var(--foreground)]">
+        <span class="mr-2 text-[#6A42C2]">{{ questaoAtualIdx + 1 }}.</span><span v-html="safeHtml(questaoAtual.enunciado)" />
       </p>
 
-      <!-- Múltipla escolha -->
-      <div v-if="questaoAtual.tipo === 'multipla_escolha'" class="space-y-2">
+      <!-- Alternativas (radiogroup nativo: setas do teclado + leitor de tela) -->
+      <div
+        role="radiogroup"
+        :aria-labelledby="`q-${questaoAtual.hash}`"
+        :class="questaoAtual.tipo === 'multipla_escolha' ? 'space-y-2' : 'flex gap-3'"
+      >
         <label
           v-for="alt in questaoAtual.alternativas"
           :key="alt.hash"
-          class="flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-sm transition-colors"
-          :class="respostasMap.get(questaoAtual.hash) === alt.hash
-            ? 'border-blue-400 bg-blue-50 text-blue-800'
-            : 'border-slate-200 hover:bg-slate-50'"
-          @click="responder(questaoAtual.hash, alt.hash)"
+          class="group cursor-pointer rounded-lg border p-3 text-sm transition-colors"
+          :class="[
+            questaoAtual.tipo === 'multipla_escolha'
+              ? 'flex items-center gap-3'
+              : 'flex-1 text-center font-medium',
+            respostasMap.get(questaoAtual.hash) === alt.hash
+              ? 'border-[#6A42C2] bg-violet-50 text-[#4B2E8A]'
+              : 'border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--muted)]',
+            'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#6A42C2]',
+          ]"
         >
-          <span
-            class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold"
-            :class="respostasMap.get(questaoAtual.hash) === alt.hash
-              ? 'border-blue-500 bg-blue-500 text-white'
-              : 'border-slate-300'"
+          <input
+            type="radio"
+            class="sr-only"
+            :name="questaoAtual.hash"
+            :value="alt.hash"
+            :checked="respostasMap.get(questaoAtual.hash) === alt.hash"
+            @change="responder(questaoAtual.hash, alt.hash)"
           />
-          {{ alt.texto }}
+          <span
+            v-if="questaoAtual.tipo === 'multipla_escolha'"
+            aria-hidden="true"
+            class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors"
+            :class="respostasMap.get(questaoAtual.hash) === alt.hash
+              ? 'border-[#6A42C2] bg-[#6A42C2]'
+              : 'border-[var(--input)] group-hover:border-[#6A42C2]'"
+          >
+            <span v-if="respostasMap.get(questaoAtual.hash) === alt.hash" class="h-2 w-2 rounded-full bg-white" />
+          </span>
+          <span v-html="safeHtml(alt.texto)" />
         </label>
-      </div>
-
-      <!-- Verdadeiro / Falso -->
-      <div v-else class="flex gap-3">
-        <button
-          v-for="alt in questaoAtual.alternativas"
-          :key="alt.hash"
-          class="flex-1 rounded-lg border px-4 py-3 text-sm font-medium transition-colors"
-          :class="respostasMap.get(questaoAtual.hash) === alt.hash
-            ? 'border-blue-400 bg-blue-500 text-white'
-            : 'border-slate-200 text-slate-700 hover:bg-slate-50'"
-          @click="responder(questaoAtual.hash, alt.hash)"
-        >
-          {{ alt.texto }}
-        </button>
       </div>
     </div>
 
@@ -205,6 +218,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { RouterLink } from 'vue-router'
 import Button from 'primevue/button'
+import { safeHtml } from '@/composables/useSafeHtml'
 import type { AvaliacaoResumo } from '@/stores/trilhas'
 import { useAvaliacoesStore } from '@/stores/avaliacoes'
 import type { Questao, ResultadoTentativa } from '@/stores/avaliacoes'
