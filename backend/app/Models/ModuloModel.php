@@ -40,11 +40,12 @@ class ModuloModel extends Model
 
     // Validation
     protected $validationRules      = [
-        'trilha' => 'required|integer',
+        'trilha_id' => 'permit_empty|integer',
         'titulo' => 'required|string|max_length[255]',
         'descricao' => 'permit_empty|string',
-        'ordem_exibicao' => 'required|integer',
-        'status' => 'required|in_list[ativo,inativo]',
+        'ordem_exibicao' => 'permit_empty|integer',
+        // A coluna é ENUM('active','inactive') — a regra estava em pt e barrava tudo.
+        'status' => 'permit_empty|in_list[active,inactive]',
     ];
     protected $validationMessages   = [
         'trilha' => [

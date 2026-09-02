@@ -7,6 +7,13 @@ import Underline from '@tiptap/extension-underline'
 import Link from '@tiptap/extension-link'
 import Placeholder from '@tiptap/extension-placeholder'
 import Image from '@tiptap/extension-image'
+import { createLowlight } from 'lowlight'
+import cpp from 'highlight.js/lib/languages/cpp'
+import { CodeBlockArduino } from './editor/codeBlockArduino'
+
+const lowlight = createLowlight()
+lowlight.register('cpp', cpp)
+lowlight.register('arduino', cpp)
 
 const props = defineProps<{
   modelValue: string
@@ -26,6 +33,11 @@ const editor = useEditor({
       heading: { levels: [2, 3] },
       link: false,
       underline: false,
+      codeBlock: false,
+    }),
+    CodeBlockArduino.configure({
+      lowlight,
+      defaultLanguage: 'cpp',
     }),
     TextAlign.configure({
       types: ['heading', 'paragraph'],
@@ -265,6 +277,30 @@ function addImage() {
 
       <span class="toolbar-divider" />
 
+      <!-- Código -->
+      <div class="toolbar-group">
+        <button
+          type="button"
+          class="toolbar-btn text-btn"
+          :class="{ active: editor.isActive('code') }"
+          title="Código em linha"
+          @click="editor.chain().focus().toggleCode().run()"
+        >
+          &lt;/&gt;
+        </button>
+        <button
+          type="button"
+          class="toolbar-btn"
+          :class="{ active: editor.isActive('codeBlock') }"
+          title="Bloco de código"
+          @click="editor.chain().focus().toggleCodeBlock().run()"
+        >
+          <i class="pi pi-code" />
+        </button>
+      </div>
+
+      <span class="toolbar-divider" />
+
       <!-- Undo / Redo -->
       <div class="toolbar-group">
         <button
@@ -455,4 +491,27 @@ function addImage() {
   border-radius: 8px;
   margin: 1em 0;
 }
+
+/* Código em linha (mark `code`) */
+.rich-editor__content :deep(.tiptap code:not(.hljs)) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: #f2effc;
+  color: #4b2e8a;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* Bloco de código — realce (mesmo tema do ConteudoAula do aluno) */
+.rich-editor__content :deep(.hljs-keyword),
+.rich-editor__content :deep(.hljs-built_in) { color: #c792ea; }
+.rich-editor__content :deep(.hljs-type) { color: #82aaff; }
+.rich-editor__content :deep(.hljs-number),
+.rich-editor__content :deep(.hljs-literal) { color: #f78c6c; }
+.rich-editor__content :deep(.hljs-string) { color: #c3e88d; }
+.rich-editor__content :deep(.hljs-comment) { color: #7b7ba3; font-style: italic; }
+.rich-editor__content :deep(.hljs-title),
+.rich-editor__content :deep(.hljs-title.function_) { color: #82e9de; }
+.rich-editor__content :deep(.hljs-params) { color: #e6e4f5; }
+.rich-editor__content :deep(.hljs-meta) { color: #ffcb6b; }
 </style>

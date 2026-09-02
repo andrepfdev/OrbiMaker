@@ -101,10 +101,13 @@ function isAtivo(to: string) {
         <RouterLink
           to="/"
           target="_blank"
-          class="hidden lg:flex items-center gap-1.5 text-[12px] text-[#1b1b4b]/70 no-underline px-2.5 py-1.5 border border-[#1b1b4b]/15 rounded-md transition-all hover:text-[#1b1b4b] hover:border-[#1b1b4b]/30"
+          rel="noopener"
+          title="Abrir o mapa de Orbis em nova aba"
+          class="group hidden lg:inline-flex items-center gap-1.5 text-[12px] font-semibold no-underline pl-2 pr-2.5 py-1.5 rounded-lg border transition-colors text-[#6A42C2] border-violet-200 bg-violet-50/60 hover:bg-violet-100 hover:border-violet-300"
         >
-          <i class="pi pi-external-link" />
+          <i class="pi pi-globe text-[13px]" />
           <span>Mapa de Orbis</span>
+          <i class="pi pi-external-link text-[9px] opacity-50 group-hover:opacity-80 transition-opacity" />
         </RouterLink>
 
         <!-- XP / nível (desktop) -->

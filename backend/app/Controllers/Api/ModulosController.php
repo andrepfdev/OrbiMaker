@@ -16,6 +16,34 @@ class ModulosController extends BaseController
     }
 
     /**
+     * Normaliza os códigos BNCC de um payload de módulo.
+     * Aceita `bnccCodigos` (array) ou `bncc_codigos` (array | string csv).
+     * Retorna a string csv normalizada ('' = limpar) ou null quando o campo
+     * não foi informado (o chamador mantém o valor atual).
+     */
+    private function normalizeBncc(array $dados): ?string
+    {
+        if (array_key_exists('bnccCodigos', $dados)) {
+            $codes = $dados['bnccCodigos'];
+        } elseif (array_key_exists('bncc_codigos', $dados)) {
+            $codes = $dados['bncc_codigos'];
+        } else {
+            return null;
+        }
+
+        if (!is_array($codes)) {
+            $codes = explode(',', (string) $codes);
+        }
+
+        $codes = array_values(array_unique(array_filter(array_map(
+            static fn ($c) => strtoupper(trim((string) $c)),
+            $codes
+        ), static fn ($c) => $c !== '')));
+
+        return implode(',', $codes);
+    }
+
+    /**
      * POST /api/trilhas/:trilhaId/modulos
      * Cria um módulo na trilha. ordem_exibicao é calculado automaticamente.
      */
@@ -49,8 +77,11 @@ class ModulosController extends BaseController
             'trilha_id'      => $trilhaId,
             'titulo'         => $dados['titulo'] ?? '',
             'descricao'      => $dados['descricao'] ?? null,
+            'objetivo'       => $dados['objetivo'] ?? null,
+            'bncc_codigos'   => $this->normalizeBncc($dados) ?? '',
+            'xp'             => isset($dados['xp']) ? max(0, (int) $dados['xp']) : 3,
             'ordem_exibicao' => $dados['ordem_exibicao'],
-            'status'         => $dados['status'] ?? 'ativo',
+            'status'         => $dados['status'] ?? 'active',
         ];
 
         if (!$this->model->validate($inserir)) {
@@ -96,10 +127,15 @@ class ModulosController extends BaseController
 
         $dados = $this->getRequestData();
 
+        $bnccNormalizado = $this->normalizeBncc($dados);
+
         $validationData = [
             'trilha_id'      => $modulo['trilha_id'],
             'titulo'         => $dados['titulo'] ?? $modulo['titulo'],
             'descricao'      => $dados['descricao'] ?? $modulo['descricao'],
+            'objetivo'       => array_key_exists('objetivo', $dados) ? $dados['objetivo'] : $modulo['objetivo'],
+            'bncc_codigos'   => $bnccNormalizado ?? $modulo['bncc_codigos'],
+            'xp'             => isset($dados['xp']) ? max(0, (int) $dados['xp']) : (int) $modulo['xp'],
             'ordem_exibicao' => $dados['ordem_exibicao'] ?? $modulo['ordem_exibicao'],
             'status'         => $dados['status'] ?? $modulo['status'],
         ];
@@ -111,6 +147,9 @@ class ModulosController extends BaseController
         $this->model->skipValidation(true)->update($modulo['id'], [
             'titulo'         => $validationData['titulo'],
             'descricao'      => $validationData['descricao'],
+            'objetivo'       => $validationData['objetivo'],
+            'bncc_codigos'   => $validationData['bncc_codigos'],
+            'xp'             => $validationData['xp'],
             'ordem_exibicao' => $validationData['ordem_exibicao'],
             'status'         => $validationData['status'],
         ]);

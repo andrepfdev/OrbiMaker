@@ -7,6 +7,7 @@ use App\Controllers\Api\AuditLogController;
 use App\Controllers\Api\AuthController;
 use App\Controllers\Api\AvaliacoesController;
 use App\Controllers\Api\BannerController;
+use App\Controllers\Api\BnccController;
 use App\Controllers\Api\ConfiguracoesController;
 use App\Controllers\Api\EscolaController;
 use App\Controllers\Api\EtapaEnsinoController;
@@ -61,6 +62,10 @@ $routes->get('api/noticias/(:segment)', [NoticiasController::class, 'show'], ['f
 // Regiões de Orbis — resumo público (página de destino)
 $routes->options('api/regioes/(:segment)/resumo', [RegioesController::class, 'resumo'], ['filter' => 'cors']);
 $routes->get('api/regioes/(:segment)/resumo', [RegioesController::class, 'resumo'], ['filter' => 'cors']);
+
+// BNCC Computação — lista de habilidades (referência pública, usada no editor de missões)
+$routes->options('api/bncc', [BnccController::class, 'index'], ['filter' => 'cors']);
+$routes->get('api/bncc', [BnccController::class, 'index'], ['filter' => 'cors']);
 
 // Trilhas — listagem e visualização pública
 $routes->options('api/trilhas', [TrilhasController::class, 'index'], ['filter' => 'cors']);

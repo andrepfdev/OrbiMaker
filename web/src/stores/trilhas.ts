@@ -23,7 +23,18 @@ export interface Aula {
   concluida: boolean
 }
 
-export type ModuloFormData = { titulo: string; descricao?: string }
+export type ModuloFormData = {
+  titulo: string
+  descricao?: string
+  objetivo?: string | null
+  bnccCodigos?: string[]
+  xp?: number
+}
+
+/** As respostas do CRUD de módulo vêm em snake_case (diferente de `show`). */
+function bnccStrToArr(v: unknown): string[] {
+  return String(v ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+}
 
 export type AulaFormData = {
   titulo: string
@@ -270,7 +281,15 @@ export const useTrilhasStore = defineStore('trilhas', () => {
 
   async function adicionarModulo(trilhaHash: string, dados: ModuloFormData): Promise<Modulo> {
     const res = await api.post<any>(`/trilhas/${trilhaHash}/modulos`, dados)
-    const modulo: Modulo = { hash: res.hash, titulo: res.titulo, descricao: res.descricao ?? '', aulas: [] }
+    const modulo: Modulo = {
+      hash: res.hash,
+      titulo: res.titulo,
+      descricao: res.descricao ?? '',
+      objetivo: res.objetivo ?? null,
+      bnccCodigos: bnccStrToArr(res.bncc_codigos),
+      xp: res.xp ?? 3,
+      aulas: [],
+    }
     const t = encontrarTrilha(trilhaHash)
     if (t) t.modulos.push(modulo)
     return modulo
@@ -280,7 +299,14 @@ export const useTrilhasStore = defineStore('trilhas', () => {
     const res = await api.put<any>(`/modulos/${moduloHash}`, dados)
     for (const t of trilhas.value) {
       const m = t.modulos.find((m) => m.hash === moduloHash)
-      if (m) { m.titulo = res.titulo; m.descricao = res.descricao ?? ''; break }
+      if (m) {
+        m.titulo = res.titulo
+        m.descricao = res.descricao ?? ''
+        m.objetivo = res.objetivo ?? null
+        m.bnccCodigos = bnccStrToArr(res.bncc_codigos)
+        m.xp = res.xp ?? m.xp
+        break
+      }
     }
   }
 

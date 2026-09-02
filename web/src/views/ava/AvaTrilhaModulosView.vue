@@ -10,7 +10,7 @@ import type { Aula, Modulo, AulaFormData, AvaliacaoResumo } from '@/stores/trilh
 const RichTextEditor = defineAsyncComponent(() => import('@/components/RichTextEditor.vue'))
 const AvaliacaoEditor = defineAsyncComponent(() => import('@/components/avaliacao/AvaliacaoEditor.vue'))
 import AvaliacaoPlayer from '@/components/avaliacao/AvaliacaoPlayer.vue'
-import { getHabilidade } from '@/data/bncc-orbicity'
+import { useBnccStore, nivelDaEtapa } from '@/stores/bncc'
 import ConteudoAula from '@/components/ConteudoAula.vue'
 import draggable from 'vuedraggable'
 import { useConfirm } from 'primevue/useconfirm'
@@ -28,6 +28,7 @@ const route = useRoute()
 const router = useRouter()
 const store = useTrilhasStore()
 const authStore = useAuthStore()
+const bncc = useBnccStore()
 
 const token = localStorage.getItem('token')
 const role = (localStorage.getItem('role') as 'professor' | 'formador') || 'professor'
@@ -85,7 +86,7 @@ function moduloBloqueado(mod: Modulo): boolean {
 }
 
 function habilidadesDoModulo(mod: Modulo) {
-  return (mod.bnccCodigos ?? []).map((codigo) => ({ codigo, info: getHabilidade(codigo) }))
+  return (mod.bnccCodigos ?? []).map((codigo) => ({ codigo, info: bncc.getHabilidade(codigo) }))
 }
 
 function toggleModulo(moduloHash: string) {
@@ -120,6 +121,7 @@ onMounted(async () => {
     store.ingressarTrilha(trilha.value.hash)
     authStore.carregarMe()
   }
+  if (isFormador.value) bncc.carregar()
 })
 
 // ── Progresso (professor) ──────────────────────────────────────────────────
@@ -258,20 +260,57 @@ async function aoExcluirAvaliacaoModulos() {
 const modoEdicaoModulo = ref<string | null>(null)
 const tituloModuloEdit = ref('')
 const descricaoModuloEdit = ref('')
+const objetivoModuloEdit = ref('')
+const xpModuloEdit = ref<number>(3)
+const bnccModuloEdit = ref<string[]>([])
+const bnccInput = ref('')
+const salvandoModulo = ref(false)
+
+/** Sugestões de habilidade BNCC filtradas pela etapa da trilha. */
+const bnccSugestoes = computed(() => {
+  const nivel = nivelDaEtapa(trilha.value?.etapa)
+  return bncc.porNivel(nivel)
+})
+
+function addBncc(raw?: string) {
+  const code = (raw ?? bnccInput.value).trim().toUpperCase()
+  bnccInput.value = ''
+  if (!code || bnccModuloEdit.value.includes(code)) return
+  bnccModuloEdit.value.push(code)
+}
+function removeBncc(code: string) {
+  bnccModuloEdit.value = bnccModuloEdit.value.filter((c) => c !== code)
+}
 
 function editarModulo(modulo: Modulo) {
   modoEdicaoModulo.value = modulo.hash
   tituloModuloEdit.value = modulo.titulo
   descricaoModuloEdit.value = modulo.descricao
+  objetivoModuloEdit.value = modulo.objetivo ?? ''
+  xpModuloEdit.value = modulo.xp ?? 3
+  bnccModuloEdit.value = [...(modulo.bnccCodigos ?? [])]
+  bnccInput.value = ''
 }
 
 async function salvarModulo(modulo: Modulo) {
-  await store.atualizarModulo(modulo.hash, {
-    titulo: tituloModuloEdit.value || modulo.titulo,
-    descricao: descricaoModuloEdit.value,
-  })
-  modoEdicaoModulo.value = null
+  if (bnccInput.value.trim()) addBncc()
+  salvandoModulo.value = true
+  try {
+    await store.atualizarModulo(modulo.hash, {
+      titulo: tituloModuloEdit.value || modulo.titulo,
+      descricao: descricaoModuloEdit.value,
+      objetivo: objetivoModuloEdit.value.trim() || null,
+      xp: Number(xpModuloEdit.value) || 0,
+      bnccCodigos: [...bnccModuloEdit.value],
+    })
+    modoEdicaoModulo.value = null
+  } finally {
+    salvandoModulo.value = false
+  }
 }
+
+// Toggle Editar / Prévia do conteúdo textual (formador)
+const previewConteudo = ref(false)
 
 // Novo módulo inline
 const novoModuloVisivel = ref(false)
@@ -286,11 +325,13 @@ async function abrirNovoModulo() {
 
 async function confirmarNovoModulo() {
   if (!trilha.value) return
-  const titulo = novoModuloTitulo.value.trim() || 'Novo Módulo'
+  const titulo = novoModuloTitulo.value.trim() || 'Nova missão'
   const modulo = await store.adicionarModulo(trilha.value.hash, { titulo })
   modulosAbertos.value.add(modulo.hash)
   novoModuloTitulo.value = ''
   novoModuloVisivel.value = false
+  // Abre o formulário de edição para preencher objetivo / BNCC / XP.
+  editarModulo(modulo)
 }
 
 // ── Adicionar aula (formador) ──────────────────────────────────────────────
@@ -611,11 +652,46 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
               </button>
 
               <!-- Form edição módulo -->
-              <div v-if="isFormador && modoEdicaoModulo === modulo.hash" class="px-4 py-3 bg-white border-b border-gray-100 flex flex-col gap-2">
-                <input v-model="tituloModuloEdit" class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[var(--foreground)] outline-none focus:border-[#6A42C2]" placeholder="Título do módulo" />
-                <input v-model="descricaoModuloEdit" class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[var(--foreground)] outline-none focus:border-[#6A42C2]" placeholder="Descrição (opcional)" />
-                <div class="flex gap-2">
-                  <button class="px-3 py-1 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[12px] font-semibold rounded-md border-none cursor-pointer transition-colors" @click="salvarModulo(modulo)">Salvar</button>
+              <div v-if="isFormador && modoEdicaoModulo === modulo.hash" class="px-4 py-3 bg-white border-b border-gray-100 flex flex-col gap-2.5">
+                <input v-model="tituloModuloEdit" class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[var(--foreground)] outline-none focus:border-[#6A42C2]" placeholder="Título da missão" />
+                <input v-model="descricaoModuloEdit" class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[var(--foreground)] outline-none focus:border-[#6A42C2]" placeholder="Descrição curta (opcional)" />
+
+                <label class="text-[11px] font-bold uppercase tracking-wide text-[var(--muted-foreground)] -mb-1">Objetivo</label>
+                <textarea v-model="objetivoModuloEdit" rows="3" class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[var(--foreground)] leading-relaxed outline-none focus:border-[#6A42C2] resize-y" placeholder="O que o professor deve alcançar nesta missão (opcional)" />
+
+                <div class="flex items-center gap-2">
+                  <label class="text-[11px] font-bold uppercase tracking-wide text-[var(--muted-foreground)]">XP</label>
+                  <input v-model.number="xpModuloEdit" type="number" min="0" step="1" class="w-20 px-2 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[var(--foreground)] outline-none focus:border-[#6A42C2]" />
+                  <span class="text-[10px] text-[var(--muted-foreground)]">recompensa da missão</span>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-[11px] font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Habilidades BNCC</label>
+                  <div v-if="bnccModuloEdit.length" class="flex flex-wrap gap-1.5">
+                    <span
+                      v-for="c in bnccModuloEdit"
+                      :key="c"
+                      class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded-md bg-violet-50 text-[#6A42C2] border border-violet-200"
+                      :title="bncc.getHabilidade(c) ? `${bncc.getHabilidade(c)!.eixo} — ${bncc.getHabilidade(c)!.texto}` : 'BNCC Computação'"
+                    >
+                      {{ c }}
+                      <button type="button" class="text-[#6A42C2]/60 hover:text-[#6A42C2] leading-none" @click="removeBncc(c)">✕</button>
+                    </span>
+                  </div>
+                  <input
+                    v-model="bnccInput"
+                    list="bncc-datalist"
+                    class="w-full px-2.5 py-1.5 border border-[#E3E6E8] rounded-md text-[12px] text-[var(--foreground)] outline-none focus:border-[#6A42C2]"
+                    placeholder="EF06CO02…  (Enter para adicionar)"
+                    @keydown.enter.prevent="addBncc()"
+                  />
+                  <datalist id="bncc-datalist">
+                    <option v-for="s in bnccSugestoes" :key="s.codigo" :value="s.codigo">{{ s.eixo }} — {{ s.texto }}</option>
+                  </datalist>
+                </div>
+
+                <div class="flex gap-2 pt-0.5">
+                  <button class="px-3 py-1 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[12px] font-semibold rounded-md border-none cursor-pointer transition-colors disabled:opacity-60" :disabled="salvandoModulo" @click="salvarModulo(modulo)">Salvar</button>
                   <button class="px-3 py-1 border border-[#E3E6E8] text-[12px] text-[var(--muted-foreground)] rounded-md bg-transparent cursor-pointer hover:bg-gray-50" @click="modoEdicaoModulo = null">Cancelar</button>
                 </div>
               </div>
@@ -915,10 +991,39 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
 
               <!-- Texto -->
               <div class="bg-white border border-[#E3E6E8] rounded-xl p-4 sm:p-5 flex flex-col gap-4">
-                <h2 class="text-[11px] font-bold text-[var(--muted-foreground)] uppercase tracking-wider m-0 pb-3 border-b border-gray-100 flex items-center gap-2">
-                  <i class="pi pi-file-check text-emerald-600 text-[12px]" /> Conteúdo textual
-                </h2>
-                <RichTextEditor :modelValue="aulaAtual.conteudoHtml ?? ''" placeholder="Escreva o conteúdo desta aula... (deixe em branco para omitir)" @update:modelValue="aulaAtual!.conteudoHtml = $event" />
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                  <h2 class="text-[11px] font-bold text-[var(--muted-foreground)] uppercase tracking-wider m-0 flex items-center gap-2">
+                    <i class="pi pi-file-check text-emerald-600 text-[12px]" /> Conteúdo textual
+                  </h2>
+                  <div class="flex gap-1">
+                    <button
+                      type="button"
+                      class="px-2.5 py-1 text-[11px] font-semibold rounded-md border transition-colors"
+                      :class="!previewConteudo ? 'border-[#6A42C2] bg-violet-50 text-[#6A42C2]' : 'border-[#E3E6E8] text-[var(--muted-foreground)] hover:bg-gray-50'"
+                      @click="previewConteudo = false"
+                    >
+                      Editar
+                    </button>
+                    <button
+                      type="button"
+                      class="px-2.5 py-1 text-[11px] font-semibold rounded-md border transition-colors"
+                      :class="previewConteudo ? 'border-[#6A42C2] bg-violet-50 text-[#6A42C2]' : 'border-[#E3E6E8] text-[var(--muted-foreground)] hover:bg-gray-50'"
+                      @click="previewConteudo = true"
+                    >
+                      Prévia
+                    </button>
+                  </div>
+                </div>
+                <RichTextEditor
+                  v-show="!previewConteudo"
+                  :modelValue="aulaAtual.conteudoHtml ?? ''"
+                  placeholder="Escreva o conteúdo desta aula... (deixe em branco para omitir)"
+                  @update:modelValue="aulaAtual!.conteudoHtml = $event"
+                />
+                <div v-if="previewConteudo" class="border border-[#E3E6E8] rounded-lg p-4 bg-white">
+                  <ConteudoAula v-if="aulaAtual.conteudoHtml" :html="aulaAtual.conteudoHtml" />
+                  <p v-else class="text-[13px] text-[var(--muted-foreground)] m-0">Sem conteúdo ainda — escreva algo na aba "Editar".</p>
+                </div>
               </div>
 
               <!-- Arquivo: zona de upload -->
