@@ -60,7 +60,7 @@ onMounted(() => certStore.carregarMeusCertificados())
       <div
         class="absolute inset-0"
         style="
-          background-image: url('/images/bg-exatas.png');
+          background-image: url('/orbi/pattern-orbit.svg');
           background-size: cover;
           background-position: center;
           -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.4) 100%);

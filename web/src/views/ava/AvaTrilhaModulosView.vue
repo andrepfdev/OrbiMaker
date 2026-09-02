@@ -615,7 +615,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                     <div class="flex items-center justify-between gap-2 mb-1">
                       <span class="font-bold text-[#3C3F41] uppercase tracking-wide text-[10px]">Objetivo</span>
                       <span v-if="modulo.xp" class="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#8a6d00] bg-[#fff6d6] border border-[#ffe08a] px-1.5 py-0.5 rounded-full shrink-0">
-                        ⚡ +{{ modulo.xp }} XP
+                        <i class="pi pi-bolt text-[#b26b00] text-[9px]" /> +{{ modulo.xp }} XP
                       </span>
                     </div>
                     <p v-if="modulo.objetivo" class="text-[11px] leading-relaxed text-[#6A737C] m-0">

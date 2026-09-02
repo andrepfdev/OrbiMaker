@@ -61,10 +61,6 @@ function logout() {
           <i class="pi pi-home text-[15px] text-gray-400 w-5 text-center" />
           Meu AVA
         </RouterLink>
-        <RouterLink to="/ava/meus-eventos" class="flex items-center gap-3 px-4 py-3 text-[13px] text-[#3C3F41] no-underline hover:bg-gray-50 transition-colors" @click="dropdownAberto = false">
-          <i class="pi pi-calendar text-[15px] text-gray-400 w-5 text-center" />
-          Meus Eventos
-        </RouterLink>
         <RouterLink to="/ava/meus-certificados" class="flex items-center gap-3 px-4 py-3 text-[13px] text-[#3C3F41] no-underline hover:bg-gray-50 transition-colors" @click="dropdownAberto = false">
           <i class="pi pi-folder-open text-[15px] text-gray-400 w-5 text-center" />
           Meus Certificados

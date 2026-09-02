@@ -76,7 +76,7 @@ const badgeMap: Record<string, string> = {
     <!-- Hero -->
     <section class="h-[320px] md:h-[280px] bg-gradient-to-br from-[#fffbeb] to-[#fffbeb66] border-b border-gray-800/5 px-0 py-10 relative overflow-hidden">
       <!-- Background image -->
-      <div class="absolute right-0 top-0 bottom-0 w-full md:w-1/3 opacity-10 md:opacity-30 mix-blend-multiply pointer-events-none" style="background-image: url('/images/bg-humanas.png'); background-size: cover; background-position: center; mask-image: linear-gradient(to right, transparent, black); -webkit-mask-image: linear-gradient(to right, transparent, black);"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-full md:w-1/3 opacity-10 md:opacity-30 mix-blend-multiply pointer-events-none" style="background-image: url('/orbi/pattern-orbit.svg'); background-size: cover; background-position: center; mask-image: linear-gradient(to right, transparent, black); -webkit-mask-image: linear-gradient(to right, transparent, black);"></div>
 
       <div class="max-w-[1100px] mx-auto py-7 px-7 pb-24 md:pb-7 flex items-end justify-between gap-6 flex-wrap relative z-10">
         <div>

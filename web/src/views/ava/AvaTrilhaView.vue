@@ -135,14 +135,6 @@ const heroBgMap: Record<string, string> = {
   red:    'from-red-950 to-red-800',
   purple: 'from-purple-950 to-purple-800',
 }
-const badgeMap: Record<string, string> = {
-  green:  'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30',
-  blue:   'bg-blue-500/20 text-blue-300 border border-blue-500/30',
-  teal:   'bg-teal-500/20 text-teal-300 border border-teal-500/30',
-  amber:  'bg-amber-500/20 text-amber-300 border border-amber-500/30',
-  red:    'bg-red-500/20 text-red-300 border border-red-500/30',
-  purple: 'bg-purple-500/20 text-purple-300 border border-purple-500/30',
-}
 const typeIconMap: Record<string, string> = {
   video:   'bg-blue-50 text-blue-500',
   texto:   'bg-emerald-50 text-emerald-600',
@@ -195,7 +187,6 @@ const typeIcon: Record<string, string> = { video: 'pi pi-play', texto: 'pi pi-fi
           <div>
             <template v-if="!modoEdicao">
               <div class="flex gap-2 flex-wrap my-3">
-                <span class="text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full" :class="badgeMap[trilha.areaColor] || 'bg-white/15 text-white border border-white/25'">{{ trilha.area }}</span>
                 <span v-if="trilha.nivel" class="text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full" :class="nivelBadge[trilha.nivel] || 'bg-white/15 text-white border border-white/25'">
                   {{ nivelLabel[trilha.nivel] || trilha.nivel }}
                 </span>

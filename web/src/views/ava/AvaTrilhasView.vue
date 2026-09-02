@@ -94,22 +94,14 @@ const nivelBadge: Record<string, string> = {
   avancado: 'bg-rose-50 text-rose-700 border border-rose-200',
 }
 
-const badgeMap: Record<string, string> = {
-  green: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-  blue: 'bg-blue-50 text-blue-700 border border-blue-200',
-  teal: 'bg-teal-50 text-teal-700 border border-teal-200',
-  amber: 'bg-amber-50 text-amber-700 border border-amber-200',
-  red: 'bg-red-50 text-red-700 border border-red-200',
-  purple: 'bg-purple-50 text-purple-700 border border-purple-200',
-}
 </script>
 
 <template>
   <div class="min-h-[calc(100vh-58px)] bg-[#F8F9F9]">
 
     <!-- Page header -->
-    <div class="h-[280px] bg-gradient-to-br from-[#f0fdf4] to-[#ecfdf5] px-0 py-10 relative overflow-hidden">
-      <div class="absolute right-0 top-0 bottom-0 w-full md:w-1/3 opacity-10 md:opacity-30 mix-blend-multiply pointer-events-none" style="background-image: url('/images/bg-exatas.png'); background-size: cover; background-position: center; -webkit-mask-image: linear-gradient(to right, transparent, black);"></div>
+    <div class="h-[280px] bg-gradient-to-br from-violet-50 to-cyan-50 px-0 py-10 relative overflow-hidden">
+      <div class="absolute right-0 top-0 bottom-0 w-full md:w-1/3 opacity-10 md:opacity-30 mix-blend-multiply pointer-events-none" style="background-image: url('/orbi/pattern-orbit.svg'); background-size: cover; background-position: center; -webkit-mask-image: linear-gradient(to right, transparent, black);"></div>
 
       <div class="max-w-[1100px] mx-auto py-7 px-7 flex items-end justify-between gap-5 flex-wrap relative z-10">
         <div>
@@ -122,10 +114,10 @@ const badgeMap: Record<string, string> = {
           </h1>
           <p class="text-base text-black/50 max-w-lg">
             {{ isFormador
-              ? 'Crie, edite e publique percursos formativos para os professores.'
+              ? 'Crie, edite e publique trilhas de formação para os professores.'
               : regiao
                 ? `${regiao.area} — jornada de formação docente da região ${regiao.nome}.`
-                : 'Percursos formativos organizados por etapa e área do conhecimento.' }}
+                : 'Trilhas de formação em Computação e Robótica, por etapa de ensino.' }}
           </p>
         </div>
         <RouterLink v-if="isFormador" to="/ava/trilhas/nova" class="inline-flex items-center gap-1.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl no-underline transition-colors shrink-0">
@@ -142,7 +134,7 @@ const badgeMap: Record<string, string> = {
           <input
             v-model="termoBusca"
             type="search"
-            placeholder="Buscar por título ou área..."
+            placeholder="Buscar por título..."
             class="w-full h-9 pl-8 pr-3 border border-[#E3E6E8] rounded-lg text-[13px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors"
           />
         </div>
@@ -220,7 +212,7 @@ const badgeMap: Record<string, string> = {
                 v-for="trilha in row.items"
                 :key="trilha.hash"
                 :to="`/ava/trilhas/${trilha.hash}`"
-                class="bg-white border border-[#E3E6E8] rounded-xl overflow-hidden no-underline flex flex-col hover:border-[#BABFC4] hover:shadow-xl hover:-translate-y-0.5 transition-all"
+                class="trilha-card bg-white border border-[#E3E6E8] rounded-xl overflow-hidden no-underline flex flex-col"
               >
                 <!-- Capa -->
                 <div class="h-24 flex items-center justify-center bg-gradient-to-br relative overflow-hidden" :class="coverMap[trilha.areaColor]">
@@ -244,7 +236,6 @@ const badgeMap: Record<string, string> = {
                 <!-- Body -->
                 <div class="p-4 flex flex-col gap-2 flex-1">
                   <div class="flex gap-1.5 flex-wrap">
-                    <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" :class="badgeMap[trilha.areaColor]">{{ trilha.area }}</span>
                     <span v-if="trilha.nivel" class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" :class="nivelBadge[trilha.nivel] || 'bg-gray-100 text-gray-600'">
                       {{ nivelLabel[trilha.nivel] || trilha.nivel }}
                     </span>
@@ -290,3 +281,20 @@ const badgeMap: Record<string, string> = {
     </main>
   </div>
 </template>
+
+<style scoped>
+.trilha-card {
+  transition: box-shadow 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  will-change: transform;
+  transform: translateZ(0);
+}
+.trilha-card:hover {
+  border-color: #cfc4ef;
+  box-shadow: 0 14px 30px -8px rgba(106, 66, 194, 0.22), 0 4px 10px rgba(20, 20, 60, 0.06);
+  transform: translateY(-3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .trilha-card { transition: none; }
+  .trilha-card:hover { transform: none; }
+}
+</style>

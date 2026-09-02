@@ -48,7 +48,6 @@ function logout() {
 const navItems = computed(() => [
   { label: 'Início', to: homeLink.value, icon: 'pi pi-home' },
   { label: 'Trilhas', to: '/ava/trilhas', icon: 'pi pi-bookmark' },
-  { label: 'Eventos', to: '/ava/eventos', icon: 'pi pi-calendar' },
 ])
 
 function isAtivo(to: string) {
@@ -105,10 +104,10 @@ function isAtivo(to: string) {
         <!-- XP / nível (desktop) -->
         <div
           v-if="isAutenticado"
-          class="hidden md:inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#8a6d00] bg-[#fff6d6] border border-[#ffe08a] px-2.5 py-1 rounded-full"
+          class="hidden md:inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#8a6d00] bg-[#fff6d6] border border-[#ffd873] px-2.5 py-1 rounded-full shadow-[0_0_0_2px_rgba(255,193,7,0.25)]"
           :title="`Nível: ${authStore.nivel}`"
         >
-          ⚡ {{ authStore.xp }} XP
+          <i class="pi pi-bolt text-[#b26b00] text-[12px]" /> {{ authStore.xp }} XP
           <span class="font-bold text-[#a98a2b] hidden lg:inline">· {{ authStore.nivel }}</span>
         </div>
 

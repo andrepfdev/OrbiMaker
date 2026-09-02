@@ -250,21 +250,6 @@ const router = createRouter({
           meta: { title: 'Relatórios', requiresAuth: true },
         },
         {
-          path: 'eventos',
-          component: () => import('@/views/ava/AvaEventosView.vue'),
-          meta: { title: 'Eventos — AVA' },
-        },
-        {
-          path: 'eventos/:hash',
-          component: () => import('@/views/ava/AvaEventoDetalheView.vue'),
-          meta: { title: 'Evento — AVA' },
-        },
-        {
-          path: 'meus-eventos',
-          component: () => import('@/views/ava/AvaMeusEventosView.vue'),
-          meta: { title: 'Meus Eventos — AVA', requiresAuth: true },
-        },
-        {
           path: 'meus-certificados',
           component: () => import('@/views/ava/AvaMeusCertificadosView.vue'),
           meta: { title: 'Meus Certificados — AVA', requiresAuth: true },

@@ -89,7 +89,7 @@ function estaEsgotado(e: { vagas: number | null; inscritos?: number }): boolean 
       <!-- Imagem decorativa à direita — mesmo padrão de /ava/trilhas -->
       <div
         class="absolute right-0 top-0 bottom-0 w-full md:w-1/3 opacity-10 md:opacity-30 mix-blend-multiply pointer-events-none"
-        style="background-image: url('/images/bg-exatas.png'); background-size: cover; background-position: center; -webkit-mask-image: linear-gradient(to right, transparent, black);"
+        style="background-image: url('/orbi/pattern-orbit.svg'); background-size: cover; background-position: center; -webkit-mask-image: linear-gradient(to right, transparent, black);"
       />
       <div class="max-w-[1100px] mx-auto py-7 px-7 flex items-end justify-between gap-5 flex-wrap relative z-10">
         <div>

@@ -8,8 +8,8 @@ const auth = useAuthStore()
 
 /**
  * Trilha ambiente do mundo de Orbis (web/public/orbi/ambiente.mp3).
- * Áudio: "Lofi Hip Hop Rhythm (Rainy Night)" por Alex-Productions / Pixabay
- * (Pixabay Content License — uso livre). Reencodado para ~112 kbps.
+ * Áudio: "Maltine" por teefyz / Pixabay (Pixabay Content License — uso livre).
+ * Reencodado para ~112 kbps.
  */
 const TRILHA_AMBIENTE = '/orbi/ambiente.mp3'
 const SOM_PREF = 'orbi_som'
@@ -99,7 +99,7 @@ onBeforeUnmount(() => {
         to="/ava"
         class="hud__btn hud__btn--xp"
         :title="`Nível: ${auth.nivel}`"
-      >⚡ {{ auth.xp }} XP</RouterLink>
+      ><i class="pi pi-bolt" /> {{ auth.xp }} XP</RouterLink>
 
       <button
         type="button"
@@ -202,8 +202,15 @@ onBeforeUnmount(() => {
 
 .hud__btn--xp {
   background: var(--orbi-yellow);
-  color: #6b5200;
-  font-weight: 800;
+  color: #5c4600;
+  font-weight: 900;
+  gap: 5px;
+  padding: 0 13px;
+  box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.35), 0 4px 14px rgba(255, 193, 7, 0.45);
+}
+.hud__btn--xp .pi-bolt {
+  font-size: 14px;
+  color: #b26b00;
 }
 .hud__btn--xp:hover { background: #ffcf33; }
 
