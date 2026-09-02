@@ -171,7 +171,6 @@ onBeforeUnmount(() => {
     :aria-label="'Confirmar viagem a ' + pending.nome"
     :style="{ '--c': pending.corVar }"
   >
-    <img class="fala__art" :src="pending.imagem" :alt="'Ilha ' + pending.nome" />
     <p class="fala__title">Vamos para <strong>{{ pending.nome }}</strong>?</p>
     <p class="fala__area">{{ pending.area }}</p>
     <p class="fala__tag">{{ pending.tagline }}</p>
@@ -310,14 +309,6 @@ onBeforeUnmount(() => {
 }
 .fala--grid::after { display: none; }
 
-.fala__art {
-  display: block;
-  width: 120px;
-  height: 120px;
-  object-fit: contain;
-  margin: -6px auto 4px;
-  filter: drop-shadow(0 10px 16px color-mix(in srgb, var(--c) 45%, transparent));
-}
 .fala__title {
   margin: 0;
   font-family: 'Poppins', sans-serif;

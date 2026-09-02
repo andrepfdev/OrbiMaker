@@ -9,6 +9,7 @@ import RichTextEditor from '@/components/RichTextEditor.vue'
 import AvaliacaoEditor from '@/components/avaliacao/AvaliacaoEditor.vue'
 import AvaliacaoPlayer from '@/components/avaliacao/AvaliacaoPlayer.vue'
 import { safeHtml } from '@/composables/useSafeHtml'
+import { getHabilidade } from '@/data/bncc-orbicity'
 import draggable from 'vuedraggable'
 import { useConfirm } from 'primevue/useconfirm'
 import { useToast } from 'primevue/usetoast'
@@ -65,7 +66,21 @@ function selecionarAulaEFechar(modulo: Modulo, aula: Aula) {
   sidebarAberta.value = false
 }
 
+/** Missão N+1 só abre quando a missão N está concluída (não vale para formador). */
+function moduloBloqueado(mod: Modulo): boolean {
+  if (isFormador.value) return false
+  const mods = trilha.value?.modulos ?? []
+  const i = mods.findIndex((m) => m.hash === mod.hash)
+  return i > 0 && !mods[i - 1]?.concluido
+}
+
+function habilidadesDoModulo(mod: Modulo) {
+  return (mod.bnccCodigos ?? []).map((codigo) => ({ codigo, info: getHabilidade(codigo) }))
+}
+
 function toggleModulo(moduloHash: string) {
+  const mod = trilha.value?.modulos.find((m) => m.hash === moduloHash)
+  if (mod && moduloBloqueado(mod)) return
   if (modulosAbertos.value.has(moduloHash)) modulosAbertos.value.delete(moduloHash)
   else modulosAbertos.value.add(moduloHash)
 }
@@ -530,11 +545,23 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
 
               <!-- Cabeçalho módulo -->
               <button
-                class="flex items-center justify-between w-full px-4 py-3 bg-transparent border-none cursor-pointer text-left hover:bg-[#F8F9F9] transition-colors"
+                class="flex items-center justify-between w-full px-4 py-3 bg-transparent border-none text-left transition-colors"
+                :class="moduloBloqueado(modulo) ? 'opacity-55 cursor-not-allowed' : 'cursor-pointer hover:bg-[#F8F9F9]'"
+                :aria-disabled="moduloBloqueado(modulo)"
                 @click="toggleModulo(modulo.hash)"
               >
                 <div class="flex items-center gap-2 flex-1 min-w-0">
                   <i
+                    v-if="moduloBloqueado(modulo)"
+                    class="pi pi-lock text-[11px] text-[#9199A1] shrink-0"
+                    title="Conclua a missão anterior para desbloquear"
+                  />
+                  <i
+                    v-else-if="modulo.concluido"
+                    class="pi pi-check-circle text-[12px] text-emerald-500 shrink-0"
+                  />
+                  <i
+                    v-else
                     class="pi pi-chevron-right text-[10px] text-[#9199A1] transition-transform duration-200 shrink-0"
                     :class="{ 'rotate-90': modulosAbertos.has(modulo.hash) }"
                   />
@@ -578,6 +605,24 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                 leave-to-class="opacity-0 max-h-0"
               >
                 <div v-if="modulosAbertos.has(modulo.hash)" class="bg-[#FAFAFA]">
+                  <!-- Objetivo da missão + habilidades BNCC -->
+                  <div v-if="modulo.objetivo || (modulo.bnccCodigos && modulo.bnccCodigos.length)" class="px-4 py-3 border-b border-gray-100">
+                    <p v-if="modulo.objetivo" class="text-[11px] leading-relaxed text-[#6A737C] m-0">
+                      <span class="font-bold text-[#3C3F41] uppercase tracking-wide text-[10px]">Objetivo</span><br>
+                      {{ modulo.objetivo }}
+                    </p>
+                    <div v-if="modulo.bnccCodigos && modulo.bnccCodigos.length" class="flex flex-wrap gap-1 mt-2">
+                      <span
+                        v-for="h in habilidadesDoModulo(modulo)"
+                        :key="h.codigo"
+                        class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-violet-50 text-[#6A42C2] border border-violet-200"
+                        :title="h.info ? `${h.info.eixo} — ${h.info.texto}` : 'BNCC Computação'"
+                      >
+                        {{ h.codigo }}
+                      </span>
+                    </div>
+                  </div>
+
                   <draggable
                     v-model="modulo.aulas"
                     item-key="id"

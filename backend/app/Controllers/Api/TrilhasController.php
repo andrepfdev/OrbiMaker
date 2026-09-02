@@ -19,12 +19,13 @@ class TrilhasController extends BaseController
         $db     = \Config\Database::connect();
         $userId = $this->getAuthUserId();
 
-        $limit = (int)   ($this->request->getGet('per_page') ?? 0);
-        $etapa = (string)($this->request->getGet('etapa') ?? '');
-        $termo = (string)($this->request->getGet('termo') ?? '');
+        $limit  = (int)   ($this->request->getGet('per_page') ?? 0);
+        $etapa  = (string)($this->request->getGet('etapa') ?? '');
+        $termo  = (string)($this->request->getGet('termo') ?? '');
+        $regiao = (string)($this->request->getGet('regiao') ?? '');
 
         $builder = $db->table('trilhas t')
-            ->select('t.id, t.hash, t.titulo, t.descricao, t.slug, t.area_color, t.publicada, t.restrita, t.duracao, t.capa_url, t.criado_por, ac.area, ae.etapa, u.name AS formador_nome')
+            ->select('t.id, t.hash, t.titulo, t.descricao, t.slug, t.area_color, t.regiao, t.publicada, t.restrita, t.duracao, t.capa_url, t.criado_por, ac.area, ae.etapa, u.name AS formador_nome')
             ->join('area_conhecimento ac', 'ac.id = t.area_conhecimento_id', 'left')
             ->join('etapa_ensino ae', 'ae.id = t.etapa_ensino_id', 'left')
             ->join('users u', 'u.id = t.criado_por', 'left')
@@ -33,6 +34,9 @@ class TrilhasController extends BaseController
 
         if ($etapa !== '') {
             $builder->where('ae.etapa', $etapa);
+        }
+        if ($regiao !== '') {
+            $builder->where('t.regiao', $regiao);
         }
         if ($termo !== '') {
             $builder->groupStart()
@@ -82,6 +86,7 @@ class TrilhasController extends BaseController
                 'slug'       => $t['slug'] ?? '',
                 'titulo'     => $t['titulo'],
                 'descricao'  => $t['descricao'] ?? '',
+                'regiao'     => $t['regiao'] ?? null,
                 'area'       => $t['area'] ?? '',
                 'areaColor'  => $t['area_color'] ?: 'blue',
                 'etapa'      => $t['etapa'] ?? '',
@@ -221,13 +226,20 @@ class TrilhasController extends BaseController
                 ];
             }
 
+            $bnccCodigos = array_values(array_filter(array_map(
+                'trim',
+                explode(',', (string) ($modulo['bncc_codigos'] ?? ''))
+            )));
+
             $modulo = [
-                'hash'      => $modulo['hash'],
-                'titulo'    => $modulo['titulo'],
-                'descricao' => $modulo['descricao'] ?? '',
-                'concluido' => $concluido,
-                'aulas'     => $aulas,
-                'avaliacao' => $avaliacao,
+                'hash'         => $modulo['hash'],
+                'titulo'       => $modulo['titulo'],
+                'descricao'    => $modulo['descricao'] ?? '',
+                'objetivo'     => $modulo['objetivo'] ?? null,
+                'bnccCodigos'  => $bnccCodigos,
+                'concluido'    => $concluido,
+                'aulas'        => $aulas,
+                'avaliacao'    => $avaliacao,
             ];
         }
         unset($modulo);
@@ -237,6 +249,7 @@ class TrilhasController extends BaseController
             'slug'       => $trilha['slug'] ?? '',
             'titulo'     => $trilha['titulo'],
             'descricao'  => $trilha['descricao'] ?? '',
+            'regiao'     => $trilha['regiao'] ?? null,
             'area'       => $trilha['area'] ?? '',
             'areaColor'  => $trilha['area_color'] ?: 'blue',
             'etapa'      => $trilha['etapa'] ?? '',

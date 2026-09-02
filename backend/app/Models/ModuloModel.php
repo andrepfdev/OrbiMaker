@@ -17,6 +17,8 @@ class ModuloModel extends Model
         'trilha_id',
         'titulo',
         'descricao',
+        'objetivo',
+        'bncc_codigos',
         'ordem_exibicao',
         'status',
         'hash',

@@ -1,22 +1,29 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import { DynamicScroller, DynamicScrollerItem } from 'vue-virtual-scroller'
 import { useTrilhasStore } from '@/stores/trilhas'
 import { useAuthStore } from '@/stores/auth'
 import { useCatalogosStore } from '@/stores/catalogos'
 import type { Trilha } from '@/stores/trilhas'
+import { getRegiao } from '@/data/regioes'
 
 const store = useTrilhasStore()
 const authStore = useAuthStore()
 const catalogos = useCatalogosStore()
+const route = useRoute()
 const isFormador = computed(() => authStore.user?.role === 'formador')
+
+const regiao = computed(() => {
+  const slug = route.query.regiao
+  return typeof slug === 'string' ? getRegiao(slug) ?? null : null
+})
 
 onMounted(async () => {
   if (isFormador.value) {
     await store.carregarMinhasTrilhas()
   } else {
-    await store.carregarTrilhas()
+    await store.carregarTrilhas(regiao.value ? { regiao: regiao.value.slug } : {})
   }
   await Promise.all([
     catalogos.areas.length === 0 ? catalogos.carregarAreas() : Promise.resolve(),
@@ -99,11 +106,17 @@ const badgeMap: Record<string, string> = {
         <div>
           <p class="flex items-center gap-1.5 text-[11px] font-bold text-[#6A42C2] uppercase tracking-widest mb-1.5">
             <i class="pi pi-bookmark" />
-            {{ isFormador ? 'Gerenciar Trilhas' : 'Trilhas de Formação' }}
+            {{ isFormador ? 'Gerenciar Trilhas' : regiao ? `Região ${regiao.nome}` : 'Trilhas de Formação' }}
           </p>
-          <h1 class="text-[28px] font-extrabold text-gray-700 mb-1.5">{{ isFormador ? 'Minhas Trilhas' : 'Trilhas disponíveis' }}</h1>
+          <h1 class="text-[28px] font-extrabold text-gray-700 mb-1.5">
+            {{ isFormador ? 'Minhas Trilhas' : regiao ? `Missões de ${regiao.nome}` : 'Trilhas disponíveis' }}
+          </h1>
           <p class="text-base text-black/50 max-w-lg">
-            {{ isFormador ? 'Crie, edite e publique percursos formativos para os professores da rede.' : 'Percursos formativos organizados por etapa e área do conhecimento.' }}
+            {{ isFormador
+              ? 'Crie, edite e publique percursos formativos para os professores.'
+              : regiao
+                ? `${regiao.area} — jornada de formação docente da região ${regiao.nome}.`
+                : 'Percursos formativos organizados por etapa e área do conhecimento.' }}
           </p>
         </div>
         <RouterLink v-if="isFormador" to="/ava/trilhas/nova" class="inline-flex items-center gap-1.5 bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl no-underline transition-colors shrink-0">

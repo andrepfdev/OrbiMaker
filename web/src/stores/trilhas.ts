@@ -48,6 +48,8 @@ export interface Modulo {
   hash: string
   titulo: string
   descricao: string
+  objetivo?: string | null
+  bnccCodigos?: string[]
   concluido?: boolean
   aulas: Aula[]
   avaliacao?: AvaliacaoResumo | null
@@ -58,6 +60,7 @@ export interface Trilha {
   slug: string
   titulo: string
   descricao: string
+  regiao?: string | null
   area: string
   areaColor: string
   etapa: string
@@ -118,11 +121,12 @@ export const useTrilhasStore = defineStore('trilhas', () => {
     }
   }
 
-  async function carregarTrilhas() {
+  async function carregarTrilhas(params: { regiao?: string } = {}) {
     carregando.value = true
     erro.value = null
     try {
-      const lista = await api.get<Trilha[]>('/trilhas')
+      const qs = params.regiao ? `?regiao=${encodeURIComponent(params.regiao)}` : ''
+      const lista = await api.get<Trilha[]>(`/trilhas${qs}`)
       // Popula progressoMap com o progresso vindo da API (quando autenticado)
       for (const t of lista) {
         if (t.progresso !== undefined) progressoMap.value[t.hash] = t.progresso
