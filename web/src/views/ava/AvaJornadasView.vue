@@ -323,15 +323,17 @@ const nivelBadge: Record<string, string> = {
 
 <style scoped>
 .jornada-card {
-  transition: box-shadow 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  /* `translate` (não `transform`) evita o bug de recorte de cantos arredondados
+     do Chrome quando o card está dentro do virtual scroller. */
+  transition: box-shadow 0.16s ease, border-color 0.16s ease, translate 0.16s ease;
 }
 .jornada-card:hover {
   border-color: #cfc4ef;
   box-shadow: 0 14px 30px -8px rgba(106, 66, 194, 0.22), 0 4px 10px rgba(20, 20, 60, 0.06);
-  transform: translateY(-3px);
+  translate: 0 -3px;
 }
 @media (prefers-reduced-motion: reduce) {
   .jornada-card { transition: none; }
-  .jornada-card:hover { transform: none; }
+  .jornada-card:hover { translate: none; }
 }
 </style>
