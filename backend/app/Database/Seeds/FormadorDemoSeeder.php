@@ -59,7 +59,10 @@ class FormadorDemoSeeder extends Seeder
         ]);
 
         // ── Autoria das trilhas de demonstração ─────────────────────────
-        $slugs = ['orbicity', 'orbicity-parte-2', 'orbicity-parte-3', 'orbifarm-parte-1'];
+        $slugs = [
+            'orbicity', 'orbicity-parte-2', 'orbicity-parte-3', 'orbifarm-parte-1',
+            'fundamentos-eletronica', 'fundamentos-programacao',
+        ];
         $db->table('trilhas')->whereIn('slug', $slugs)->update(['criado_por' => $userId]);
         $afetadas = $db->affectedRows();
 

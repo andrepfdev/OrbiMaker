@@ -139,7 +139,7 @@ async function cadastrar() {
                         <!-- E-mail -->
                         <div class="flex flex-col gap-1.5">
                             <label for="email" class="text-sm font-medium text-[#3C3F41]">
-                                E-mail institucional <span class="text-red-500">*</span>
+                                E-mail <span class="text-red-500">*</span>
                             </label>
                             <InputText
                                 id="email"

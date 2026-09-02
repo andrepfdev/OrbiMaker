@@ -16,6 +16,8 @@ class AreaConhecimentoSeeder extends Seeder
             ['area' => 'Gestão',      'cor' => 'purple', 'status' => 'active'],
             ['area' => 'Computação',  'cor' => 'violet', 'status' => 'active'],
             ['area' => 'Artes',       'cor' => 'pink',   'status' => 'active'],
+            ['area' => 'Eletrônica',  'cor' => 'amber',  'status' => 'active'],
+            ['area' => 'Robótica',    'cor' => 'red',    'status' => 'active'],
         ];
 
         $now = date('Y-m-d H:i:s');
