@@ -13,9 +13,9 @@ class AvaliacaoFactory extends BaseFactory
         $faker = $this->faker();
 
         return [
-            'modulo_id'      => null,
+            'missao_id'      => null,
             'titulo'         => 'Avaliação — ' . $faker->words(3, true),
-            'descricao'      => 'Avaliação de fixação do conteúdo deste módulo.',
+            'descricao'      => 'Avaliação de fixação do conteúdo desta missão.',
             'nota_minima'    => 6.0,
             'tentativas_max' => 2,
             'tipo'           => 'quiz',

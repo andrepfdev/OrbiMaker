@@ -12,20 +12,20 @@ use CodeIgniter\HTTP\ResponseInterface;
 class AvaliacoesController extends BaseController
 {
     /**
-     * GET /api/modulos/:id/avaliacoes
-     * Retorna a avaliação do módulo com questões e alternativas (sem resposta_correta).
+     * GET /api/missoes/:id/avaliacoes
+     * Retorna a avaliação da missão com questões e alternativas (sem resposta_correta).
      */
-    public function index(string $moduloHash): ResponseInterface
+    public function index(string $missaoHash): ResponseInterface
     {
         $db = \Config\Database::connect();
 
-        $modulo = $db->table('modulos')->where('hash', $moduloHash)->where('deleted_at IS NULL', null, false)->get()->getRowArray();
-        if (!$modulo) {
+        $missao = $db->table('missoes')->where('hash', $missaoHash)->where('deleted_at IS NULL', null, false)->get()->getRowArray();
+        if (!$missao) {
             return $this->response->setJSON(['avaliacao' => null]);
         }
 
         $avaliacao = $db->table('avaliacoes')
-            ->where('modulo_id', $modulo['id'])
+            ->where('missao_id', $missao['id'])
             ->where('deleted_at IS NULL', null, false)
             ->get()
             ->getRowArray();
@@ -40,10 +40,10 @@ class AvaliacoesController extends BaseController
     }
 
     /**
-     * POST /api/modulos/:id/avaliacoes
-     * Cria avaliação para o módulo. Aceita questoes[] com alternativas[] opcionalmente.
+     * POST /api/missoes/:id/avaliacoes
+     * Cria avaliação para o missão. Aceita questoes[] com alternativas[] opcionalmente.
      */
-    public function store(string $moduloHash): ResponseInterface
+    public function store(string $missaoHash): ResponseInterface
     {
         $userId = $this->getAuthUserId();
         if (!$userId) {
@@ -56,16 +56,16 @@ class AvaliacoesController extends BaseController
         }
 
         $db = \Config\Database::connect();
-        $modulo = $db->table('modulos')->where('hash', $moduloHash)->where('deleted_at IS NULL', null, false)->get()->getRowArray();
-        if (!$modulo) {
-            return $this->response->setStatusCode(404)->setJSON(['error' => 'Módulo não encontrado.']);
+        $missao = $db->table('missoes')->where('hash', $missaoHash)->where('deleted_at IS NULL', null, false)->get()->getRowArray();
+        if (!$missao) {
+            return $this->response->setStatusCode(404)->setJSON(['error' => 'Missão não encontrada.']);
         }
 
         $data = $this->getRequestData();
 
         $avaliacaoModel = new AvaliacaoModel();
         $avaliacaoData  = [
-            'modulo_id'      => $modulo['id'],
+            'missao_id'      => $missao['id'],
             'titulo'         => $data['titulo'] ?? '',
             'descricao'      => $data['descricao'] ?? null,
             'nota_minima'    => $data['nota_minima'] ?? 6.0,
@@ -267,10 +267,10 @@ class AvaliacoesController extends BaseController
             return $this->response->setStatusCode(404)->setJSON(['error' => 'Avaliação não encontrada.']);
         }
 
-        // Busca inscrição do usuário na trilha deste módulo
+        // Busca inscrição do usuário na jornada desta missão
         $inscricao = $db->table('inscricoes i')
-            ->join('modulos m', 'm.trilha_id = i.trilha_id')
-            ->where('m.id', $avaliacao['modulo_id'])
+            ->join('missoes m', 'm.jornada_id = i.jornada_id')
+            ->where('m.id', $avaliacao['missao_id'])
             ->where('i.usuario_id', $userId)
             ->where('i.deleted_at IS NULL', null, false)
             ->select('i.id')
@@ -278,7 +278,7 @@ class AvaliacoesController extends BaseController
             ->getRowArray();
 
         if (!$inscricao) {
-            return $this->response->setStatusCode(403)->setJSON(['error' => 'Você não está inscrito nesta trilha.']);
+            return $this->response->setStatusCode(403)->setJSON(['error' => 'Você não está inscrito nesta jornada.']);
         }
 
         $inscricaoId = (int) $inscricao['id'];

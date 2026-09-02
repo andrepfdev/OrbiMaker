@@ -14,7 +14,7 @@ class MaterialFactory extends BaseFactory
         $tipo  = $faker->randomElement(['video', 'texto', 'arquivo']);
 
         return [
-            'modulo_id'      => null,
+            'missao_id'      => null,
             'titulo'         => $faker->sentence(4),
             'descricao'      => $faker->sentence(8),
             'tipo'           => $tipo,

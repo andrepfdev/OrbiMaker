@@ -219,7 +219,7 @@ import { useRoute } from 'vue-router'
 import { RouterLink } from 'vue-router'
 import Button from 'primevue/button'
 import { safeHtml } from '@/composables/useSafeHtml'
-import type { AvaliacaoResumo } from '@/stores/trilhas'
+import type { AvaliacaoResumo } from '@/stores/jornadas'
 import { useAvaliacoesStore } from '@/stores/avaliacoes'
 import type { Questao, ResultadoTentativa } from '@/stores/avaliacoes'
 

@@ -21,7 +21,7 @@ const auth = useAuthStore()
                 </RouterLink>
 
                 <nav class="hidden md:flex items-center gap-1" aria-label="Navegação principal">
-                    <RouterLink to="/trilhas"    class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Trilhas</RouterLink>
+                    <RouterLink to="/jornadas"    class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Jornadas</RouterLink>
                     <RouterLink to="/eventos"    class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Eventos</RouterLink>
                     <RouterLink to="/noticias"   class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Notícias</RouterLink>
                     <RouterLink to="/formadores" class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Formadores</RouterLink>
@@ -73,7 +73,7 @@ const auth = useAuthStore()
                     </p>
                     <ul class="list-disc list-inside space-y-1 mt-2">
                         <li><strong>Art. 7º, III</strong> — Obrigação legal: cadastros vinculados à matrícula e à atividade pública de ensino.</li>
-                        <li><strong>Art. 7º, VI</strong> — Interesse público: estatísticas de uso, progresso em trilhas formativas.</li>
+                        <li><strong>Art. 7º, VI</strong> — Interesse público: estatísticas de uso, progresso em jornadas formativas.</li>
                         <li><strong>Art. 7º, I</strong> — Consentimento: formulários voluntários (feedback, contato), revogável a qualquer momento.</li>
                     </ul>
                 </section>
@@ -96,7 +96,7 @@ const auth = useAuthStore()
                                     <td class="px-4 py-2">Art. 7º, III</td>
                                 </tr>
                                 <tr class="bg-[#F8F9F9]">
-                                    <td class="px-4 py-2">Progresso em trilhas</td>
+                                    <td class="px-4 py-2">Progresso em jornadas</td>
                                     <td class="px-4 py-2">Registro de formação continuada</td>
                                     <td class="px-4 py-2">Art. 7º, VI</td>
                                 </tr>

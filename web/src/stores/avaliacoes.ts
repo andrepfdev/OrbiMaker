@@ -27,7 +27,7 @@ export interface QuestaoComCorreta extends Omit<Questao, 'alternativas'> {
 
 export interface AvaliacaoCompleta {
   hash: string
-  moduloHash: string
+  missaoHash: string
   titulo: string
   descricao?: string
   nota_minima: number
@@ -126,8 +126,8 @@ export const useAvaliacoesStore = defineStore('avaliacoes', () => {
 
   // ── Formador: CRUD ─────────────────────────────────────────────────────
 
-  async function criar(moduloHash: string, dados: AvaliacaoFormData & { questoes?: QuestaoFormData[] }): Promise<AvaliacaoCompleta> {
-    const data = await api.post<{ avaliacao: AvaliacaoCompleta }>(`/modulos/${moduloHash}/avaliacoes`, dados)
+  async function criar(missaoHash: string, dados: AvaliacaoFormData & { questoes?: QuestaoFormData[] }): Promise<AvaliacaoCompleta> {
+    const data = await api.post<{ avaliacao: AvaliacaoCompleta }>(`/missoes/${missaoHash}/avaliacoes`, dados)
     return data.avaliacao
   }
 

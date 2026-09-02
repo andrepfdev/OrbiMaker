@@ -16,13 +16,13 @@ use App\Controllers\Api\MeController;
 use App\Controllers\Api\FeedbackController;
 use App\Controllers\Api\InscricoesController;
 use App\Controllers\Api\MateriaisController;
-use App\Controllers\Api\ModulosController;
+use App\Controllers\Api\MissoesController;
 use App\Controllers\Api\NoticiasController;
 use App\Controllers\Api\QuestoesController;
 use App\Controllers\Api\TipoEscolaController;
 use App\Controllers\Api\CertificadoController;
 use App\Controllers\Api\RegioesController;
-use App\Controllers\Api\TrilhasController;
+use App\Controllers\Api\JornadasController;
 use App\Controllers\Api\UserController;
 use CodeIgniter\Router\RouteCollection;
 
@@ -67,11 +67,11 @@ $routes->get('api/regioes/(:segment)/resumo', [RegioesController::class, 'resumo
 $routes->options('api/bncc', [BnccController::class, 'index'], ['filter' => 'cors']);
 $routes->get('api/bncc', [BnccController::class, 'index'], ['filter' => 'cors']);
 
-// Trilhas — listagem e visualização pública
-$routes->options('api/trilhas', [TrilhasController::class, 'index'], ['filter' => 'cors']);
-$routes->get('api/trilhas', [TrilhasController::class, 'index'], ['filter' => 'cors']);
-$routes->options('api/trilhas/(:segment)', [TrilhasController::class, 'show'], ['filter' => 'cors']);
-$routes->get('api/trilhas/(:segment)', [TrilhasController::class, 'show'], ['filter' => 'cors']);
+// Jornadas — listagem e visualização pública
+$routes->options('api/jornadas', [JornadasController::class, 'index'], ['filter' => 'cors']);
+$routes->get('api/jornadas', [JornadasController::class, 'index'], ['filter' => 'cors']);
+$routes->options('api/jornadas/(:segment)', [JornadasController::class, 'show'], ['filter' => 'cors']);
+$routes->get('api/jornadas/(:segment)', [JornadasController::class, 'show'], ['filter' => 'cors']);
 
 // Etapas de ensino — leitura pública (usada em filtros sem login)
 $routes->options('api/etapas-ensino', [EtapaEnsinoController::class, 'index'], ['filter' => 'cors']);
@@ -103,6 +103,7 @@ $routes->put('api/formadores/perfil', [UserController::class, 'updatePerfilForma
 $routes->group('api', ['filter' => ['jwtauth', 'cors']], static function ($routes) {
     // Usuário autenticado (XP, nível)
     $routes->get('me', [MeController::class, 'index']);
+    $routes->put('me', [MeController::class, 'atualizar']);
 
     // Configurações — admin/gestor
     $routes->get('admin/configuracoes/whatsapp/status', [ConfiguracoesController::class, 'whatsappStatus']);
@@ -182,42 +183,42 @@ $routes->group('api', ['filter' => ['jwtauth', 'cors']], static function ($route
 
     // Certificados — emissão e download (autenticados)
     $routes->post('eventos/(:segment)/certificado', [CertificadoController::class, 'emitirEvento']);
-    $routes->post('trilhas/(:segment)/certificado', [CertificadoController::class, 'emitirTrilha']);
+    $routes->post('jornadas/(:segment)/certificado', [CertificadoController::class, 'emitirJornada']);
     $routes->get('certificados/(:segment)/download', [CertificadoController::class, 'download']);
     $routes->get('meus-certificados', [CertificadoController::class, 'meusCertificados']);
 
     // Inscrições e progresso
-    $routes->post('trilhas/(:segment)/ingressar', [InscricoesController::class, 'ingressar']);
-    $routes->post('modulos/(:segment)/concluir', [InscricoesController::class, 'concluirModulo']);
+    $routes->post('jornadas/(:segment)/ingressar', [InscricoesController::class, 'ingressar']);
+    $routes->post('missoes/(:segment)/concluir', [InscricoesController::class, 'concluirMissao']);
     $routes->post('aulas/(:segment)/concluir', [InscricoesController::class, 'concluirAula']);
-    $routes->get('trilhas/(:segment)/relatorio-progresso', [InscricoesController::class, 'relatorioProgresso']);
+    $routes->get('jornadas/(:segment)/relatorio-progresso', [InscricoesController::class, 'relatorioProgresso']);
 
-    // Trilhas do formador autenticado
-    $routes->get('minhas-trilhas', [TrilhasController::class, 'minhasTrilhas']);
+    // Jornadas do formador autenticado
+    $routes->get('minhas-jornadas', [JornadasController::class, 'minhasJornadas']);
 
-    // Admin — gerenciamento de trilhas
-    $routes->get('admin/trilhas', [TrilhasController::class, 'indexAdmin']);
-    $routes->get('admin/trilhas/(:segment)', [TrilhasController::class, 'showAdmin']);
-    $routes->post('trilhas', [TrilhasController::class, 'store']);
-    $routes->put('trilhas/(:segment)', [TrilhasController::class, 'update']);
-    $routes->delete('trilhas/(:segment)', [TrilhasController::class, 'destroy']);
-    $routes->post('trilhas/(:segment)/capa', [TrilhasController::class, 'uploadCapa']);
-    $routes->delete('trilhas/(:segment)/capa', [TrilhasController::class, 'removerCapa']);
+    // Admin — gerenciamento de jornadas
+    $routes->get('admin/jornadas', [JornadasController::class, 'indexAdmin']);
+    $routes->get('admin/jornadas/(:segment)', [JornadasController::class, 'showAdmin']);
+    $routes->post('jornadas', [JornadasController::class, 'store']);
+    $routes->put('jornadas/(:segment)', [JornadasController::class, 'update']);
+    $routes->delete('jornadas/(:segment)', [JornadasController::class, 'destroy']);
+    $routes->post('jornadas/(:segment)/capa', [JornadasController::class, 'uploadCapa']);
+    $routes->delete('jornadas/(:segment)/capa', [JornadasController::class, 'removerCapa']);
 
-    // Módulos — CRUD
-    $routes->post('trilhas/(:segment)/modulos', [ModulosController::class, 'store']);
-    $routes->put('modulos/(:segment)', [ModulosController::class, 'update']);
-    $routes->delete('modulos/(:segment)', [ModulosController::class, 'destroy']);
+    // Missões — CRUD
+    $routes->post('jornadas/(:segment)/missoes', [MissoesController::class, 'store']);
+    $routes->put('missoes/(:segment)', [MissoesController::class, 'update']);
+    $routes->delete('missoes/(:segment)', [MissoesController::class, 'destroy']);
 
     // Materiais — CRUD
-    $routes->post('modulos/(:segment)/materiais', [MateriaisController::class, 'store']);
+    $routes->post('missoes/(:segment)/materiais', [MateriaisController::class, 'store']);
     $routes->post('materiais/(:segment)/arquivo', [MateriaisController::class, 'uploadArquivo']);
     $routes->put('materiais/(:segment)', [MateriaisController::class, 'update']);
     $routes->delete('materiais/(:segment)', [MateriaisController::class, 'destroy']);
 
     // Avaliações — CRUD + iniciar/submeter/resultado
-    $routes->get('modulos/(:segment)/avaliacoes', [AvaliacoesController::class, 'index']);
-    $routes->post('modulos/(:segment)/avaliacoes', [AvaliacoesController::class, 'store']);
+    $routes->get('missoes/(:segment)/avaliacoes', [AvaliacoesController::class, 'index']);
+    $routes->post('missoes/(:segment)/avaliacoes', [AvaliacoesController::class, 'store']);
     $routes->get('avaliacoes/(:segment)', [AvaliacoesController::class, 'show']);
     $routes->put('avaliacoes/(:segment)', [AvaliacoesController::class, 'update']);
     $routes->delete('avaliacoes/(:segment)', [AvaliacoesController::class, 'destroy']);

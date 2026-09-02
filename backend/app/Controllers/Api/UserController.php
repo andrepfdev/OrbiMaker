@@ -78,14 +78,14 @@ class UserController extends BaseController
             ->where('u.deleted_at IS NULL', null, false)
             ->countAllResults();
 
-        $trilhas          = $db->table('trilhas')->countAllResults();
-        $trilhasPublicadas = $db->table('trilhas')->where('publicada', 1)->countAllResults();
+        $jornadas          = $db->table('jornadas')->countAllResults();
+        $jornadasPublicadas = $db->table('jornadas')->where('publicada', 1)->countAllResults();
 
         return $this->response->setJSON([
             'professores'       => $professores,
             'formadores'        => $formadores,
-            'trilhas'           => $trilhas,
-            'trilhasPublicadas' => $trilhasPublicadas,
+            'jornadas'           => $jornadas,
+            'jornadasPublicadas' => $jornadasPublicadas,
         ]);
     }
 
@@ -104,12 +104,12 @@ class UserController extends BaseController
         $builder = $db->table('users u')
             ->select("u.id, u.hash, u.name, u.avatar,
                       pf.formacao, pf.instituicao, pf.bio, pf.especialidades,
-                      COUNT(DISTINCT t.id) AS total_trilhas,
+                      COUNT(DISTINCT t.id) AS total_jornadas,
                       {$groupConcatAreas}")
             ->join('roles_users ru', 'ru.user_id = u.id')
             ->join('roles r', 'r.id = ru.role_id')
             ->join('perfil_formadores pf', 'pf.user_id = u.id', 'left')
-            ->join('trilhas t', 't.criado_por = u.id AND t.publicada = 1', 'left')
+            ->join('jornadas t', 't.criado_por = u.id AND t.publicada = 1', 'left')
             ->join('area_conhecimento ac', 'ac.id = t.area_conhecimento_id', 'left')
             ->where('r.name', 'formador')
             ->where('u.status', 'active')
@@ -139,7 +139,7 @@ class UserController extends BaseController
                 'especialidades'=> $row['especialidades']
                                     ? json_decode($row['especialidades'], true)
                                     : [],
-                'totalTrilhas'  => (int) $row['total_trilhas'],
+                'totalJornadas'  => (int) $row['total_jornadas'],
                 'areas'         => array_values(array_unique($areas)),
             ];
         }, $rows);

@@ -17,10 +17,10 @@ class MateriaisController extends BaseController
     }
 
     /**
-     * POST /api/modulos/:moduloId/materiais
-     * Cria um material (aula) no módulo. ordem_exibicao é calculado automaticamente.
+     * POST /api/missoes/:missaoId/materiais
+     * Cria um material (aula) no missão. ordem_exibicao é calculado automaticamente.
      */
-    public function store(string $moduloHash): ResponseInterface
+    public function store(string $missaoHash): ResponseInterface
     {
         $role = $this->getTokenRole();
         if (! \in_array($role, ['admin', 'formador'], true)) {
@@ -31,27 +31,27 @@ class MateriaisController extends BaseController
 
         $db = \Config\Database::connect();
 
-        $modulo = $db->table('modulos')
-            ->where('hash', $moduloHash)
+        $missao = $db->table('missoes')
+            ->where('hash', $missaoHash)
             ->where('deleted_at IS NULL', null, false)
             ->get()
             ->getRowArray();
 
-        if (!$modulo) {
-            return $this->response->setStatusCode(404)->setJSON(['error' => 'Módulo não encontrado.']);
+        if (!$missao) {
+            return $this->response->setStatusCode(404)->setJSON(['error' => 'Missão não encontrada.']);
         }
 
-        $moduloId = $modulo['id'];
+        $missaoId = $missao['id'];
 
         if (!isset($dados['ordem_exibicao'])) {
             $count = $db->table('materiais')
-                ->where('modulo_id', $moduloId)
+                ->where('missao_id', $missaoId)
                 ->countAllResults();
             $dados['ordem_exibicao'] = $count + 1;
         }
 
         $inserir = [
-            'modulo_id'      => $moduloId,
+            'missao_id'      => $missaoId,
             'titulo'         => $dados['titulo'] ?? '',
             'descricao'      => $dados['descricao'] ?? null,
             'tipo'           => $dados['tipo'] ?? '',
@@ -92,7 +92,7 @@ class MateriaisController extends BaseController
         $dados = $this->getRequestData();
 
         $validationData = [
-            'modulo_id'      => $material['modulo_id'],
+            'missao_id'      => $material['missao_id'],
             'titulo'         => $dados['titulo'] ?? $material['titulo'],
             'descricao'      => $dados['descricao'] ?? $material['descricao'],
             'tipo'           => $dados['tipo'] ?? $material['tipo'],

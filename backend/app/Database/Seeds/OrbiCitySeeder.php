@@ -2,18 +2,18 @@
 
 namespace App\Database\Seeds;
 
-use App\Models\TrilhaModel;
+use App\Models\JornadaModel;
 use App\Models\UserModel;
 use CodeIgniter\Database\Seeder;
 
 /**
- * Trilha de demonstração: "OrbiCity — Energia e iluminação" (nível iniciante).
+ * Jornada de demonstração: "OrbiCity — Energia e iluminação" (nível iniciante).
  *
- * 1 Módulo = 1 missão. Cada missão: Descobrir (texto) · Planejar/Construir (texto)
+ * 1 missão. Cada missão: Descobrir (texto) · Planejar/Construir (texto)
  * · Assista (vídeo) · Testar (texto) + 1 quiz.
  * Progressão linear no front: a missão N+1 só abre com a N concluída.
  *
- * Idempotente: apaga a trilha `orbicity` e toda a sua árvore antes de recriar.
+ * Idempotente: apaga a jornada `orbicity` e toda a sua árvore antes de recriar.
  * Uso: php spark db:seed OrbiCitySeeder  (ou via DemoOrbiSeeder)
  */
 class OrbiCitySeeder extends Seeder
@@ -33,12 +33,12 @@ class OrbiCitySeeder extends Seeder
         $etapaId = (int) ($db->table('etapa_ensino')->where('etapa', 'Ensino Fundamental')->get()->getRowArray()['id']
             ?? $db->table('etapa_ensino')->get()->getRowArray()['id']);
 
-        $this->limparTrilha($db);
+        $this->limparJornada($db);
 
-        $trilhaModel = new TrilhaModel();
-        $trilhaModel->insert([
+        $jornadaModel = new JornadaModel();
+        $jornadaModel->insert([
             'titulo'               => 'OrbiCity · Parte 1 — Energia e iluminação',
-            'descricao'            => 'A cidade de Orbis ficou no escuro. Nesta trilha o professor vive quatro missões '
+            'descricao'            => 'A cidade de Orbis ficou no escuro. Nesta jornada o professor vive quatro missões '
                 . 'de eletrônica e programação — do primeiro LED à rede de iluminação inteligente — no ritmo do '
                 . 'Método Orbi Maker: descobrir, planejar, construir, testar e compartilhar.',
             'area_conhecimento_id' => $areaId,
@@ -51,21 +51,21 @@ class OrbiCitySeeder extends Seeder
             'publicada'            => 1,
             'restrita'             => 0,
             'duracao'              => '6h',
-            'capa_url'             => null,
+            'capa_url'             => 'capa-orbicity.webp',
         ]);
-        $trilhaId = (int) $trilhaModel->getInsertID();
+        $jornadaId = (int) $jornadaModel->getInsertID();
 
         foreach ($this->missoes() as $ordem => $missao) {
-            $moduloId = $this->inserirModulo($db, $trilhaId, $ordem + 1, $missao);
+            $missaoId = $this->inserirMissao($db, $jornadaId, $ordem + 1, $missao);
 
             foreach ($missao['aulas'] as $ordemAula => $aula) {
-                $this->inserirMaterial($db, $moduloId, $ordemAula + 1, $aula);
+                $this->inserirMaterial($db, $missaoId, $ordemAula + 1, $aula);
             }
 
-            $this->inserirQuiz($db, $moduloId, $missao['quiz']);
+            $this->inserirQuiz($db, $missaoId, $missao['quiz']);
         }
 
-        echo "OrbiCitySeeder: trilha 'OrbiCity · Parte 1' (iniciante) criada com 4 missões.\n";
+        echo "OrbiCitySeeder: jornada 'OrbiCity · Parte 1' (iniciante) criada com 4 missões.\n";
     }
 
     // ─────────────────────────────────────────────────────────────────
@@ -100,17 +100,17 @@ class OrbiCitySeeder extends Seeder
         return $id;
     }
 
-    private function limparTrilha($db): void
+    private function limparJornada($db): void
     {
-        $trilha = $db->table('trilhas')->where('slug', self::SLUG)->get()->getRowArray();
-        if (!$trilha) {
+        $jornada = $db->table('jornadas')->where('slug', self::SLUG)->get()->getRowArray();
+        if (!$jornada) {
             return;
         }
-        $trilhaId  = (int) $trilha['id'];
-        $moduloIds = array_column($db->table('modulos')->select('id')->where('trilha_id', $trilhaId)->get()->getResultArray(), 'id');
+        $jornadaId  = (int) $jornada['id'];
+        $missaoIds = array_column($db->table('missoes')->select('id')->where('jornada_id', $jornadaId)->get()->getResultArray(), 'id');
 
-        if ($moduloIds) {
-            $avalIds = array_column($db->table('avaliacoes')->select('id')->whereIn('modulo_id', $moduloIds)->get()->getResultArray(), 'id');
+        if ($missaoIds) {
+            $avalIds = array_column($db->table('avaliacoes')->select('id')->whereIn('missao_id', $missaoIds)->get()->getResultArray(), 'id');
             if ($avalIds) {
                 $questaoIds = array_column($db->table('questoes')->select('id')->whereIn('avaliacao_id', $avalIds)->get()->getResultArray(), 'id');
                 if ($questaoIds) {
@@ -119,17 +119,17 @@ class OrbiCitySeeder extends Seeder
                 }
                 $db->table('avaliacoes')->whereIn('id', $avalIds)->delete();
             }
-            $db->table('materiais')->whereIn('modulo_id', $moduloIds)->delete();
-            $db->table('modulos')->whereIn('id', $moduloIds)->delete();
+            $db->table('materiais')->whereIn('missao_id', $missaoIds)->delete();
+            $db->table('missoes')->whereIn('id', $missaoIds)->delete();
         }
-        $db->table('inscricoes')->where('trilha_id', $trilhaId)->delete();
-        $db->table('trilhas')->where('id', $trilhaId)->delete();
+        $db->table('inscricoes')->where('jornada_id', $jornadaId)->delete();
+        $db->table('jornadas')->where('id', $jornadaId)->delete();
     }
 
-    private function inserirModulo($db, int $trilhaId, int $ordem, array $m): int
+    private function inserirMissao($db, int $jornadaId, int $ordem, array $m): int
     {
-        $db->table('modulos')->insert([
-            'trilha_id'      => $trilhaId,
+        $db->table('missoes')->insert([
+            'jornada_id'      => $jornadaId,
             'titulo'         => $m['titulo'],
             'descricao'      => $m['descricao'],
             'objetivo'       => $m['objetivo'],
@@ -144,11 +144,11 @@ class OrbiCitySeeder extends Seeder
         return (int) $db->insertID();
     }
 
-    private function inserirMaterial($db, int $moduloId, int $ordem, array $a): void
+    private function inserirMaterial($db, int $missaoId, int $ordem, array $a): void
     {
         $tipo = $a['tipo'] ?? 'texto';
         $db->table('materiais')->insert([
-            'modulo_id'      => $moduloId,
+            'missao_id'      => $missaoId,
             'titulo'         => $a['titulo'],
             'descricao'      => $a['descricao'] ?? null,
             'tipo'           => $tipo,
@@ -162,10 +162,10 @@ class OrbiCitySeeder extends Seeder
         ]);
     }
 
-    private function inserirQuiz($db, int $moduloId, array $quiz): void
+    private function inserirQuiz($db, int $missaoId, array $quiz): void
     {
         $db->table('avaliacoes')->insert([
-            'modulo_id'      => $moduloId,
+            'missao_id'      => $missaoId,
             'titulo'         => $quiz['titulo'],
             'descricao'      => $quiz['descricao'] ?? null,
             'nota_minima'    => 7.00,   // nota é 0–10 (acertos/total * 10)

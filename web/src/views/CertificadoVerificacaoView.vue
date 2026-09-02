@@ -57,7 +57,7 @@ onMounted(async () => {
         </div>
         <div class="verificacao__dado">
           <span class="verificacao__dado-label">
-            {{ store.verificacao.tipo === 'trilha' ? 'Trilha de Formação' : 'Evento' }}
+            {{ store.verificacao.tipo === 'jornada' ? 'Jornada de Formação' : 'Evento' }}
           </span>
           <span class="verificacao__dado-valor">{{ store.verificacao.titulo }}</span>
         </div>

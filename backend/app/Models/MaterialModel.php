@@ -14,7 +14,7 @@ class MaterialModel extends Model
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
     protected $allowedFields    = [
-        'modulo_id',
+        'missao_id',
         'titulo',
         'descricao',
         'tipo',
@@ -40,7 +40,7 @@ class MaterialModel extends Model
 
     // Validation
     protected $validationRules      = [
-        'modulo_id' => 'required|integer',
+        'missao_id' => 'required|integer',
         'titulo' => 'required|string|max_length[255]',
         'descricao' => 'permit_empty|string',
         'tipo' => 'required|in_list[video,texto,arquivo]',
@@ -48,9 +48,9 @@ class MaterialModel extends Model
         'ordem_exibicao' => 'required|integer',
     ];
     protected $validationMessages   = [
-        'modulo_id' => [
-            'required' => 'O campo módulo é obrigatório.',
-            'integer' => 'O campo módulo deve ser um número inteiro.',
+        'missao_id' => [
+            'required' => 'O campa missão é obrigatório.',
+            'integer' => 'O campa missão deve ser um número inteiro.',
         ],
         'titulo' => [
             'required' => 'O campo título é obrigatório.',

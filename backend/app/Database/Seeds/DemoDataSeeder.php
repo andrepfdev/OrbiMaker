@@ -8,10 +8,10 @@ use App\Database\Factories\BannerFactory;
 use App\Database\Factories\EscolaFactory;
 use App\Database\Factories\EventoFactory;
 use App\Database\Factories\MaterialFactory;
-use App\Database\Factories\ModuloFactory;
+use App\Database\Factories\MissaoFactory;
 use App\Database\Factories\NoticiaFactory;
 use App\Database\Factories\QuestaoFactory;
-use App\Database\Factories\TrilhaFactory;
+use App\Database\Factories\JornadaFactory;
 use App\Database\Factories\UserFactory;
 use CodeIgniter\Database\Seeder;
 
@@ -37,7 +37,7 @@ class DemoDataSeeder extends Seeder
         $escolaIds = $this->criarEscolas();
         $professorIds = $this->criarUsuarios($escolaIds);
         $this->criarBanners();
-        $trilhaIds = $this->criarTrilhasComConteudo($adminId);
+        $jornadaIds = $this->criarJornadasComConteudo($adminId);
         $this->criarEventos($adminId);
         $this->criarNoticias($adminId);
 
@@ -107,42 +107,42 @@ class DemoDataSeeder extends Seeder
         echo "DemoDataSeeder: {$count} banners fabricados.\n";
     }
 
-    private function criarTrilhasComConteudo(int $adminId, int $count = 4): array
+    private function criarJornadasComConteudo(int $adminId, int $count = 4): array
     {
         $areaIds = array_column($this->db->table('area_conhecimento')->select('id')->get()->getResultArray(), 'id');
         $etapaIds = array_column($this->db->table('etapa_ensino')->select('id')->get()->getResultArray(), 'id');
 
-        $trilhaFactory   = new TrilhaFactory();
-        $moduloFactory   = new ModuloFactory();
+        $jornadaFactory   = new JornadaFactory();
+        $missaoFactory   = new MissaoFactory();
         $materialFactory = new MaterialFactory();
         $avaliacaoFactory = new AvaliacaoFactory();
         $questaoFactory   = new QuestaoFactory();
         $alternativaFactory = new AlternativaFactory();
 
-        $trilhaIds = [];
+        $jornadaIds = [];
 
         foreach (range(1, $count) as $i) {
-            $trilha = $trilhaFactory->create([
+            $jornada = $jornadaFactory->create([
                 'area_conhecimento_id' => $areaIds[array_rand($areaIds)],
                 'etapa_ensino_id'      => $etapaIds[array_rand($etapaIds)],
                 'criado_por'           => $adminId,
             ]);
-            $trilhaIds[] = (int) $trilha['id'];
+            $jornadaIds[] = (int) $jornada['id'];
 
-            foreach (range(1, 3) as $ordemModulo) {
-                $modulo = $moduloFactory->create([
-                    'trilha_id'      => $trilha['id'],
-                    'ordem_exibicao' => $ordemModulo,
+            foreach (range(1, 3) as $ordemMissao) {
+                $missao = $missaoFactory->create([
+                    'jornada_id'      => $jornada['id'],
+                    'ordem_exibicao' => $ordemMissao,
                 ]);
 
                 foreach (range(1, 3) as $ordemMaterial) {
                     $materialFactory->create([
-                        'modulo_id'      => $modulo['id'],
+                        'missao_id'      => $missao['id'],
                         'ordem_exibicao' => $ordemMaterial,
                     ]);
                 }
 
-                $avaliacao = $avaliacaoFactory->create(['modulo_id' => $modulo['id']]);
+                $avaliacao = $avaliacaoFactory->create(['missao_id' => $missao['id']]);
 
                 foreach (range(1, 3) as $ordemQuestao) {
                     $questao = $questaoFactory->create([
@@ -158,9 +158,9 @@ class DemoDataSeeder extends Seeder
             }
         }
 
-        echo 'DemoDataSeeder: ' . count($trilhaIds) . " trilhas (com módulos, materiais e avaliações) fabricadas.\n";
+        echo 'DemoDataSeeder: ' . count($jornadaIds) . " jornadas (com missões, materiais e avaliações) fabricadas.\n";
 
-        return $trilhaIds;
+        return $jornadaIds;
     }
 
     private function criarEventos(int $adminId, int $count = 5): void

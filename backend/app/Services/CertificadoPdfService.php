@@ -17,7 +17,7 @@ class CertificadoPdfService
      * @param array $dados {
      *   nomeParticipante: string,
      *   titulo: string,
-     *   tipo: 'evento'|'trilha',
+     *   tipo: 'evento'|'jornada',
      *   cargaHoraria: int|null,
      *   dataEmissaoFormatada: string,
      *   codigoCertificado: string,

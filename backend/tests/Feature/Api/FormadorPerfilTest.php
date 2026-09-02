@@ -33,7 +33,7 @@ class FormadorPerfilTest extends ApiTestCase
         $this->assertNotEmpty($data);
         $primeiro = $data[0];
 
-        foreach (['hash', 'nome', 'avatar', 'formacao', 'instituicao', 'bio', 'especialidades', 'totalTrilhas', 'areas'] as $campo) {
+        foreach (['hash', 'nome', 'avatar', 'formacao', 'instituicao', 'bio', 'especialidades', 'totalJornadas', 'areas'] as $campo) {
             $this->assertArrayHasKey($campo, $primeiro, "Campo '{$campo}' ausente na resposta.");
         }
     }

@@ -54,7 +54,7 @@ export const useBnccStore = defineStore('bncc', () => {
     return local ? { eixo: local.eixo, texto: local.texto } : undefined
   }
 
-  /** Sugestões para o autocomplete, filtradas pelo nível (etapa da trilha). */
+  /** Sugestões para o autocomplete, filtradas pelo nível (etapa da jornada). */
   function porNivel(nivel: string): HabilidadeBncc[] {
     if (!nivel) return habilidades.value
     return habilidades.value.filter((h) => h.nivel === nivel)

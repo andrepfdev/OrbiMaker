@@ -6,14 +6,14 @@ use App\Models\UserModel;
 use CodeIgniter\Database\Seeder;
 
 /**
- * Usuário de demonstração com papel FORMADOR — pode criar e editar trilhas,
- * módulos, aulas e avaliações no AVA.
+ * Usuário de demonstração com papel FORMADOR — pode criar e editar jornadas,
+ * missões, aulas e avaliações no AVA.
  *
  *   formador@orbimaker.com.br  /  OrbiMaker@2026
  *
- * Também passa a autoria das trilhas de demonstração (OrbiCity Partes 1–3 e
- * OrbiFarm Parte 1) para este formador, para que apareçam em "Minhas Trilhas".
- * Roda depois dos seeders de trilha (ver DemoOrbiSeeder). Idempotente.
+ * Também passa a autoria das jornadas de demonstração (OrbiCity Partes 1–3 e
+ * OrbiFarm Parte 1) para este formador, para que apareçam em "Minhas Jornadas".
+ * Roda depois dos seeders de jornada (ver DemoOrbiSeeder). Idempotente.
  *
  * Uso: php spark db:seed FormadorDemoSeeder   (ou via DemoOrbiSeeder)
  */
@@ -58,15 +58,15 @@ class FormadorDemoSeeder extends Seeder
             'status'      => 'active',
         ]);
 
-        // ── Autoria das trilhas de demonstração ─────────────────────────
+        // ── Autoria das jornadas de demonstração ─────────────────────────
         $slugs = [
             'orbicity', 'orbicity-parte-2', 'orbicity-parte-3', 'orbifarm-parte-1',
-            'fundamentos-eletronica', 'fundamentos-programacao',
+            'fundamentos-eletronica', 'fundamentos-programacao', 'fundamentos-scratch',
         ];
-        $db->table('trilhas')->whereIn('slug', $slugs)->update(['criado_por' => $userId]);
+        $db->table('jornadas')->whereIn('slug', $slugs)->update(['criado_por' => $userId]);
         $afetadas = $db->affectedRows();
 
         echo "FormadorDemoSeeder: " . self::EMAIL . " / " . self::SENHA
-            . " (formador) — {$afetadas} trilha(s) de demonstração agora sob esta autoria.\n";
+            . " (formador) — {$afetadas} jornada(s) de demonstração agora sob esta autoria.\n";
     }
 }

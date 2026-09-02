@@ -418,7 +418,7 @@
         <td>
           <div class="title-word">Certificado</div>
           <div class="title-sub">
-            <?= $tipo === 'trilha' ? 'de Conclus&#227;o de Trilha de Forma&#231;&#227;o' : 'de Participa&#231;&#227;o' ?>
+            <?= $tipo === 'jornada' ? 'de Conclus&#227;o de Jornada de Forma&#231;&#227;o' : 'de Participa&#231;&#227;o' ?>
           </div>
         </td>
       </tr>
@@ -438,7 +438,7 @@
           <div class="banner-name"><?= htmlspecialchars($nomeParticipante) ?></div>
 
           <div class="participou-text">
-            <?= $tipo === 'trilha' ? 'concluiu com &#234;xito a trilha de forma&#231;&#227;o' : 'participou do evento' ?>
+            <?= $tipo === 'jornada' ? 'concluiu com &#234;xito a jornada de forma&#231;&#227;o' : 'participou do evento' ?>
           </div>
 
           <div class="evento-titulo"><?= htmlspecialchars($titulo) ?></div>

@@ -5,6 +5,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useEscolasStore } from '@/stores/escolas'
 import { api } from '@/services/api'
 import Select from 'primevue/select'
+import { avatares, getAvatarPreset } from '@/data/avatares'
 
 const authStore = useAuthStore()
 const escolasStore = useEscolasStore()
@@ -25,7 +26,14 @@ const perfil = ref({
   matricula: '',
   whatsapp: '',
   schoolHash: null as string | null,
+  avatarPreset: '' as string,
 })
+
+// Personagem escolhido (users.avatar_preset — separado da foto de perfil)
+const savingPersonagem = ref(false)
+const successPersonagem = ref('')
+const errorPersonagem = ref('')
+const personagemAtual = computed(() => getAvatarPreset(perfil.value.avatarPreset))
 
 // Perfil de formador
 const perfilFormador = ref({
@@ -109,6 +117,7 @@ onMounted(async () => {
       matricula: string | null
       whatsapp: string | null
       schoolHash: string | null
+      avatar_preset?: string | null
       formacao?: string | null
       instituicao?: string | null
       bio?: string | null
@@ -120,6 +129,7 @@ onMounted(async () => {
     perfil.value.matricula = user.matricula ?? ''
     perfil.value.whatsapp = user.whatsapp ?? ''
     perfil.value.schoolHash = user.schoolHash
+    perfil.value.avatarPreset = user.avatar_preset ?? ''
 
     if (isFormador.value) {
       perfilFormador.value.formacao = user.formacao ?? ''
@@ -164,6 +174,22 @@ async function salvarPerfil() {
     errorMsg.value = err?.errors ? Object.values(err.errors).join(', ') : 'Erro ao atualizar perfil.'
   } finally {
     saving.value = false
+  }
+}
+
+async function salvarPersonagem() {
+  savingPersonagem.value = true
+  successPersonagem.value = ''
+  errorPersonagem.value = ''
+  try {
+    await api.put('/me', { avatar_preset: perfil.value.avatarPreset || null })
+    successPersonagem.value = 'Personagem salvo!'
+  } catch (err: any) {
+    errorPersonagem.value = err?.errors
+      ? Object.values(err.errors).join(', ')
+      : 'Não foi possível salvar o personagem.'
+  } finally {
+    savingPersonagem.value = false
   }
 }
 
@@ -265,8 +291,9 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
         <div class="bg-white border border-[#E3E6E8] rounded-xl p-5 md:p-6">
           <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 md:gap-5">
             <!-- Avatar -->
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white text-[20px] sm:text-[24px] font-bold shrink-0 shadow-lg shadow-violet-200">
-              {{ iniciais }}
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white text-[20px] sm:text-[24px] font-bold shrink-0 shadow-lg shadow-violet-200">
+              <img v-if="personagemAtual" :src="personagemAtual.thumb" :alt="personagemAtual.label" class="w-full h-full object-cover" />
+              <template v-else>{{ iniciais }}</template>
             </div>
             <!-- Info -->
             <div class="flex-1 text-center sm:text-left">
@@ -413,6 +440,67 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
             >
               <i class="pi pi-check" />
               {{ saving ? 'Salvando...' : 'Salvar Alterações' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Seu personagem -->
+        <div class="bg-white border border-[#E3E6E8] rounded-xl p-5 md:p-6">
+          <h3 class="text-[16px] font-bold text-[#0C0D0E] mb-1 flex items-center gap-2">
+            <i class="pi pi-sparkles text-[#6A42C2]" />
+            Seu personagem
+          </h3>
+          <p class="text-[13px] text-[#6A737C] mb-4">Escolha quem representa você — aparece no seu certificado e em outros lugares do AVA.</p>
+
+          <div v-if="successPersonagem" class="bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg p-3 text-sm mb-4">
+            {{ successPersonagem }}
+          </div>
+          <div v-if="errorPersonagem" class="bg-red-50 border border-red-200 text-red-700 rounded-lg p-3 text-sm mb-4">
+            {{ errorPersonagem }}
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button
+              v-for="a in avatares"
+              :key="a.id"
+              type="button"
+              class="flex flex-col items-center gap-1.5 p-2 rounded-xl border-2 transition-colors cursor-pointer bg-white"
+              :class="perfil.avatarPreset === a.id
+                ? 'border-[#6A42C2] bg-violet-50'
+                : 'border-transparent hover:border-[#E3E6E8]'"
+              :aria-pressed="perfil.avatarPreset === a.id"
+              @click="perfil.avatarPreset = a.id"
+            >
+              <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-[#F4F6FC] block">
+                <img :src="a.thumb" :alt="a.label" class="w-full h-full object-cover" />
+              </span>
+              <span class="text-[12px] font-semibold text-[#3C3F41]">{{ a.label }}</span>
+            </button>
+
+            <button
+              type="button"
+              class="flex flex-col items-center justify-center gap-1.5 p-2 w-[88px] sm:w-[104px] rounded-xl border-2 transition-colors cursor-pointer bg-white"
+              :class="!perfil.avatarPreset
+                ? 'border-[#6A42C2] bg-violet-50'
+                : 'border-transparent hover:border-[#E3E6E8]'"
+              :aria-pressed="!perfil.avatarPreset"
+              @click="perfil.avatarPreset = ''"
+            >
+              <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F4F6FC] flex items-center justify-center text-[#9199A1]">
+                <i class="pi pi-ban text-[20px]" />
+              </span>
+              <span class="text-[12px] font-semibold text-[#6A737C]">Nenhum</span>
+            </button>
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button
+              :disabled="savingPersonagem"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#6A42C2] hover:bg-[#5A34AD] disabled:opacity-50 text-white text-[13px] font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer border-none"
+              @click="salvarPersonagem"
+            >
+              <i class="pi pi-check" />
+              {{ savingPersonagem ? 'Salvando...' : 'Salvar personagem' }}
             </button>
           </div>
         </div>

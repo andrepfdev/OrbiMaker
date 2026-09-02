@@ -17,7 +17,7 @@ class AuditLogController extends BaseController
      *  - per_page    (int)   Itens por página (default: 20, máx: 100)
      *  - usuario_id  (int)   Filtrar por usuário específico
      *  - acao        (string) Filtrar por ação: create|update|delete
-     *  - entidade    (string) Filtrar por entidade: banners, trilhas, etc.
+     *  - entidade    (string) Filtrar por entidade: banners, jornadas, etc.
      *  - data_inicio (string) Data inicial (Y-m-d)
      *  - data_fim    (string) Data final (Y-m-d)
      *  - busca       (string) Busca por nome do usuário

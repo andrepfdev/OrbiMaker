@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import Dialog from 'primevue/dialog'
-import { useTrilhasStore } from '@/stores/trilhas'
+import { useJornadasStore } from '@/stores/jornadas'
 import { useAuthStore } from '@/stores/auth'
 import UserMenu from '@/components/UserMenu.vue'
 import AccessibilityBar from '@/components/AccessibilityBar.vue'
 
 const auth = useAuthStore()
-const store = useTrilhasStore()
+const store = useJornadasStore()
 const menuAberto = ref(false)
 
 interface FormadorPublico {
@@ -18,7 +18,7 @@ interface FormadorPublico {
   instituicao: string | null
   bio: string | null
   especialidades: string[]
-  totalTrilhas: number
+  totalJornadas: number
   areas: string[]
 }
 
@@ -36,7 +36,7 @@ async function carregarFormadores() {
 }
 
 onMounted(async () => {
-  await Promise.all([carregarFormadores(), store.carregarTrilhas()])
+  await Promise.all([carregarFormadores(), store.carregarJornadas()])
 })
 
 // ── Modal ──────────────────────────────────────────────────────────────────
@@ -48,9 +48,9 @@ function abrirModal(formador: FormadorPublico) {
   modalAberto.value = true
 }
 
-const trilhasDoFormadorAtual = computed(() =>
+const jornadasDoFormadorAtual = computed(() =>
   formadorSelecionado.value
-    ? store.getTrilhasDoFormador(formadorSelecionado.value.hash)
+    ? store.getJornadasDoFormador(formadorSelecionado.value.hash)
     : []
 )
 
@@ -108,9 +108,9 @@ function gradiente(hash: string): string {
         </RouterLink>
 
         <nav class="hidden md:flex gap-0.5" role="navigation" aria-label="Menu principal">
-          <RouterLink to="/trilhas"
+          <RouterLink to="/jornadas"
             class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">
-            Trilhas</RouterLink>
+            Jornadas</RouterLink>
           <RouterLink to="/eventos"
             class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Eventos</RouterLink>
           <RouterLink to="/noticias"
@@ -136,8 +136,8 @@ function gradiente(hash: string): string {
       </div>
 
       <div v-if="menuAberto" class="md:hidden bg-[#1A1B1E] border-t border-white/8 px-6 py-4 flex flex-col gap-1">
-        <RouterLink to="/trilhas" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white"
-          @click="menuAberto = false">Trilhas</RouterLink>
+        <RouterLink to="/jornadas" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white"
+          @click="menuAberto = false">Jornadas</RouterLink>
         <RouterLink to="/eventos" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white"
           @click="menuAberto = false">Eventos</RouterLink>
         <RouterLink to="/noticias" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white"
@@ -167,7 +167,7 @@ function gradiente(hash: string): string {
           Equipe de Formadores
         </h1>
         <p class="text-white/70 text-base max-w-xl">
-          Profissionais responsáveis pelas trilhas de aprendizagem.
+          Profissionais responsáveis pelas jornadas de aprendizagem.
         </p>
       </div>
     </div>
@@ -229,10 +229,10 @@ function gradiente(hash: string): string {
                 +{{ formador.areas.length - 2 }}
               </span>
             </div>
-            <p v-else class="text-[11px] text-[#BABFC4] italic mb-2.5">Sem trilhas publicadas</p>
+            <p v-else class="text-[11px] text-[#BABFC4] italic mb-2.5">Sem jornadas publicadas</p>
 
             <p class="text-[11px] text-[#9199A1]">
-              {{ formador.totalTrilhas }} trilha{{ formador.totalTrilhas !== 1 ? 's' : '' }}
+              {{ formador.totalJornadas }} jornada{{ formador.totalJornadas !== 1 ? 's' : '' }}
             </p>
           </div>
         </button>
@@ -307,33 +307,33 @@ function gradiente(hash: string): string {
         </span>
       </div>
 
-      <!-- Divider antes das trilhas -->
-      <div v-if="trilhasDoFormadorAtual.length &&
+      <!-- Divider antes das jornadas -->
+      <div v-if="jornadasDoFormadorAtual.length &&
                  (formadorSelecionado?.bio || formadorSelecionado?.formacao ||
                   formadorSelecionado?.instituicao || formadorSelecionado?.especialidades?.length)"
            class="h-px bg-[#E3E6E8] mb-4" />
 
-      <!-- Trilhas -->
-      <div v-if="trilhasDoFormadorAtual.length === 0" class="py-10 text-center">
+      <!-- Jornadas -->
+      <div v-if="jornadasDoFormadorAtual.length === 0" class="py-10 text-center">
         <i class="pi pi-bookmark text-[32px] text-[#BABFC4] mb-3 block" />
-        <p class="text-[#9199A1] text-sm">Nenhuma trilha publicada ainda.</p>
+        <p class="text-[#9199A1] text-sm">Nenhuma jornada publicada ainda.</p>
       </div>
 
       <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-1.5 mt-1 pt-3">
-        <RouterLink v-for="trilha in trilhasDoFormadorAtual" :key="trilha.hash" :to="`/ava/trilhas/${trilha.hash}`"
+        <RouterLink v-for="jornada in jornadasDoFormadorAtual" :key="jornada.hash" :to="`/ava/jornadas/${jornada.hash}`"
           class="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-[#E3E6E8] no-underline hover:bg-[#F8F9F9] hover:border-[#BABFC4] transition-colors group w-full"
-          :style="{ borderLeftWidth: '4px', borderLeftColor: barColorMap[trilha.areaColor] || '#9199A1' }"
+          :style="{ borderLeftWidth: '4px', borderLeftColor: barColorMap[jornada.areaColor] || '#9199A1' }"
           @click="modalAberto = false">
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 mb-0.5">
               <span class="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full shrink-0"
-                :class="badgeMap[trilha.areaColor] || 'bg-gray-50 text-gray-700 border border-gray-200'">
-                {{ trilha.area }}
+                :class="badgeMap[jornada.areaColor] || 'bg-gray-50 text-gray-700 border border-gray-200'">
+                {{ jornada.area }}
               </span>
             </div>
-            <p class="text-[13px] font-semibold text-[#0C0D0E] m-0 leading-snug truncate">{{ trilha.titulo }}</p>
+            <p class="text-[13px] font-semibold text-[#0C0D0E] m-0 leading-snug truncate">{{ jornada.titulo }}</p>
           </div>
-          <p class="text-[11px] text-[#9199A1] shrink-0 m-0">{{ trilha.duracao }} · {{ trilha.totalAulas ?? 0 }} aulas
+          <p class="text-[11px] text-[#9199A1] shrink-0 m-0">{{ jornada.duracao }} · {{ jornada.totalAulas ?? 0 }} aulas
           </p>
           <i
             class="pi pi-arrow-right text-[11px] text-[#BABFC4] group-hover:text-[#6A42C2] transition-colors shrink-0" />

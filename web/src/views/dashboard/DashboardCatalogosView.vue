@@ -278,7 +278,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
     <div class="flex items-start justify-between gap-4 mb-6 flex-wrap">
       <div>
         <h1 class="text-[22px] font-bold text-[#111827] m-0">Catálogos</h1>
-        <p class="text-[14px] text-[#9CA3AF] mt-1 m-0">Gerencie as áreas de conhecimento, etapas de ensino e tipos de escola usados nas trilhas</p>
+        <p class="text-[14px] text-[#9CA3AF] mt-1 m-0">Gerencie as áreas de conhecimento, etapas de ensino e tipos de escola usados nas jornadas</p>
       </div>
     </div>
 
@@ -652,7 +652,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
             <div class="flex items-center justify-between py-3 border-t border-[#F3F4F6]">
               <div>
                 <p class="text-[14px] font-semibold text-[#111827] m-0">Ativa</p>
-                <p class="text-[12px] text-[#9CA3AF] m-0 mt-0.5">Aparece nas opções do formulário de trilhas</p>
+                <p class="text-[12px] text-[#9CA3AF] m-0 mt-0.5">Aparece nas opções do formulário de jornadas</p>
               </div>
               <button
                 class="relative w-10 h-6 rounded-full transition-colors cursor-pointer border-none"
@@ -727,7 +727,7 @@ function confirmarRemoverTipoEscola(tipo: TipoEscola) {
             <div class="flex items-center justify-between py-3 border-t border-[#F3F4F6]">
               <div>
                 <p class="text-[14px] font-semibold text-[#111827] m-0">Ativa</p>
-                <p class="text-[12px] text-[#9CA3AF] m-0 mt-0.5">Aparece nas opções do formulário de trilhas</p>
+                <p class="text-[12px] text-[#9CA3AF] m-0 mt-0.5">Aparece nas opções do formulário de jornadas</p>
               </div>
               <button
                 class="relative w-10 h-6 rounded-full transition-colors cursor-pointer border-none"

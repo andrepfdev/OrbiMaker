@@ -7,7 +7,7 @@ import { useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
 
-// Trilha ambiente: estado em módulo (useAmbiente) — segue tocando ao ir para /regiao/:slug.
+// Jornada ambiente: estado em missão (useAmbiente) — segue tocando ao ir para /regiao/:slug.
 const { ligado: somLigado, alternar: toggleSom, armarAutoInicio } = useAmbiente()
 
 const { textLevel, highContrast, increaseTextSize, decreaseTextSize, resetTextSize, toggleHighContrast } =

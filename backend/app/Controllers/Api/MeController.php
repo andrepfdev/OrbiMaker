@@ -9,9 +9,47 @@ use CodeIgniter\HTTP\ResponseInterface;
 /**
  * GET /api/me — dados do usuário autenticado, incluindo XP e nível do Maker.
  * Usado pelo front para atualizar o contador de XP após concluir aula/quiz/missão.
+ * PUT /api/me — atualização self-service de campos próprios do usuário (hoje: avatar_preset).
  */
 class MeController extends BaseController
 {
+    /** Personagens disponíveis (ver web/src/data/avatares.ts). */
+    private const AVATAR_PRESETS = [
+        'menina_acenando',
+        'menino_arduino',
+        'professor_bracos_cruzados',
+        'professora_tablet',
+    ];
+
+    /**
+     * PUT /api/me — o próprio usuário grava a escolha do personagem.
+     * Body: { "avatar_preset": "<id>" | null | "" }
+     */
+    public function atualizar(): ResponseInterface
+    {
+        $userId = $this->getAuthUserId();
+        if (!$userId) {
+            return $this->response->setStatusCode(401)->setJSON(['error' => 'Não autenticado.']);
+        }
+
+        $dados  = $this->getRequestData();
+        $preset = $dados['avatar_preset'] ?? null;
+        if (is_string($preset)) {
+            $preset = trim($preset);
+        }
+
+        if ($preset !== null && $preset !== '' && !in_array($preset, self::AVATAR_PRESETS, true)) {
+            return $this->response->setStatusCode(422)->setJSON([
+                'errors' => ['avatar_preset' => 'Personagem inválido.'],
+            ]);
+        }
+
+        $valor = ($preset === '' ) ? null : $preset;
+        (new UserModel())->skipValidation(true)->update($userId, ['avatar_preset' => $valor]);
+
+        return $this->response->setJSON(['avatar_preset' => $valor]);
+    }
+
     public function index(): ResponseInterface
     {
         $userId = $this->getAuthUserId();

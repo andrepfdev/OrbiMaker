@@ -47,7 +47,7 @@ function logout() {
 
 const navItems = computed(() => [
   { label: 'Início', to: homeLink.value, icon: 'pi pi-home' },
-  { label: 'Trilhas', to: '/ava/trilhas', icon: 'pi pi-bookmark' },
+  { label: 'Jornadas', to: '/ava/jornadas', icon: 'pi pi-bookmark' },
 ])
 
 function isAtivo(to: string) {

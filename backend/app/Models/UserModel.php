@@ -13,7 +13,7 @@ class UserModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = true;
     protected $protectFields    = true;
-    protected $allowedFields    = ['name', 'email', 'matricula', 'whatsapp', 'password', 'school_id', 'status', 'avatar', 'xp', 'last_login', 'recovery_token', 'recovery_token_expires_at', 'hash'];
+    protected $allowedFields    = ['name', 'email', 'matricula', 'whatsapp', 'password', 'school_id', 'status', 'avatar', 'avatar_preset', 'xp', 'last_login', 'recovery_token', 'recovery_token_expires_at', 'hash'];
 
     /**
      * Faixas de XP → nível do Maker (só exibição). Nomes de `ideia_central.md`.
@@ -78,6 +78,7 @@ class UserModel extends Model
         'school_id' => 'permit_empty|integer|is_not_unique[escolas.id]',
         'status'    => 'required|in_list[active,inactive]',
         'avatar'    => 'permit_empty|valid_url|max_length[255]',
+        'avatar_preset' => 'permit_empty|in_list[menina_acenando,menino_arduino,professor_bracos_cruzados,professora_tablet]',
         'last_login' => 'permit_empty|valid_date',
         'recovery_token' => 'permit_empty|string|exact_length[6]',
     ];

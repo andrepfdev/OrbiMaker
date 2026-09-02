@@ -23,7 +23,7 @@ class QuestoesTest extends ApiTestCase
 
         $db->table('avaliacoes')->insert([
             'hash'           => $this->avaliacaoHash,
-            'modulo_id'      => 1,
+            'missao_id'      => 1,
             'titulo'         => 'Avaliação para Questões',
             'nota_minima'    => 6.0,
             'tentativas_max' => 2,

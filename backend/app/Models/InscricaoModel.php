@@ -15,7 +15,7 @@ class InscricaoModel extends Model
     protected $protectFields    = true;
     protected $allowedFields    = [
         'usuario_id',
-        'trilha_id',
+        'jornada_id',
         'evento_id',
         'percentual_conclusao',
         'data_inscricao',
@@ -39,7 +39,7 @@ class InscricaoModel extends Model
     // Validation
     protected $validationRules      = [
         'usuario_id' => 'required|integer',
-        'trilha_id' => 'permit_empty|integer',
+        'jornada_id' => 'permit_empty|integer',
         'evento_id' => 'permit_empty|integer',
         'percentual_conclusao' => 'required|integer|greater_than_equal_to[0]|less_than_equal_to[100]',
         'data_inscricao' => 'permit_empty|valid_date',
@@ -50,8 +50,8 @@ class InscricaoModel extends Model
             'required' => 'O campo usuario_id é obrigatório.',
             'integer' => 'O campo usuario_id deve ser um número inteiro.',
         ],
-        'trilha_id' => [
-            'integer' => 'O campo trilha_id deve ser um número inteiro.',
+        'jornada_id' => [
+            'integer' => 'O campo jornada_id deve ser um número inteiro.',
         ],
         'evento_id' => [
             'integer' => 'O campo evento_id deve ser um número inteiro.',

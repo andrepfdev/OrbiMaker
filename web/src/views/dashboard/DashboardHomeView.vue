@@ -2,18 +2,18 @@
 import { computed, onMounted, ref } from 'vue'
 import { useNoticiasStore, tipoNoticiaColor } from '@/stores/noticias'
 import { useEventosStore } from '@/stores/eventos'
-import { useAdminTrilhasStore } from '@/stores/adminTrilhas'
+import { useAdminJornadasStore } from '@/stores/adminJornadas'
 import { api } from '@/services/api'
 
 const store = useNoticiasStore()
 const eventosStore = useEventosStore()
-const adminTrilhasStore = useAdminTrilhasStore()
+const adminJornadasStore = useAdminJornadasStore()
 
-const statsApi = ref({ professores: 0, formadores: 0, trilhas: 0, trilhasPublicadas: 0 })
+const statsApi = ref({ professores: 0, formadores: 0, jornadas: 0, jornadasPublicadas: 0 })
 
 onMounted(async () => {
   eventosStore.carregarEventosAdmin()
-  adminTrilhasStore.carregarTrilhas()
+  adminJornadasStore.carregarJornadas()
   store.carregarNoticiasAdmin()
 
   try {
@@ -49,15 +49,15 @@ const modalidadeBadge: Record<string, { label: string; color: string; bg: string
 
 const stats = computed(() => [
   {
-    label: 'Trilhas',
-    value: statsApi.value.trilhas,
-    subtitle: `${statsApi.value.trilhasPublicadas} publicadas`,
+    label: 'Jornadas',
+    value: statsApi.value.jornadas,
+    subtitle: `${statsApi.value.jornadasPublicadas} publicadas`,
     borderColor: '#6366F1',
     iconBg: '#EEF2FF',
     iconColor: '#6366F1',
     icon: 'pi pi-bookmark',
-    linkLabel: 'Ver trilhas',
-    linkTo: '/dashboard/trilhas',
+    linkLabel: 'Ver jornadas',
+    linkTo: '/dashboard/jornadas',
   },
   {
     label: 'Professores',
@@ -116,12 +116,12 @@ const tipoColorMap: Record<string, string> = {
   purple: '#8B5CF6',
 }
 
-/* ── Trilhas recentes (dados reais) ── */
-const trilhasRecentes = computed(() =>
-  adminTrilhasStore.trilhas.slice(0, 4).map(t => ({
+/* ── Jornadas recentes (dados reais) ── */
+const jornadasRecentes = computed(() =>
+  adminJornadasStore.jornadas.slice(0, 4).map(t => ({
     hash:        t.hash,
     nome:        t.titulo,
-    modulos:     t.totalModulos   ?? 0,
+    missoes:     t.totalMissoes   ?? 0,
     professores: t.totalInscritos ?? 0,
     progresso:   t.progressoMedio ?? 0,
   }))
@@ -160,25 +160,25 @@ const trilhasRecentes = computed(() =>
       </div>
     </div>
 
-    <!-- Two-column section: Trilhas + Noticias -->
+    <!-- Two-column section: Jornadas + Noticias -->
     <div class="dashboard-grid">
-      <!-- Trilhas Recentes -->
+      <!-- Jornadas Recentes -->
       <div class="section-card">
         <div class="section-header">
-          <h2 class="section-title">Trilhas em Andamento</h2>
-          <RouterLink to="/dashboard/trilhas" class="section-link">Ver todas →</RouterLink>
+          <h2 class="section-title">Jornadas em Andamento</h2>
+          <RouterLink to="/dashboard/jornadas" class="section-link">Ver todas →</RouterLink>
         </div>
-        <div class="trilha-list">
-          <div v-for="trilha in trilhasRecentes" :key="trilha.hash" class="trilha-item">
-            <div class="trilha-item__info">
-              <p class="trilha-item__name">{{ trilha.nome }}</p>
-              <p class="trilha-item__meta">{{ trilha.modulos }} módulos · {{ trilha.professores }} professores</p>
+        <div class="jornada-list">
+          <div v-for="jornada in jornadasRecentes" :key="jornada.hash" class="jornada-item">
+            <div class="jornada-item__info">
+              <p class="jornada-item__name">{{ jornada.nome }}</p>
+              <p class="jornada-item__meta">{{ jornada.missoes }} missões · {{ jornada.professores }} professores</p>
             </div>
-            <div class="trilha-item__progress">
+            <div class="jornada-item__progress">
               <div class="progress-bar">
-                <div class="progress-bar__fill" :style="{ width: trilha.progresso + '%' }" />
+                <div class="progress-bar__fill" :style="{ width: jornada.progresso + '%' }" />
               </div>
-              <span class="progress-bar__label">{{ trilha.progresso }}%</span>
+              <span class="progress-bar__label">{{ jornada.progresso }}%</span>
             </div>
           </div>
         </div>
@@ -414,12 +414,12 @@ const trilhasRecentes = computed(() =>
   text-decoration: underline;
 }
 
-/* Trilha list */
-.trilha-list {
+/* Jornada list */
+.jornada-list {
   padding: 4px 0;
 }
 
-.trilha-item {
+.jornada-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -428,20 +428,20 @@ const trilhasRecentes = computed(() =>
   border-bottom: 1px solid #F9FAFB;
 }
 
-.trilha-item:last-child {
+.jornada-item:last-child {
   border-bottom: none;
 }
 
-.trilha-item:hover {
+.jornada-item:hover {
   background: #FAFAFA;
 }
 
-.trilha-item__info {
+.jornada-item__info {
   flex: 1;
   min-width: 0;
 }
 
-.trilha-item__name {
+.jornada-item__name {
   font-size: 14px;
   font-weight: 500;
   color: #111827;
@@ -450,13 +450,13 @@ const trilhasRecentes = computed(() =>
   text-overflow: ellipsis;
 }
 
-.trilha-item__meta {
+.jornada-item__meta {
   font-size: 12px;
   color: #9CA3AF;
   margin-top: 2px;
 }
 
-.trilha-item__progress {
+.jornada-item__progress {
   display: flex;
   align-items: center;
   gap: 10px;

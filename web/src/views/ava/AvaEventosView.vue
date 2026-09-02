@@ -86,7 +86,7 @@ function estaEsgotado(e: { vagas: number | null; inscritos?: number }): boolean 
 
     <!-- Hero -->
     <div class="h-[280px] bg-gradient-to-br from-[#1B1B4B] to-[#014d2c] px-0 py-10 relative overflow-hidden">
-      <!-- Imagem decorativa à direita — mesmo padrão de /ava/trilhas -->
+      <!-- Imagem decorativa à direita — mesmo padrão de /ava/jornadas -->
       <div
         class="absolute right-0 top-0 bottom-0 w-full md:w-1/3 opacity-10 md:opacity-30 mix-blend-multiply pointer-events-none"
         style="background-image: url('/orbi/pattern-orbit.svg'); background-size: cover; background-position: center; -webkit-mask-image: linear-gradient(to right, transparent, black);"

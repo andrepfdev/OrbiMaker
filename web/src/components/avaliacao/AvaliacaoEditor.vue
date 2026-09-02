@@ -25,7 +25,7 @@
     <div class="grid gap-4 md:grid-cols-2">
       <div class="md:col-span-2">
         <label class="mb-1 block text-xs font-medium text-[var(--muted-foreground)]">Título *</label>
-        <InputText v-model="form.titulo" placeholder="Ex: Avaliação do Módulo 1" class="w-full" />
+        <InputText v-model="form.titulo" placeholder="Ex: Avaliação da Missão 1" class="w-full" />
       </div>
       <div class="md:col-span-2">
         <label class="mb-1 block text-xs font-medium text-[var(--muted-foreground)]">Descrição</label>
@@ -44,7 +44,7 @@
         <Select v-model="form.tipo" :options="tiposAvaliacao" optionLabel="label" optionValue="value" class="w-full" />
         <p class="mt-1 text-[11px] text-[var(--muted-foreground)] leading-snug">
           <span v-if="form.tipo === 'quiz'"><i class="pi pi-info-circle mr-1" />Quiz: atividade de fixação, sem peso formal no progresso.</span>
-          <span v-else><i class="pi pi-info-circle mr-1" />Prova: avaliação formal. O aluno precisa atingir a nota mínima para concluir o módulo.</span>
+          <span v-else><i class="pi pi-info-circle mr-1" />Prova: avaliação formal. O aluno precisa atingir a nota mínima para concluir a missão.</span>
         </p>
       </div>
     </div>
@@ -140,7 +140,7 @@ import { safeHtml } from '@/composables/useSafeHtml'
 import { useAvaliacoesStore } from '@/stores/avaliacoes'
 
 const props = defineProps<{
-  moduloId: string
+  missaoId: string
   avaliacaoId?: string
 }>()
 
@@ -321,7 +321,7 @@ async function salvar() {
 
       av = { hash: props.avaliacaoId, ...form.value }
     } else {
-      av = await avaliacoesStore.criar(props.moduloId, {
+      av = await avaliacoesStore.criar(props.missaoId, {
         ...form.value,
         questoes: questoes.value,
       })

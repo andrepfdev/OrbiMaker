@@ -2,22 +2,22 @@
 
 namespace App\Database\Seeds;
 
-use App\Models\TrilhaModel;
+use App\Models\JornadaModel;
 use CodeIgniter\Database\Seeder;
 
 /**
- * Trilhas de Fundamentos (demonstração — não roda em produção).
+ * Jornadas de Fundamentos (demonstração — não roda em produção).
  * NÃO ligadas a nenhuma região de Orbis (`regiao` = NULL): aparecem no
- * catálogo /ava/trilhas e em "Minhas Trilhas", mas não no mapa.
+ * catálogo /ava/jornadas e em "Minhas Jornadas", mas não no mapa.
  *
  *   Fundamentos de Eletrônica   (área Eletrônica, iniciante, 3 missões)
  *   Fundamentos de Programação  (área Computação, iniciante, 3 missões)
  *
- * Mesma anatomia dos seeders da OrbiCity: 1 Módulo = 1 missão; cada missão
+ * Mesma anatomia dos seeders da OrbiCity: 1 missão; cada missão
  * com Descobrir (texto) · Construir (texto) · Assista (vídeo) ·
  * Testar/Compartilhar (texto) + 1 quiz. Progressão linear no front.
  *
- * Idempotente: apaga cada trilha (pelo slug) e sua árvore antes de recriar.
+ * Idempotente: apaga cada jornada (pelo slug) e sua árvore antes de recriar.
  * Uso: php spark db:seed FundamentosSeeder   (ou via DemoOrbiSeeder)
  */
 class FundamentosSeeder extends Seeder
@@ -43,20 +43,20 @@ class FundamentosSeeder extends Seeder
         $etapaId = (int) ($db->table('etapa_ensino')->where('etapa', 'Ensino Fundamental')->get()->getRowArray()['id']
             ?? $db->table('etapa_ensino')->get()->getRowArray()['id']);
 
-        foreach ($this->trilhas() as $t) {
-            $this->limparTrilha($db, $t['slug']);
+        foreach ($this->jornadas() as $t) {
+            $this->limparJornada($db, $t['slug']);
 
             $areaId = (int) ($db->table('area_conhecimento')->where('area', $t['area'])->get()->getRowArray()['id']
                 ?? $db->table('area_conhecimento')->where('area', 'Computação')->get()->getRowArray()['id']
                 ?? $db->table('area_conhecimento')->get()->getRowArray()['id']);
 
-            $trilhaModel = new TrilhaModel();
-            $trilhaModel->insert([
+            $jornadaModel = new JornadaModel();
+            $jornadaModel->insert([
                 'titulo'               => $t['titulo'],
                 'descricao'            => $t['descricao'],
                 'area_conhecimento_id' => $areaId,
                 'etapa_ensino_id'      => $etapaId,
-                'regiao'               => null,   // trilha de fundamentos: sem região
+                'regiao'               => null,   // jornada de fundamentos: sem região
                 'nivel'                => 'iniciante',
                 'criado_por'           => $autorId,
                 'slug'                 => $t['slug'],
@@ -64,16 +64,16 @@ class FundamentosSeeder extends Seeder
                 'publicada'            => 1,
                 'restrita'             => 0,
                 'duracao'              => $t['duracao'],
-                'capa_url'             => null,
+                'capa_url'             => $t['capa_url'] ?? null,
             ]);
-            $trilhaId = (int) $trilhaModel->getInsertID();
+            $jornadaId = (int) $jornadaModel->getInsertID();
 
             foreach ($t['missoes'] as $ordem => $missao) {
-                $moduloId = $this->inserirModulo($db, $trilhaId, $ordem + 1, $missao);
+                $missaoId = $this->inserirMissao($db, $jornadaId, $ordem + 1, $missao);
                 foreach ($missao['aulas'] as $ordemAula => $aula) {
-                    $this->inserirMaterial($db, $moduloId, $ordemAula + 1, $aula);
+                    $this->inserirMaterial($db, $missaoId, $ordemAula + 1, $aula);
                 }
-                $this->inserirQuiz($db, $moduloId, $missao['quiz']);
+                $this->inserirQuiz($db, $missaoId, $missao['quiz']);
             }
 
             echo "FundamentosSeeder: '{$t['titulo']}' — " . count($t['missoes']) . " missões (sem região).\n";
@@ -81,20 +81,20 @@ class FundamentosSeeder extends Seeder
     }
 
     // ─────────────────────────────────────────────────────────────────
-    //  Infra (espelha o OrbiTrilhasExtraSeeder)
+    //  Infra (espelha o OrbiJornadasExtraSeeder)
     // ─────────────────────────────────────────────────────────────────
 
-    private function limparTrilha($db, string $slug): void
+    private function limparJornada($db, string $slug): void
     {
-        $trilha = $db->table('trilhas')->where('slug', $slug)->get()->getRowArray();
-        if (!$trilha) {
+        $jornada = $db->table('jornadas')->where('slug', $slug)->get()->getRowArray();
+        if (!$jornada) {
             return;
         }
-        $trilhaId  = (int) $trilha['id'];
-        $moduloIds = array_column($db->table('modulos')->select('id')->where('trilha_id', $trilhaId)->get()->getResultArray(), 'id');
+        $jornadaId  = (int) $jornada['id'];
+        $missaoIds = array_column($db->table('missoes')->select('id')->where('jornada_id', $jornadaId)->get()->getResultArray(), 'id');
 
-        if ($moduloIds) {
-            $avalIds = array_column($db->table('avaliacoes')->select('id')->whereIn('modulo_id', $moduloIds)->get()->getResultArray(), 'id');
+        if ($missaoIds) {
+            $avalIds = array_column($db->table('avaliacoes')->select('id')->whereIn('missao_id', $missaoIds)->get()->getResultArray(), 'id');
             if ($avalIds) {
                 $questaoIds = array_column($db->table('questoes')->select('id')->whereIn('avaliacao_id', $avalIds)->get()->getResultArray(), 'id');
                 if ($questaoIds) {
@@ -103,17 +103,17 @@ class FundamentosSeeder extends Seeder
                 }
                 $db->table('avaliacoes')->whereIn('id', $avalIds)->delete();
             }
-            $db->table('materiais')->whereIn('modulo_id', $moduloIds)->delete();
-            $db->table('modulos')->whereIn('id', $moduloIds)->delete();
+            $db->table('materiais')->whereIn('missao_id', $missaoIds)->delete();
+            $db->table('missoes')->whereIn('id', $missaoIds)->delete();
         }
-        $db->table('inscricoes')->where('trilha_id', $trilhaId)->delete();
-        $db->table('trilhas')->where('id', $trilhaId)->delete();
+        $db->table('inscricoes')->where('jornada_id', $jornadaId)->delete();
+        $db->table('jornadas')->where('id', $jornadaId)->delete();
     }
 
-    private function inserirModulo($db, int $trilhaId, int $ordem, array $m): int
+    private function inserirMissao($db, int $jornadaId, int $ordem, array $m): int
     {
-        $db->table('modulos')->insert([
-            'trilha_id'      => $trilhaId,
+        $db->table('missoes')->insert([
+            'jornada_id'      => $jornadaId,
             'titulo'         => $m['titulo'],
             'descricao'      => $m['descricao'],
             'objetivo'       => $m['objetivo'],
@@ -128,11 +128,11 @@ class FundamentosSeeder extends Seeder
         return (int) $db->insertID();
     }
 
-    private function inserirMaterial($db, int $moduloId, int $ordem, array $a): void
+    private function inserirMaterial($db, int $missaoId, int $ordem, array $a): void
     {
         $tipo = $a['tipo'] ?? 'texto';
         $db->table('materiais')->insert([
-            'modulo_id'      => $moduloId,
+            'missao_id'      => $missaoId,
             'titulo'         => $a['titulo'],
             'descricao'      => $a['descricao'] ?? null,
             'tipo'           => $tipo,
@@ -146,10 +146,10 @@ class FundamentosSeeder extends Seeder
         ]);
     }
 
-    private function inserirQuiz($db, int $moduloId, array $quiz): void
+    private function inserirQuiz($db, int $missaoId, array $quiz): void
     {
         $db->table('avaliacoes')->insert([
-            'modulo_id'      => $moduloId,
+            'missao_id'      => $missaoId,
             'titulo'         => $quiz['titulo'],
             'descricao'      => $quiz['descricao'] ?? null,
             'nota_minima'    => 7.00,
@@ -207,7 +207,7 @@ class FundamentosSeeder extends Seeder
     //  Catálogo
     // ─────────────────────────────────────────────────────────────────
 
-    private function trilhas(): array
+    private function jornadas(): array
     {
         return [
             [
@@ -216,6 +216,7 @@ class FundamentosSeeder extends Seeder
                 'area'       => 'Eletrônica',
                 'area_color' => 'amber',
                 'duracao'    => '4h',
+                'capa_url'   => 'capa-fundamentos-eletronica.webp',
                 'descricao'  => 'Antes de programar um robô é preciso entender o que faz a eletricidade correr. '
                     . 'Três missões de bancada — montar um circuito que acende, dominar o resistor e a Lei de Ohm, '
                     . 'e medir tudo com o multímetro — no ritmo do Método Orbi Maker.',
@@ -227,6 +228,7 @@ class FundamentosSeeder extends Seeder
                 'area'       => 'Computação',
                 'area_color' => 'blue',
                 'duracao'    => '4h',
+                'capa_url'   => 'capa-fundamentos-programacao.webp',
                 'descricao'  => 'Programar é escrever uma sequência de instruções que a máquina executa exatamente. '
                     . 'Três missões — o algoritmo como sequência, guardar valores e decidir, e repetir sem copiar e colar — '
                     . 'com código de verdade rodando numa placa.',

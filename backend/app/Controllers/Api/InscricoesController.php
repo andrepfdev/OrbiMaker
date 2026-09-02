@@ -8,10 +8,10 @@ use CodeIgniter\HTTP\ResponseInterface;
 class InscricoesController extends BaseController
 {
     /**
-     * POST /api/trilhas/:id/ingressar
-     * Protegido — cria inscrição do usuário na trilha (idempotente).
+     * POST /api/jornadas/:id/ingressar
+     * Protegido — cria inscrição do usuário na jornada (idempotente).
      */
-    public function ingressar(string $trilhaHash): ResponseInterface
+    public function ingressar(string $jornadaHash): ResponseInterface
     {
         $db     = \Config\Database::connect();
         $userId = $this->getAuthUserId();
@@ -20,16 +20,16 @@ class InscricoesController extends BaseController
             return $this->response->setStatusCode(401)->setJSON(['error' => 'Não autenticado.']);
         }
 
-        $trilha = $db->table('trilhas')->where('hash', $trilhaHash)->get()->getRowArray();
-        if (!$trilha) {
-            return $this->response->setStatusCode(404)->setJSON(['error' => 'Trilha não encontrada.']);
+        $jornada = $db->table('jornadas')->where('hash', $jornadaHash)->get()->getRowArray();
+        if (!$jornada) {
+            return $this->response->setStatusCode(404)->setJSON(['error' => 'Jornada não encontrada.']);
         }
-        $trilhaId = (int) $trilha['id'];
+        $jornadaId = (int) $jornada['id'];
 
         // Verifica se já existe inscrição ativa
         $inscricao = $db->table('inscricoes')
             ->where('usuario_id', $userId)
-            ->where('trilha_id', $trilhaId)
+            ->where('jornada_id', $jornadaId)
             ->where('deleted_at IS NULL', null, false)
             ->get()
             ->getRowArray();
@@ -44,7 +44,7 @@ class InscricoesController extends BaseController
         $inscricaoModel = new \App\Models\InscricaoModel();
         $novaId        = $inscricaoModel->insert([
             'usuario_id'           => $userId,
-            'trilha_id'            => $trilhaId,
+            'jornada_id'            => $jornadaId,
             'percentual_conclusao' => 0,
             'data_inscricao'       => $agora,
             'ultimo_acesso'        => $agora,
@@ -57,10 +57,10 @@ class InscricoesController extends BaseController
     }
 
     /**
-     * POST /api/modulos/:id/concluir
-     * Protegido — registra módulo como concluído e atualiza percentual na inscrição.
+     * POST /api/missoes/:id/concluir
+     * Protegido — registra missão como concluído e atualiza percentual na inscrição.
      */
-    public function concluirModulo(string $moduloHash): ResponseInterface
+    public function concluirMissao(string $missaoHash): ResponseInterface
     {
         $db     = \Config\Database::connect();
         $userId = $this->getAuthUserId();
@@ -69,25 +69,25 @@ class InscricoesController extends BaseController
             return $this->response->setStatusCode(401)->setJSON(['error' => 'Não autenticado.']);
         }
 
-        // Busca o trilha_id do módulo
-        $modulo = $db->table('modulos')
-            ->select('id, trilha_id, xp')
-            ->where('hash', $moduloHash)
+        // Busca o jornada_id da missão
+        $missao = $db->table('missoes')
+            ->select('id, jornada_id, xp')
+            ->where('hash', $missaoHash)
             ->where('deleted_at IS NULL', null, false)
             ->get()
             ->getRowArray();
 
-        if (!$modulo) {
-            return $this->response->setStatusCode(404)->setJSON(['error' => 'Módulo não encontrado.']);
+        if (!$missao) {
+            return $this->response->setStatusCode(404)->setJSON(['error' => 'Missão não encontrada.']);
         }
 
-        $trilhaId = (int) $modulo['trilha_id'];
+        $jornadaId = (int) $missao['jornada_id'];
 
         // Busca ou cria inscrição
         $agora     = date('Y-m-d H:i:s');
         $inscricao = $db->table('inscricoes')
             ->where('usuario_id', $userId)
-            ->where('trilha_id', $trilhaId)
+            ->where('jornada_id', $jornadaId)
             ->where('deleted_at IS NULL', null, false)
             ->get()
             ->getRowArray();
@@ -96,7 +96,7 @@ class InscricoesController extends BaseController
             $inscricaoModel = new \App\Models\InscricaoModel();
             $inscricaoId    = (int) $inscricaoModel->insert([
                 'usuario_id'           => $userId,
-                'trilha_id'            => $trilhaId,
+                'jornada_id'            => $jornadaId,
                 'percentual_conclusao' => 0,
                 'data_inscricao'       => $agora,
                 'ultimo_acesso'        => $agora,
@@ -105,15 +105,15 @@ class InscricoesController extends BaseController
             $inscricaoId = (int) $inscricao['id'];
         }
 
-        // Upsert em progresso_modulos
-        $pm = $db->table('progresso_modulos')
+        // Upsert em progresso_missoes
+        $pm = $db->table('progresso_missoes')
             ->where('inscricao_id', $inscricaoId)
-            ->where('modulo_id', $modulo['id'])
+            ->where('missao_id', $missao['id'])
             ->get()
             ->getRowArray();
 
         if ($pm) {
-            $db->table('progresso_modulos')
+            $db->table('progresso_missoes')
                 ->where('id', $pm['id'])
                 ->update([
                     'concluido'      => 1,
@@ -122,31 +122,31 @@ class InscricoesController extends BaseController
                 ]);
             $xpGanho = 0;
         } else {
-            $db->table('progresso_modulos')->insert([
+            $db->table('progresso_missoes')->insert([
                 'inscricao_id'   => $inscricaoId,
-                'modulo_id'      => $modulo['id'],
+                'missao_id'      => $missao['id'],
                 'concluido'      => 1,
                 'data_conclusao' => $agora,
                 'created_at'     => $agora,
                 'updated_at'     => $agora,
             ]);
-            $xpGanho = (int) ($modulo['xp'] ?? 3); // XP da missão (configurável), só na 1ª vez
+            $xpGanho = (int) ($missao['xp'] ?? 3); // XP da missão (configurável), só na 1ª vez
         }
 
         $xpTotal = (new \App\Models\UserModel())->addXp($userId, $xpGanho);
 
         // Recalcula percentual de conclusão
-        $totalModulos = $db->table('modulos')
-            ->where('trilha_id', $trilhaId)
+        $totalMissoes = $db->table('missoes')
+            ->where('jornada_id', $jornadaId)
             ->where('deleted_at IS NULL', null, false)
             ->countAllResults();
 
-        $concluidos = $db->table('progresso_modulos')
+        $concluidos = $db->table('progresso_missoes')
             ->where('inscricao_id', $inscricaoId)
             ->where('concluido', 1)
             ->countAllResults();
 
-        $percentual = $totalModulos > 0 ? (int) round(($concluidos / $totalModulos) * 100) : 0;
+        $percentual = $totalMissoes > 0 ? (int) round(($concluidos / $totalMissoes) * 100) : 0;
 
         $db->table('inscricoes')->where('id', $inscricaoId)->update([
             'percentual_conclusao' => $percentual,
@@ -156,19 +156,19 @@ class InscricoesController extends BaseController
 
         return $this->response->setJSON([
             'percentual_conclusao' => $percentual,
-            'modulos_concluidos'   => $concluidos,
-            'total_modulos'        => $totalModulos,
+            'missoes_concluidos'   => $concluidos,
+            'total_missoes'        => $totalMissoes,
             'xp_ganho'             => $xpGanho,
             'xp_total'             => $xpTotal,
         ]);
     }
 
     /**
-     * GET /api/trilhas/:hash/relatorio-progresso
+     * GET /api/jornadas/:hash/relatorio-progresso
      * Protegido — retorna progresso de todos os inscritos (admin/formador).
-     * Formador só pode ver relatório de trilhas que criou.
+     * Formador só pode ver relatório de jornadas que criou.
      */
-    public function relatorioProgresso(string $trilhaHash): ResponseInterface
+    public function relatorioProgresso(string $jornadaHash): ResponseInterface
     {
         $userId = $this->getAuthUserId();
         if (!$userId) {
@@ -182,25 +182,25 @@ class InscricoesController extends BaseController
 
         $db = \Config\Database::connect();
 
-        $trilha = $db->table('trilhas')
-            ->where('hash', $trilhaHash)
+        $jornada = $db->table('jornadas')
+            ->where('hash', $jornadaHash)
             ->get()->getRowArray();
 
-        if (!$trilha) {
-            return $this->response->setStatusCode(404)->setJSON(['error' => 'Trilha não encontrada.']);
+        if (!$jornada) {
+            return $this->response->setStatusCode(404)->setJSON(['error' => 'Jornada não encontrada.']);
         }
 
-        if ($role === 'formador' && (int) $trilha['criado_por'] !== $userId) {
+        if ($role === 'formador' && (int) $jornada['criado_por'] !== $userId) {
             return $this->response->setStatusCode(403)->setJSON(['error' => 'Acesso negado.']);
         }
 
         $totalAulas = (int) $db->query(
             'SELECT COUNT(materiais.id) AS total
              FROM materiais
-             JOIN modulos ON modulos.id = materiais.modulo_id
-             WHERE modulos.trilha_id = ?
-               AND modulos.deleted_at IS NULL',
-            [$trilha['id']]
+             JOIN missoes ON missoes.id = materiais.missao_id
+             WHERE missoes.jornada_id = ?
+               AND missoes.deleted_at IS NULL',
+            [$jornada['id']]
         )->getRow()->total;
 
         $rows = $db->query(
@@ -215,12 +215,12 @@ class InscricoesController extends BaseController
              JOIN users            ON users.id = inscricoes.usuario_id
              LEFT JOIN escolas     ON escolas.id = users.school_id
              LEFT JOIN progresso_aulas ON progresso_aulas.inscricao_id = inscricoes.id
-             WHERE inscricoes.trilha_id = ?
+             WHERE inscricoes.jornada_id = ?
                AND inscricoes.deleted_at IS NULL
              GROUP BY inscricoes.id, users.hash, users.name, escolas.nome,
                       inscricoes.percentual_conclusao, inscricoes.ultimo_acesso
              ORDER BY inscricoes.percentual_conclusao DESC",
-            [$trilha['id']]
+            [$jornada['id']]
         )->getResultArray();
 
         $resultado = \array_map(fn($r) => [
@@ -249,10 +249,10 @@ class InscricoesController extends BaseController
             return $this->response->setStatusCode(401)->setJSON(['error' => 'Não autenticado.']);
         }
 
-        // Busca trilha_id a partir da aula (materiais → modulos → trilha)
+        // Busca jornada_id a partir da aula (materiais → missoes → jornada)
         $aula = $db->table('materiais m')
-            ->select('m.id, mo.trilha_id')
-            ->join('modulos mo', 'mo.id = m.modulo_id')
+            ->select('m.id, mo.jornada_id')
+            ->join('missoes mo', 'mo.id = m.missao_id')
             ->where('m.hash', $aulaHash)
             ->where('mo.deleted_at IS NULL', null, false)
             ->get()
@@ -262,13 +262,13 @@ class InscricoesController extends BaseController
             return $this->response->setStatusCode(404)->setJSON(['error' => 'Aula não encontrada.']);
         }
 
-        $trilhaId = (int) $aula['trilha_id'];
+        $jornadaId = (int) $aula['jornada_id'];
 
         // Busca ou cria inscrição
         $agora     = date('Y-m-d H:i:s');
         $inscricao = $db->table('inscricoes')
             ->where('usuario_id', $userId)
-            ->where('trilha_id', $trilhaId)
+            ->where('jornada_id', $jornadaId)
             ->where('deleted_at IS NULL', null, false)
             ->get()
             ->getRowArray();
@@ -277,7 +277,7 @@ class InscricoesController extends BaseController
             $inscricaoModel = new \App\Models\InscricaoModel();
             $inscricaoId    = (int) $inscricaoModel->insert([
                 'usuario_id'           => $userId,
-                'trilha_id'            => $trilhaId,
+                'jornada_id'            => $jornadaId,
                 'percentual_conclusao' => 0,
                 'data_inscricao'       => $agora,
                 'ultimo_acesso'        => $agora,
@@ -316,19 +316,19 @@ class InscricoesController extends BaseController
 
         $xpTotal = (new \App\Models\UserModel())->addXp($userId, $xpGanho);
 
-        // Recalcula percentual baseado em aulas (não módulos) e persiste
+        // Recalcula percentual baseado em aulas (não missões) e persiste
         $totalAulas = $db->table('materiais m')
-            ->join('modulos mo', 'mo.id = m.modulo_id')
-            ->where('mo.trilha_id', $trilhaId)
+            ->join('missoes mo', 'mo.id = m.missao_id')
+            ->where('mo.jornada_id', $jornadaId)
             ->where('mo.deleted_at IS NULL', null, false)
             ->countAllResults();
 
         $aulasConcluidasCount = $db->table('progresso_aulas pa')
             ->join('materiais m', 'm.id = pa.aula_id')
-            ->join('modulos mo', 'mo.id = m.modulo_id')
+            ->join('missoes mo', 'mo.id = m.missao_id')
             ->where('pa.inscricao_id', $inscricaoId)
             ->where('pa.concluida', 1)
-            ->where('mo.trilha_id', $trilhaId)
+            ->where('mo.jornada_id', $jornadaId)
             ->countAllResults();
 
         $percentual = $totalAulas > 0 ? (int) round(($aulasConcluidasCount / $totalAulas) * 100) : 0;

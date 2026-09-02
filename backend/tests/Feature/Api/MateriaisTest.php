@@ -12,7 +12,7 @@ class MateriaisTest extends ApiTestCase
 
     public function testCriaMaterialComSucesso(): void
     {
-        $response = $this->withHeaders($this->withAuth())->post('api/modulos/modulo_hash_1/materiais', [
+        $response = $this->withHeaders($this->withAuth())->post('api/missoes/missao_hash_1/materiais', [
             'titulo' => 'Nova Aula de Teste',
             'tipo'   => 'video',
             'url'    => 'https://www.youtube.com/watch?v=test123',
@@ -28,16 +28,16 @@ class MateriaisTest extends ApiTestCase
 
     public function testCriaMaterialSemAutenticacaoRetorna401(): void
     {
-        $response = $this->post('api/modulos/modulo_hash_1/materiais', [
+        $response = $this->post('api/missoes/missao_hash_1/materiais', [
             'titulo' => 'Sem auth',
             'tipo'   => 'video',
         ]);
         $response->assertStatus(401);
     }
 
-    public function testCriaMaterialEmModuloInexistenteRetorna404(): void
+    public function testCriaMaterialEmMissaoInexistenteRetorna404(): void
     {
-        $response = $this->withHeaders($this->withAuth())->post('api/modulos/hash_inexistente/materiais', [
+        $response = $this->withHeaders($this->withAuth())->post('api/missoes/hash_inexistente/materiais', [
             'titulo' => 'Material órfão',
             'tipo'   => 'video',
         ]);
@@ -46,7 +46,7 @@ class MateriaisTest extends ApiTestCase
 
     public function testCriaMaterialSemTituloRetorna422(): void
     {
-        $response = $this->withHeaders($this->withAuth())->post('api/modulos/modulo_hash_1/materiais', [
+        $response = $this->withHeaders($this->withAuth())->post('api/missoes/missao_hash_1/materiais', [
             'tipo' => 'video',
             'url'  => 'https://www.youtube.com/watch?v=test',
         ]);
@@ -57,7 +57,7 @@ class MateriaisTest extends ApiTestCase
 
     public function testCriaMaterialSemTipoRetorna422(): void
     {
-        $response = $this->withHeaders($this->withAuth())->post('api/modulos/modulo_hash_1/materiais', [
+        $response = $this->withHeaders($this->withAuth())->post('api/missoes/missao_hash_1/materiais', [
             'titulo' => 'Material sem tipo',
         ]);
         $response->assertStatus(422);
@@ -67,14 +67,14 @@ class MateriaisTest extends ApiTestCase
 
     public function testCriaMaterialCalculaOrdemAutomaticamente(): void
     {
-        $response = $this->withHeaders($this->withAuth())->post('api/modulos/modulo_hash_1/materiais', [
+        $response = $this->withHeaders($this->withAuth())->post('api/missoes/missao_hash_1/materiais', [
             'titulo' => 'Segunda Aula',
             'tipo'   => 'arquivo',
         ]);
 
         $response->assertStatus(201);
         $data = $this->jsonDecode($response);
-        // TestSeeder já tem 1 material no módulo, então o próximo deve ser 2
+        // TestSeeder já tem 1 material no missão, então o próximo deve ser 2
         $this->assertSame(2, $data['ordem_exibicao']);
     }
 

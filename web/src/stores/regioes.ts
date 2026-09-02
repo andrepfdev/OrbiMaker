@@ -2,26 +2,26 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { api } from '@/services/api'
 
-export interface TrilhaRegiao {
+export interface JornadaRegiao {
   hash: string
   titulo: string
   nivel: string | null
   duracao: string
-  totalModulos: number
+  totalMissoes: number
   totalAulas: number
   progresso: number
-  xpTrilha: number
+  xpJornada: number
 }
 
 export interface ResumoRegiao {
   slug: string
-  totalTrilhas: number
+  totalJornadas: number
   totalMissoes: number
   xpDisponivel: number
   missoesConcluidas: number
   xpConquistadoRegiao: number
   percentual: number
-  trilhas: TrilhaRegiao[]
+  jornadas: JornadaRegiao[]
 }
 
 export const useRegioesStore = defineStore('regioes', () => {

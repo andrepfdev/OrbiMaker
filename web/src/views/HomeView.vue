@@ -4,7 +4,7 @@ import { RouterLink, useRouter } from 'vue-router';
 import AccessibilityBar from '@/components/AccessibilityBar.vue';
 import { api } from '@/services/api';
 import { useAuthStore } from '@/stores/auth';
-import { useTrilhasStore } from '@/stores/trilhas';
+import { useJornadasStore } from '@/stores/jornadas';
 import { useEventosStore } from '@/stores/eventos';
 import { useNoticiasStore, tipoNoticiaColor, formatarDataNoticia } from '@/stores/noticias';
 import UserMenu from '@/components/UserMenu.vue';
@@ -12,21 +12,21 @@ import FeedbackModal from '@/components/FeedbackModal.vue';
 
 const router = useRouter();
 const auth = useAuthStore();
-const trilhasStore = useTrilhasStore();
+const jornadasStore = useJornadasStore();
 const eventosStore = useEventosStore();
 const noticiasStore = useNoticiasStore();
 
-const trilhas = computed(() => trilhasStore.trilhasHome);
+const jornadas = computed(() => jornadasStore.jornadasHome);
 
 const feedbackAberto = ref(false);
 
-// Stats — trilhas/módulos do store, professores da API
+// Stats — jornadas/missões do store, professores da API
 const totalProfessores = ref<number | null>(null);
 
 const stats = computed(() => [
-  { value: String(trilhasStore.trilhasPublicadas.length || '—'), label: 'Trilhas ativas' },
+  { value: String(jornadasStore.jornadasPublicadas.length || '—'), label: 'Jornadas ativas' },
   { value: totalProfessores.value !== null ? String(totalProfessores.value) : '—', label: 'Professores' },
-  { value: String(trilhasStore.trilhasPublicadas.reduce((s, t) => s + (t.totalModulos ?? 0), 0) || '—'), label: 'Módulos' },
+  { value: String(jornadasStore.jornadasPublicadas.reduce((s, t) => s + (t.totalMissoes ?? 0), 0) || '—'), label: 'Missões' },
 ]);
 
 // Notícias da API (4 mais recentes)
@@ -37,7 +37,7 @@ interface FormadorPublico {
   hash: string
   nome: string
   avatar: string | null
-  totalTrilhas: number
+  totalJornadas: number
   areas: string[]
 }
 
@@ -75,9 +75,9 @@ let blurTimer: ReturnType<typeof setTimeout> | null = null;
 
 const resultadosBusca = computed(() => {
   const termo = termoBusca.value.toLowerCase().trim();
-  if (termo.length < 2) return { trilhas: [], eventos: [], noticias: [] };
+  if (termo.length < 2) return { jornadas: [], eventos: [], noticias: [] };
 
-  const trilhasR = trilhasStore.trilhasPublicadas
+  const jornadasR = jornadasStore.jornadasPublicadas
     .filter(t =>
       t.titulo.toLowerCase().includes(termo) ||
       t.area.toLowerCase().includes(termo) ||
@@ -96,11 +96,11 @@ const resultadosBusca = computed(() => {
       (n.descricao ?? '').toLowerCase().includes(termo)
     ).slice(0, 2);
 
-  return { trilhas: trilhasR, eventos: eventosR, noticias: noticiasR };
+  return { jornadas: jornadasR, eventos: eventosR, noticias: noticiasR };
 });
 
 const temResultados = computed(() =>
-  resultadosBusca.value.trilhas.length > 0 ||
+  resultadosBusca.value.jornadas.length > 0 ||
   resultadosBusca.value.eventos.length > 0 ||
   resultadosBusca.value.noticias.length > 0
 );
@@ -226,30 +226,30 @@ const corModalidadeStripe: Record<string, string> = {
 
 let searchTimer: ReturnType<typeof setTimeout> | null = null;
 
-function buscarTrilhasHome() {
+function buscarJornadasHome() {
   const etapa = etapaSelecionada.value !== 'Todas as etapas' ? etapaSelecionada.value : undefined;
   const termo = termoBusca.value.trim() || undefined;
-  trilhasStore.carregarTrilhasHome({ per_page: 6, etapa, termo });
+  jornadasStore.carregarJornadasHome({ per_page: 6, etapa, termo });
 }
 
-watch(etapaSelecionada, () => buscarTrilhasHome());
+watch(etapaSelecionada, () => buscarJornadasHome());
 
 watch(termoBusca, () => {
   if (searchTimer) clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => buscarTrilhasHome(), 400);
+  searchTimer = setTimeout(() => buscarJornadasHome(), 400);
 });
 
 onMounted(async () => {
   await Promise.all([
     carregarBanners(),
-    trilhasStore.carregarTrilhasHome({ per_page: 6 }),
+    jornadasStore.carregarJornadasHome({ per_page: 6 }),
     carregarFormadores(),
     eventosStore.carregarEventos({ periodo: 'proximos', per_page: '4' }),
     noticiasStore.carregarNoticias({ per_page: '4' }),
     api.get<{ professores: number }>('/stats').then((r) => { totalProfessores.value = r.professores }).catch(() => { }),
   ]);
   // Carrega lista completa em background para stats e busca inteligente
-  trilhasStore.carregarTrilhas();
+  jornadasStore.carregarJornadas();
   heroTimer = setInterval(() => {
     if (!heroPausado.value) { avancarHero(); }
   }, 5000);
@@ -281,9 +281,9 @@ const menuAberto = ref(false);
 
         <!-- Nav desktop -->
         <nav class="hidden md:flex gap-0.5" role="navigation" aria-label="Menu principal">
-          <RouterLink to="/trilhas"
+          <RouterLink to="/jornadas"
             class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">
-            Trilhas</RouterLink>
+            Jornadas</RouterLink>
           <RouterLink to="/eventos"
             class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">
             Eventos</RouterLink>
@@ -329,9 +329,9 @@ const menuAberto = ref(false);
 
       <!-- Menu mobile expandido -->
       <div v-if="menuAberto" class="md:hidden bg-[#1A1B1E] border-t border-white/8 px-6 py-4 flex flex-col gap-1">
-        <RouterLink to="/trilhas"
+        <RouterLink to="/jornadas"
           class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white transition-colors"
-          @click="menuAberto = false">Trilhas</RouterLink>
+          @click="menuAberto = false">Jornadas</RouterLink>
         <RouterLink to="/eventos"
           class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white transition-colors"
           @click="menuAberto = false">Eventos</RouterLink>
@@ -479,14 +479,14 @@ const menuAberto = ref(false);
               v-if="mostrarDropdown"
               class="absolute top-full left-0 mt-1.5 w-full min-w-[360px] bg-white border border-[#E3E6E8] rounded-xl shadow-2xl z-50 overflow-hidden"
             >
-              <!-- Trilhas -->
-              <div v-if="resultadosBusca.trilhas.length > 0">
-                <p class="text-[10px] font-bold uppercase tracking-widest text-[#9199A1] px-4 pt-3 pb-1.5 m-0">Trilhas</p>
+              <!-- Jornadas -->
+              <div v-if="resultadosBusca.jornadas.length > 0">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-[#9199A1] px-4 pt-3 pb-1.5 m-0">Jornadas</p>
                 <button
-                  v-for="t in resultadosBusca.trilhas" :key="t.hash"
+                  v-for="t in resultadosBusca.jornadas" :key="t.hash"
                   class="flex items-center gap-3 w-full px-4 py-2.5 text-left bg-transparent border-none cursor-pointer hover:bg-[#F8F9F9] transition-colors"
                   @mousedown.prevent
-                  @click="irPara(`/ava/trilhas/${t.hash}`)"
+                  @click="irPara(`/ava/jornadas/${t.hash}`)"
                 >
                   <div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 text-[13px] shrink-0">
                     <i class="pi pi-bookmark" />
@@ -500,7 +500,7 @@ const menuAberto = ref(false);
               </div>
 
               <!-- Eventos -->
-              <div v-if="resultadosBusca.eventos.length > 0" :class="resultadosBusca.trilhas.length ? 'border-t border-[#F0F2F3]' : ''">
+              <div v-if="resultadosBusca.eventos.length > 0" :class="resultadosBusca.jornadas.length ? 'border-t border-[#F0F2F3]' : ''">
                 <p class="text-[10px] font-bold uppercase tracking-widest text-[#9199A1] px-4 pt-3 pb-1.5 m-0">Eventos</p>
                 <button
                   v-for="e in resultadosBusca.eventos" :key="e.hash"
@@ -520,7 +520,7 @@ const menuAberto = ref(false);
               </div>
 
               <!-- Notícias -->
-              <div v-if="resultadosBusca.noticias.length > 0" :class="(resultadosBusca.trilhas.length || resultadosBusca.eventos.length) ? 'border-t border-[#F0F2F3]' : ''">
+              <div v-if="resultadosBusca.noticias.length > 0" :class="(resultadosBusca.jornadas.length || resultadosBusca.eventos.length) ? 'border-t border-[#F0F2F3]' : ''">
                 <p class="text-[10px] font-bold uppercase tracking-widest text-[#9199A1] px-4 pt-3 pb-1.5 m-0">Notícias</p>
                 <button
                   v-for="n in resultadosBusca.noticias" :key="n.hash"
@@ -550,9 +550,9 @@ const menuAberto = ref(false);
                 <button
                   class="flex items-center gap-1.5 text-[12px] text-[#6A42C2] bg-transparent border-none cursor-pointer hover:opacity-75 transition-opacity"
                   @mousedown.prevent
-                  @click="irPara('/ava/trilhas')"
+                  @click="irPara('/ava/jornadas')"
                 >
-                  <i class="pi pi-bookmark text-[11px]" /> Todas as trilhas
+                  <i class="pi pi-bookmark text-[11px]" /> Todas as jornadas
                 </button>
                 <button
                   class="flex items-center gap-1.5 text-[12px] text-[#6A737C] bg-transparent border-none cursor-pointer hover:opacity-75 transition-opacity"
@@ -587,21 +587,21 @@ const menuAberto = ref(false);
     <!-- CONTEÚDO PRINCIPAL -->
     <main id="conteudo" class="max-w-7xl mx-auto px-6 py-10 md:py-14">
 
-      <!-- TRILHAS DE APRENDIZAGEM -->
-      <section id="trilhas" aria-labelledby="sec-trilhas" class="mb-14">
+      <!-- JORNADAS DE APRENDIZAGEM -->
+      <section id="jornadas" aria-labelledby="sec-jornadas" class="mb-14">
         <div class="flex items-end justify-between gap-4 flex-wrap mb-7">
           <div>
-            <h2 id="sec-trilhas" class="font-[Fraunces,serif] font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
-              Trilhas de Aprendizagem
+            <h2 id="sec-jornadas" class="font-[Fraunces,serif] font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
+              Jornadas de Aprendizagem
             </h2>
             <p class="text-[#6A737C] text-sm mt-1">Percursos formativos organizados por área do conhecimento</p>
           </div>
-          <RouterLink to="/trilhas" class="text-[#6A42C2] text-sm font-medium whitespace-nowrap hover:underline">Ver
+          <RouterLink to="/jornadas" class="text-[#6A42C2] text-sm font-medium whitespace-nowrap hover:underline">Ver
             todas →</RouterLink>
         </div>
 
-        <div v-if="trilhas.length === 0" class="flex flex-col items-center justify-center py-12 gap-3 text-center">
-          <p class="text-[15px] text-[#6A737C]">Nenhuma trilha encontrada para "<strong>{{ etapaSelecionada !== 'Todas as etapas' ? etapaSelecionada : termoBusca }}</strong>".</p>
+        <div v-if="jornadas.length === 0" class="flex flex-col items-center justify-center py-12 gap-3 text-center">
+          <p class="text-[15px] text-[#6A737C]">Nenhuma jornada encontrada para "<strong>{{ etapaSelecionada !== 'Todas as etapas' ? etapaSelecionada : termoBusca }}</strong>".</p>
           <button
             class="text-[13px] text-[#6A42C2] bg-transparent border-none cursor-pointer hover:underline"
             @click="etapaSelecionada = 'Todas as etapas'; termoBusca = ''"
@@ -609,13 +609,13 @@ const menuAberto = ref(false);
         </div>
 
         <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" role="list">
-          <RouterLink v-for="trilha in trilhas" :key="trilha.hash" :to="`/ava/trilhas/${trilha.hash}`"
+          <RouterLink v-for="jornada in jornadas" :key="jornada.hash" :to="`/ava/jornadas/${jornada.hash}`"
             class="bg-white rounded-lg border border-[#E3E6E8] overflow-hidden hover:border-[#BABFC4] hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer block no-underline"
-            role="listitem" :aria-label="trilha.titulo">
-            <!-- Capa da trilha -->
+            role="listitem" :aria-label="jornada.titulo">
+            <!-- Capa da jornada -->
             <div class="h-32 w-full flex items-center justify-center bg-gradient-to-br relative overflow-hidden"
-              :class="areaClass(trilha.areaColor, 'cover')" aria-hidden="true">
-              <img v-if="trilha.capa" :src="trilha.capa" loading="lazy" decoding="async"
+              :class="areaClass(jornada.areaColor, 'cover')" aria-hidden="true">
+              <img v-if="jornada.capa" :src="jornada.capa" loading="lazy" decoding="async"
                 class="absolute inset-0 w-full h-full object-cover" alt="" />
               <svg v-else class="w-12 h-12 opacity-20 text-[#3C3F41]" fill="none" stroke="currentColor" stroke-width="1"
                 viewBox="0 0 24 24">
@@ -624,34 +624,34 @@ const menuAberto = ref(false);
               </svg>
               <span
                 class="absolute bottom-2 left-2 flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full"
-                :class="trilha.restrita
+                :class="jornada.restrita
                   ? 'bg-amber-50 text-amber-700 border border-amber-200'
                   : 'bg-emerald-50 text-emerald-700 border border-emerald-200'">
-                <i :class="trilha.restrita ? 'pi pi-lock' : 'pi pi-lock-open'" class="text-[10px]" />
-                {{ trilha.restrita ? 'Restrito' : 'Livre' }}
+                <i :class="jornada.restrita ? 'pi pi-lock' : 'pi pi-lock-open'" class="text-[10px]" />
+                {{ jornada.restrita ? 'Restrito' : 'Livre' }}
               </span>
             </div>
 
             <div class="p-5">
               <span class="text-xs font-medium uppercase tracking-wide px-2 py-0.5 rounded-full"
-                :class="areaClass(trilha.areaColor, 'badge')">
-                {{ trilha.area }}
+                :class="areaClass(jornada.areaColor, 'badge')">
+                {{ jornada.area }}
               </span>
 
               <h3 class="font-semibold text-sm mt-2.5 mb-1.5 text-[#0C0D0E] leading-snug">
-                {{ trilha.titulo }}
+                {{ jornada.titulo }}
               </h3>
-              <p class="text-xs text-[#6A737C] mb-4 leading-relaxed">{{ trilha.descricao }}</p>
+              <p class="text-xs text-[#6A737C] mb-4 leading-relaxed">{{ jornada.descricao }}</p>
 
               <!-- Barra de progresso -->
               <div class="h-1 bg-[#E3E6E8] rounded-full mb-1.5 overflow-hidden">
-                <div class="h-full rounded-full transition-all duration-500" :class="areaClass(trilha.areaColor, 'bar')"
-                  :style="{ width: `${trilha.progresso ?? 0}%` }" role="progressbar"
-                  :aria-valuenow="trilha.progresso ?? 0" aria-valuemin="0" aria-valuemax="100" />
+                <div class="h-full rounded-full transition-all duration-500" :class="areaClass(jornada.areaColor, 'bar')"
+                  :style="{ width: `${jornada.progresso ?? 0}%` }" role="progressbar"
+                  :aria-valuenow="jornada.progresso ?? 0" aria-valuemin="0" aria-valuemax="100" />
               </div>
               <div class="flex items-center justify-between text-xs text-[#9199A1]">
-                <span>{{ progressoLabel(trilha.progresso ?? 0) }}</span>
-                <span>{{ trilha.totalModulos ?? 0 }} módulos</span>
+                <span>{{ progressoLabel(jornada.progresso ?? 0) }}</span>
+                <span>{{ jornada.totalMissoes ?? 0 }} missões</span>
               </div>
             </div>
           </RouterLink>
@@ -793,7 +793,7 @@ const menuAberto = ref(false);
             <h2 id="sec-form" class="font-[Fraunces,serif] font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
               Equipe de Formadores
             </h2>
-            <p class="text-[#6A737C] text-sm mt-1">Profissionais responsáveis pelas trilhas do portal</p>
+            <p class="text-[#6A737C] text-sm mt-1">Profissionais responsáveis pelas jornadas do portal</p>
           </div>
           <RouterLink to="/formadores"
             class="text-sm font-medium text-[#6A42C2] hover:text-[#5A34AD] transition-colors flex items-center gap-1 no-underline">
@@ -838,7 +838,7 @@ const menuAberto = ref(false);
         <div>
           <h4 class="text-[#6A42C2] text-xs uppercase tracking-wider font-medium mb-4">Acesso rápido</h4>
           <ul class="space-y-2 list-none p-0 m-0">
-            <li><RouterLink to="/trilhas" class="text-white/50 text-sm hover:text-white transition-colors">Trilhas de
+            <li><RouterLink to="/jornadas" class="text-white/50 text-sm hover:text-white transition-colors">Jornadas de
                 aprendizagem</RouterLink></li>
             <li><RouterLink to="/noticias" class="text-white/50 text-sm hover:text-white transition-colors">Notícias e
                 avisos</RouterLink></li>

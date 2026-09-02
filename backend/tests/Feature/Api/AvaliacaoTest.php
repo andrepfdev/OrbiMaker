@@ -26,11 +26,11 @@ class AvaliacaoTest extends ApiTestCase
         parent::setUp();
         $db = \Config\Database::connect();
 
-        // Cria inscrição do usuário admin (id=1) na trilha (id=1)
+        // Cria inscrição do usuário admin (id=1) na jornada (id=1)
         $agora = date('Y-m-d H:i:s');
         $db->table('inscricoes')->insert([
             'usuario_id'           => 1,
-            'trilha_id'            => 1,
+            'jornada_id'            => 1,
             'percentual_conclusao' => 0,
             'data_inscricao'       => $agora,
             'ultimo_acesso'        => $agora,
@@ -39,10 +39,10 @@ class AvaliacaoTest extends ApiTestCase
         ]);
         $this->inscricaoId = (int) $db->insertID();
 
-        // Cria avaliação no módulo 1
+        // Cria avaliação na missão 1
         $db->table('avaliacoes')->insert([
             'hash'           => $this->avaliacaoHash,
-            'modulo_id'      => 1,
+            'missao_id'      => 1,
             'titulo'         => 'Avaliação de Teste',
             'descricao'      => 'Avaliação para testes automatizados',
             'nota_minima'    => 6.0,
@@ -84,11 +84,11 @@ class AvaliacaoTest extends ApiTestCase
         $db->table('alternativas')->insert(['hash' => $this->altErrada2Hash,  'questao_id' => $this->questao2Id, 'texto' => 'Falso',      'correta' => 0, 'ordem_exibicao' => 2]);
     }
 
-    // ── Listagem por módulo ────────────────────────────────────────────────
+    // ── Listagem por missão ────────────────────────────────────────────────
 
-    public function testBuscaAvaliacaoDoModuloComSucesso(): void
+    public function testBuscaAvaliacaoDoMissaoComSucesso(): void
     {
-        $response = $this->withHeaders($this->withAuth())->get("api/modulos/modulo_hash_1/avaliacoes");
+        $response = $this->withHeaders($this->withAuth())->get("api/missoes/missao_hash_1/avaliacoes");
         $response->assertStatus(200);
         $data = $this->jsonDecode($response);
         $this->assertArrayHasKey('avaliacao', $data);
@@ -99,7 +99,7 @@ class AvaliacaoTest extends ApiTestCase
 
     public function testAvaliacaoNaoExpoResponstaCorretaParaAluno(): void
     {
-        $response = $this->withHeaders($this->withAuth())->get("api/modulos/modulo_hash_1/avaliacoes");
+        $response = $this->withHeaders($this->withAuth())->get("api/missoes/missao_hash_1/avaliacoes");
         $data     = $this->jsonDecode($response);
         $questoes = $data['avaliacao']['questoes'];
         foreach ($questoes as $q) {
@@ -110,9 +110,9 @@ class AvaliacaoTest extends ApiTestCase
         }
     }
 
-    public function testModuloSemAvaliacaoRetornaNulo(): void
+    public function testMissaoSemAvaliacaoRetornaNulo(): void
     {
-        $response = $this->withHeaders($this->withAuth())->get("api/modulos/9999/avaliacoes");
+        $response = $this->withHeaders($this->withAuth())->get("api/missoes/9999/avaliacoes");
         $response->assertStatus(200);
         $data = $this->jsonDecode($response);
         $this->assertNull($data['avaliacao']);
@@ -122,7 +122,7 @@ class AvaliacaoTest extends ApiTestCase
 
     public function testCriaAvaliacaoComQuestoesEmLote(): void
     {
-        $response = $this->withHeaders($this->withAuth())->post('api/modulos/modulo_hash_1/avaliacoes', [
+        $response = $this->withHeaders($this->withAuth())->post('api/missoes/missao_hash_1/avaliacoes', [
             'titulo'         => 'Nova Avaliação',
             'nota_minima'    => 7.0,
             'tentativas_max' => 3,
@@ -146,7 +146,7 @@ class AvaliacaoTest extends ApiTestCase
 
     public function testCriaAvaliacaoSemAutenticacaoRetorna401(): void
     {
-        $response = $this->post('api/modulos/modulo_hash_1/avaliacoes', ['titulo' => 'X', 'nota_minima' => 6, 'tentativas_max' => 1, 'tipo' => 'quiz']);
+        $response = $this->post('api/missoes/missao_hash_1/avaliacoes', ['titulo' => 'X', 'nota_minima' => 6, 'tentativas_max' => 1, 'tipo' => 'quiz']);
         $response->assertStatus(401);
     }
 
@@ -170,7 +170,7 @@ class AvaliacaoTest extends ApiTestCase
 
     public function testIniciarTentativaSemInscricaoRetorna403(): void
     {
-        // Usuário 2 (professor) não está inscrito na trilha
+        // Usuário 2 (professor) não está inscrito na jornada
         $response = $this->withHeaders($this->withAuth(['id' => 2, 'role' => 'professor']))
             ->post("api/avaliacoes/{$this->avaliacaoHash}/iniciar");
         $response->assertStatus(403);
@@ -303,21 +303,21 @@ class AvaliacaoTest extends ApiTestCase
         $this->assertArrayHasKey('respostas', $data['tentativa']);
     }
 
-    // ── TrilhasController::show inclui avaliacao ───────────────────────────
+    // ── JornadasController::show inclui avaliacao ───────────────────────────
 
-    public function testBuscaTrilhaInclueAvaliacaoNoModulo(): void
+    public function testBuscaJornadaInclueAvaliacaoNoMissao(): void
     {
-        $response = $this->get('api/trilhas/trilha_hash_1');
+        $response = $this->get('api/jornadas/jornada_hash_1');
         $response->assertStatus(200);
         $data = $this->jsonDecode($response);
 
-        $this->assertArrayHasKey('modulos', $data);
-        $this->assertNotEmpty($data['modulos']);
-        $modulo = $data['modulos'][0];
-        $this->assertArrayHasKey('avaliacao', $modulo);
-        $this->assertNotNull($modulo['avaliacao']);
-        $this->assertArrayHasKey('hash', $modulo['avaliacao']);
-        $this->assertEquals(2, $modulo['avaliacao']['total_questoes']);
+        $this->assertArrayHasKey('missoes', $data);
+        $this->assertNotEmpty($data['missoes']);
+        $missao = $data['missoes'][0];
+        $this->assertArrayHasKey('avaliacao', $missao);
+        $this->assertNotNull($missao['avaliacao']);
+        $this->assertArrayHasKey('hash', $missao['avaliacao']);
+        $this->assertEquals(2, $missao['avaliacao']['total_questoes']);
     }
 
     // ── show (GET /api/avaliacoes/:id) ────────────────────────────────────

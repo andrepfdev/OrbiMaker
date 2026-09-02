@@ -25,13 +25,13 @@ class HashSeeder extends Seeder
     public function run()
     {
         $tables = [
-            'trilhas',
+            'jornadas',
             'eventos',
             'noticias',
             'banners',
             'users',
             'escolas',
-            'modulos',
+            'missoes',
             'materiais',
             'avaliacoes',
             'questoes',

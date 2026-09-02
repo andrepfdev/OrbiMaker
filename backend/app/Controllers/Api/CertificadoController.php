@@ -7,7 +7,7 @@ use App\Models\CertificadoModel;
 use App\Models\EventoModel;
 use App\Models\InscricaoEventoModel;
 use App\Models\InscricaoModel;
-use App\Models\TrilhaModel;
+use App\Models\JornadaModel;
 use App\Services\AuditService;
 use App\Services\CertificadoPdfService;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -100,37 +100,37 @@ class CertificadoController extends BaseController
     }
 
     /**
-     * POST /api/trilhas/:id/certificado
-     * Emite ou retorna o certificado de conclusão de trilha.
+     * POST /api/jornadas/:id/certificado
+     * Emite ou retorna o certificado de conclusão de jornada.
      * Pré-condição: percentual_conclusao = 100.
      */
-    public function emitirTrilha(string $hash): ResponseInterface
+    public function emitirJornada(string $hash): ResponseInterface
     {
         $userId = $this->getAuthUserId();
         if (! $userId) {
             return $this->response->setStatusCode(401)->setJSON(['error' => 'Não autenticado.']);
         }
 
-        $trilhaModel = new TrilhaModel();
-        $trilha = $trilhaModel->where('hash', $hash)->first();
+        $jornadaModel = new JornadaModel();
+        $jornada = $jornadaModel->where('hash', $hash)->first();
 
-        if (! $trilha) {
-            return $this->response->setStatusCode(404)->setJSON(['error' => 'Trilha não encontrada.']);
+        if (! $jornada) {
+            return $this->response->setStatusCode(404)->setJSON(['error' => 'Jornada não encontrada.']);
         }
 
         $inscricaoModel = new InscricaoModel();
         $inscricao = $inscricaoModel
-            ->where('trilha_id', $trilha['id'])
+            ->where('jornada_id', $jornada['id'])
             ->where('usuario_id', $userId)
             ->first();
 
         if (! $inscricao) {
-            return $this->response->setStatusCode(404)->setJSON(['error' => 'Você não está inscrito nesta trilha.']);
+            return $this->response->setStatusCode(404)->setJSON(['error' => 'Você não está inscrito nesta jornada.']);
         }
 
         if ((int) $inscricao['percentual_conclusao'] < 100) {
             return $this->response->setStatusCode(403)->setJSON([
-                'error' => 'Certificado disponível apenas após conclusão de 100% da trilha.',
+                'error' => 'Certificado disponível apenas após conclusão de 100% da jornada.',
                 'percentual' => (int) $inscricao['percentual_conclusao'],
             ]);
         }
@@ -146,29 +146,29 @@ class CertificadoController extends BaseController
 
         $codigo = bin2hex(random_bytes(16));
 
-        $cargaHoraria = $this->extrairCargaHoraria($trilha['duracao'] ?? null);
+        $cargaHoraria = $this->extrairCargaHoraria($jornada['duracao'] ?? null);
 
         $dados = [
-            'tipo'               => 'trilha',
+            'tipo'               => 'jornada',
             'inscricao_id'       => $inscricao['id'],
             'usuario_id'         => $userId,
-            'trilha_id'          => $trilha['id'],
+            'jornada_id'          => $jornada['id'],
             'codigo_certificado' => $codigo,
             'carga_horaria'      => $cargaHoraria,
             'data_emissao'       => date('Y-m-d H:i:s'),
         ];
 
         if (! $this->model->insert($dados)) {
-            log_message('error', 'Erro ao inserir certificado de trilha: {e}', ['e' => implode(', ', $this->model->errors())]);
+            log_message('error', 'Erro ao inserir certificado de jornada: {e}', ['e' => implode(', ', $this->model->errors())]);
             return $this->response->setStatusCode(500)->setJSON(['error' => 'Erro ao emitir certificado.']);
         }
 
         $certificado = $this->model->find($this->model->getInsertID());
 
         AuditService::logCreate('certificados', $certificado['id'], [
-            'tipo'               => 'trilha',
+            'tipo'               => 'jornada',
             'usuario_id'         => $userId,
-            'trilha_id'          => $trilha['id'],
+            'jornada_id'          => $jornada['id'],
             'codigo_certificado' => $codigo,
             'carga_horaria'      => $cargaHoraria,
         ]);
@@ -236,9 +236,9 @@ class CertificadoController extends BaseController
         if ($certificado['tipo'] === 'evento' && $certificado['evento_id']) {
             $evento = $db->table('eventos')->select('titulo')->where('id', $certificado['evento_id'])->get()->getRowArray();
             $titulo = $evento['titulo'] ?? '';
-        } elseif ($certificado['tipo'] === 'trilha' && $certificado['trilha_id']) {
-            $trilha = $db->table('trilhas')->select('titulo')->where('id', $certificado['trilha_id'])->get()->getRowArray();
-            $titulo = $trilha['titulo'] ?? '';
+        } elseif ($certificado['tipo'] === 'jornada' && $certificado['jornada_id']) {
+            $jornada = $db->table('jornadas')->select('titulo')->where('id', $certificado['jornada_id'])->get()->getRowArray();
+            $titulo = $jornada['titulo'] ?? '';
         }
 
         return $this->response->setJSON([
@@ -273,10 +273,10 @@ class CertificadoController extends BaseController
                 'c.carga_horaria',
                 'c.data_emissao',
                 'e.titulo AS titulo_evento',
-                't.titulo AS titulo_trilha',
+                't.titulo AS titulo_jornada',
             ])
             ->join('eventos e', 'e.id = c.evento_id', 'left')
-            ->join('trilhas t', 't.id = c.trilha_id', 'left')
+            ->join('jornadas t', 't.id = c.jornada_id', 'left')
             ->where('c.usuario_id', $userId)
             ->where('c.deleted_at IS NULL', null, false)
             ->orderBy('c.data_emissao', 'DESC')
@@ -288,7 +288,7 @@ class CertificadoController extends BaseController
                 'hash'               => $cert['hash'],
                 'tipo'               => $cert['tipo'],
                 'codigo_certificado' => $cert['codigo_certificado'],
-                'titulo'             => $cert['tipo'] === 'evento' ? $cert['titulo_evento'] : $cert['titulo_trilha'],
+                'titulo'             => $cert['tipo'] === 'evento' ? $cert['titulo_evento'] : $cert['titulo_jornada'],
                 'carga_horaria'      => $cert['carga_horaria'] ? (int) $cert['carga_horaria'] : null,
                 'data_emissao'       => $cert['data_emissao'],
                 'download_url'       => '/api/certificados/' . $cert['codigo_certificado'] . '/download',
@@ -323,9 +323,9 @@ class CertificadoController extends BaseController
         if ($certificado['tipo'] === 'evento' && $certificado['evento_id']) {
             $evento = $db->table('eventos')->select('titulo')->where('id', $certificado['evento_id'])->get()->getRowArray();
             $titulo = $evento['titulo'] ?? '';
-        } elseif ($certificado['tipo'] === 'trilha' && $certificado['trilha_id']) {
-            $trilha = $db->table('trilhas')->select('titulo')->where('id', $certificado['trilha_id'])->get()->getRowArray();
-            $titulo = $trilha['titulo'] ?? '';
+        } elseif ($certificado['tipo'] === 'jornada' && $certificado['jornada_id']) {
+            $jornada = $db->table('jornadas')->select('titulo')->where('id', $certificado['jornada_id'])->get()->getRowArray();
+            $titulo = $jornada['titulo'] ?? '';
         }
 
         $configs = $this->buscarConfiguracoes([

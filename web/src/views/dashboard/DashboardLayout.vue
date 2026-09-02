@@ -17,7 +17,7 @@ const adminNavSections = [
     label: 'GERAL',
     items: [
       { label: 'Dashboard', to: '/dashboard', icon: 'pi pi-objects-column' },
-      { label: 'Trilhas', to: '/dashboard/trilhas', icon: 'pi pi-graduation-cap' },
+      { label: 'Jornadas', to: '/dashboard/jornadas', icon: 'pi pi-graduation-cap' },
       { label: 'Eventos', to: '/dashboard/eventos', icon: 'pi pi-calendar' },
     ],
   },

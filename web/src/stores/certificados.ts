@@ -4,7 +4,7 @@ import { api } from '@/services/api'
 
 export interface Certificado {
   codigo_certificado: string
-  tipo: 'evento' | 'trilha'
+  tipo: 'evento' | 'jornada'
   titulo: string
   carga_horaria: number | null
   data_emissao: string
@@ -13,7 +13,7 @@ export interface Certificado {
 
 export interface CertificadoVerificacao {
   valido: boolean
-  tipo?: 'evento' | 'trilha'
+  tipo?: 'evento' | 'jornada'
   nome?: string
   titulo?: string
   carga_horaria?: number | null
@@ -40,11 +40,11 @@ export const useCertificadosStore = defineStore('certificados', () => {
     }
   }
 
-  async function emitirCertificadoTrilha(trilhaHash: string): Promise<Certificado> {
+  async function emitirCertificadoJornada(jornadaHash: string): Promise<Certificado> {
     emitindo.value = true
     erro.value     = null
     try {
-      const cert = await api.post<Certificado>(`/trilhas/${trilhaHash}/certificado`, {})
+      const cert = await api.post<Certificado>(`/jornadas/${jornadaHash}/certificado`, {})
       return cert
     } catch (e: unknown) {
       erro.value = e instanceof Error ? e.message : 'Erro ao emitir certificado.'
@@ -102,7 +102,7 @@ export const useCertificadosStore = defineStore('certificados', () => {
     emitindo,
     erro,
     emitirCertificadoEvento,
-    emitirCertificadoTrilha,
+    emitirCertificadoJornada,
     carregarMeusCertificados,
     verificarCertificado,
     downloadCertificado,

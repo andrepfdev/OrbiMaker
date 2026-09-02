@@ -20,7 +20,7 @@ class CertificadoModel extends Model
         'inscricao_id',
         'usuario_id',
         'evento_id',
-        'trilha_id',
+        'jornada_id',
         'codigo_certificado',
         'carga_horaria',
         'data_emissao',
@@ -41,12 +41,12 @@ class CertificadoModel extends Model
 
     // Validation
     protected $validationRules = [
-        'tipo'                => 'required|in_list[evento,trilha]',
+        'tipo'                => 'required|in_list[evento,jornada]',
         'inscricao_evento_id' => 'permit_empty|integer',
         'inscricao_id'        => 'permit_empty|integer',
         'usuario_id'          => 'required|integer',
         'evento_id'           => 'permit_empty|integer',
-        'trilha_id'           => 'permit_empty|integer',
+        'jornada_id'           => 'permit_empty|integer',
         'codigo_certificado'  => 'required|string|max_length[64]',
         'carga_horaria'       => 'permit_empty|integer|greater_than_equal_to[0]',
         'data_emissao'        => 'permit_empty|valid_date',
@@ -54,7 +54,7 @@ class CertificadoModel extends Model
     protected $validationMessages = [
         'tipo' => [
             'required'  => 'O tipo do certificado é obrigatório.',
-            'in_list'   => 'O tipo deve ser evento ou trilha.',
+            'in_list'   => 'O tipo deve ser evento ou jornada.',
         ],
         'usuario_id' => [
             'required' => 'O campo usuario_id é obrigatório.',

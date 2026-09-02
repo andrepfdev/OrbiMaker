@@ -10,7 +10,7 @@ class AuditService
      * Registra uma ação de auditoria.
      *
      * @param string     $acao       'create' | 'update' | 'delete'
-     * @param string     $entidade   Nome da tabela afetada. Ex: 'trilhas'
+     * @param string     $entidade   Nome da tabela afetada. Ex: 'jornadas'
      * @param int        $entidadeId ID do registro afetado
      * @param array|null $antes      Estado anterior do registro (update/delete)
      * @param array|null $depois     Estado novo do registro (create/update)
@@ -93,8 +93,8 @@ class AuditService
 
     /**
      * Renomeia a Entidade para um nome mais amigável no log.
-     * Observe que a Entidade é o nome da tabela, e não do Model. Ex: 'trilhas' e não 'TrilhaModel'.
-     * Ex: 'trilhas' => 'Trilha', 'usuarios' => 'Usuário'
+     * Observe que a Entidade é o nome da tabela, e não do Model. Ex: 'jornadas' e não 'JornadaModel'.
+     * Ex: 'jornadas' => 'Jornada', 'usuarios' => 'Usuário'
      */
     // public static function formatarEntidade(string $entidade): string
     // {       
@@ -110,13 +110,13 @@ class AuditService
     //         'inscricoes' => 'Inscrição',
     //         'inscricoes_eventos' => 'Inscrição em Evento',
     //         'materiais' => 'Material',
-    //         'modulos' => 'Módulo',
+    //         'missoes' => 'Missão',
     //         'notificacoes' => 'Notificação',
-    //         'progresso_modulos' => 'Progresso em Módulo',
+    //         'progresso_missoes' => 'Progresso em Missão',
     //         'questoes' => 'Questão',
     //         'respostas_usuarios' => 'Resposta de Usuário',
     //         'tipo_escolas' => 'Tipo de Escola',
-    //         'trilhas' => 'Trilha',
+    //         'jornadas' => 'Jornada',
     //         'users' => 'Usuário',
     //         // Adicione outras entidades conforme necessário
     //     ];

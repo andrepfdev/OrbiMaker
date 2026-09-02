@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useTrilhasStore } from '@/stores/trilhas'
+import { useJornadasStore } from '@/stores/jornadas'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -54,8 +54,8 @@ const router = createRouter({
       meta: { title: 'Verificação de Certificado' },
     },
     {
-      path: '/trilhas',
-      component: () => import('@/views/TrilhasView.vue'),
+      path: '/jornadas',
+      component: () => import('@/views/JornadasView.vue'),
     },
     {
       path: '/eventos',
@@ -108,19 +108,19 @@ const router = createRouter({
           meta: { title: 'Inscritos e Presença', roles: ['admin'] },
         },
         {
-          path: 'trilhas',
-          component: () => import('@/views/dashboard/DashboardTrilhasView.vue'),
-          meta: { title: 'Trilhas', roles: ['admin'] },
+          path: 'jornadas',
+          component: () => import('@/views/dashboard/DashboardJornadasView.vue'),
+          meta: { title: 'Jornadas', roles: ['admin'] },
         },
         {
-          path: 'trilhas/nova',
-          component: () => import('@/views/dashboard/DashboardTrilhaFormView.vue'),
-          meta: { title: 'Nova Trilha', roles: ['admin'] },
+          path: 'jornadas/nova',
+          component: () => import('@/views/dashboard/DashboardJornadaFormView.vue'),
+          meta: { title: 'Nova Jornada', roles: ['admin'] },
         },
         {
-          path: 'trilhas/:hash/editar',
-          component: () => import('@/views/dashboard/DashboardTrilhaFormView.vue'),
-          meta: { title: 'Editar Trilha', roles: ['admin'] },
+          path: 'jornadas/:hash/editar',
+          component: () => import('@/views/dashboard/DashboardJornadaFormView.vue'),
+          meta: { title: 'Editar Jornada', roles: ['admin'] },
         },
         {
           path: 'noticias',
@@ -229,29 +229,29 @@ const router = createRouter({
           meta: { title: 'Início — AVA', requiresAuth: true },
         },
         {
-          path: 'trilhas',
-          component: () => import('@/views/ava/AvaTrilhasView.vue'),
-          meta: { title: 'Trilhas — AVA' },
+          path: 'jornadas',
+          component: () => import('@/views/ava/AvaJornadasView.vue'),
+          meta: { title: 'Jornadas — AVA' },
         },
         {
-          path: 'trilhas/nova',
-          component: () => import('@/views/ava/AvaTrilhaNovaView.vue'),
-          meta: { title: 'Nova Trilha — AVA', requiresAuth: true },
+          path: 'jornadas/nova',
+          component: () => import('@/views/ava/AvaJornadaNovaView.vue'),
+          meta: { title: 'Nova Jornada — AVA', requiresAuth: true },
         },
         {
-          // Pública ou restrita — guard verifica pelo campo trilha.restrita
-          path: 'trilhas/:hash',
-          component: () => import('@/views/ava/AvaTrilhaView.vue'),
-          meta: { title: 'Trilha', checkTrilhaRestrita: true },
+          // Pública ou restrita — guard verifica pelo campo jornada.restrita
+          path: 'jornadas/:hash',
+          component: () => import('@/views/ava/AvaJornadaView.vue'),
+          meta: { title: 'Jornada', checkJornadaRestrita: true },
         },
         {
-          path: 'trilhas/:hash/modulos',
-          component: () => import('@/views/ava/AvaTrilhaModulosView.vue'),
-          meta: { title: 'Módulos', checkTrilhaRestrita: true },
+          path: 'jornadas/:hash/missoes',
+          component: () => import('@/views/ava/AvaJornadaMissoesView.vue'),
+          meta: { title: 'Missões', checkJornadaRestrita: true },
         },
         {
-          path: 'trilhas/:hash/relatorios',
-          component: () => import('@/views/ava/AvaTrilhaRelatoriosView.vue'),
+          path: 'jornadas/:hash/relatorios',
+          component: () => import('@/views/ava/AvaJornadaRelatoriosView.vue'),
           meta: { title: 'Relatórios', requiresAuth: true },
         },
         {
@@ -284,21 +284,21 @@ router.beforeEach(async (to) => {
     return { path: '/login', query: { redirect: to.fullPath } }
   }
 
-  // Trilha individual: verifica se é restrita antes de permitir acesso
-  if (to.meta.checkTrilhaRestrita && !token) {
+  // Jornada individual: verifica se é restrita antes de permitir acesso
+  if (to.meta.checkJornadaRestrita && !token) {
     const hashParam = to.params.hash as string
     // Primeiro tenta a store local (cache)
-    const store = useTrilhasStore()
-    const trilhaLocal = store.getTrilhaBySlug(hashParam)
-      ?? store.trilhas.find((t) => t.hash === hashParam)
-    if (trilhaLocal) {
-      if (trilhaLocal.restrita) {
+    const store = useJornadasStore()
+    const jornadaLocal = store.getJornadaBySlug(hashParam)
+      ?? store.jornadas.find((t) => t.hash === hashParam)
+    if (jornadaLocal) {
+      if (jornadaLocal.restrita) {
         return { path: '/login', query: { redirect: to.fullPath } }
       }
     } else {
       // Store vazia na primeira navegação — consulta a API para não liberar acesso indevido
       try {
-        const res = await fetch(`/api/trilhas/${hashParam}`)
+        const res = await fetch(`/api/jornadas/${hashParam}`)
         if (res.ok) {
           const data = await res.json()
           if (data?.restrita) {

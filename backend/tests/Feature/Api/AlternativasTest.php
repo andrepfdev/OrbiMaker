@@ -23,7 +23,7 @@ class AlternativasTest extends ApiTestCase
         $agora = date('Y-m-d H:i:s');
 
         $db->table('avaliacoes')->insert([
-            'modulo_id'      => 1,
+            'missao_id'      => 1,
             'titulo'         => 'Avaliação para Alternativas',
             'nota_minima'    => 6.0,
             'tentativas_max' => 1,

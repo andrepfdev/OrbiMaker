@@ -14,7 +14,7 @@ class AvaliacaoModel extends Model
     protected $useSoftDeletes   = true;
     protected $protectFields    = true;
     protected $allowedFields    = [
-        'modulo_id',
+        'missao_id',
         'titulo',
         'descricao',
         'nota_minima',
@@ -38,7 +38,7 @@ class AvaliacaoModel extends Model
 
     // Validation
     protected $validationRules      = [
-        'modulo_id' => 'required|integer',
+        'missao_id' => 'required|integer',
         'titulo' => 'required|string|max_length[255]',
         'descricao' => 'permit_empty|string',
         'nota_minima' => 'required|decimal|greater_than_equal_to[0]',
@@ -46,9 +46,9 @@ class AvaliacaoModel extends Model
         'tipo' => 'required|in_list[quiz,prova]',
     ];
     protected $validationMessages   = [
-        'modulo_id' => [
-            'required' => 'O campo modulo_id é obrigatório.',
-            'integer' => 'O campo modulo_id deve ser um número inteiro.',
+        'missao_id' => [
+            'required' => 'O campo missao_id é obrigatório.',
+            'integer' => 'O campo missao_id deve ser um número inteiro.',
         ],
         'titulo' => [
             'required' => 'O campo titulo é obrigatório.',

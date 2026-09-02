@@ -1,7 +1,7 @@
 import { ref } from 'vue'
 
 /**
- * Trilha ambiente do mundo de Orbis — estado em escopo de módulo, então continua
+ * Jornada ambiente do mundo de Orbis — estado em escopo de missão, então continua
  * tocando ao navegar entre `/` e `/regiao/:slug` (o <audio> nunca é recriado nem
  * pausado na troca de rota).
  *

@@ -11,8 +11,8 @@ const route = useRoute()
 const auth = useAuthStore()
 const store = useNoticiasStore()
 
-interface TrilhaCard { hash: string; titulo: string; area_color: string }
-const trilhasRelacionadas = ref<TrilhaCard[]>([])
+interface JornadaCard { hash: string; titulo: string; area_color: string }
+const jornadasRelacionadas = ref<JornadaCard[]>([])
 
 const noticiaId = computed(() => route.params.hash as string)
 const noticia = computed(() => store.noticiaAtual)
@@ -26,7 +26,7 @@ async function carregar(id: string) {
 onMounted(async () => {
   carregar(noticiaId.value)
   try {
-    trilhasRelacionadas.value = await api.get<TrilhaCard[]>('/trilhas?per_page=3')
+    jornadasRelacionadas.value = await api.get<JornadaCard[]>('/jornadas?per_page=3')
   } catch { /* bloco omitido silenciosamente se a API falhar */ }
 })
 
@@ -79,7 +79,7 @@ function copiarLink() {
                 </RouterLink>
 
                 <nav class="hidden md:flex gap-0.5" role="navigation" aria-label="Menu principal">
-                    <RouterLink to="/trilhas" class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Trilhas</RouterLink>
+                    <RouterLink to="/jornadas" class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Jornadas</RouterLink>
                     <RouterLink to="/eventos" class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Eventos</RouterLink>
                     <RouterLink to="/noticias" class="text-white text-sm px-3 py-1.5 rounded bg-white/10">Notícias</RouterLink>
                     <RouterLink to="/formadores" class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Formadores</RouterLink>
@@ -103,7 +103,7 @@ function copiarLink() {
             </div>
 
             <div v-if="menuAberto" class="md:hidden bg-[#1A1B1E] border-t border-white/8 px-6 py-4 flex flex-col gap-1">
-                <RouterLink to="/trilhas" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Trilhas</RouterLink>
+                <RouterLink to="/jornadas" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Jornadas</RouterLink>
                 <RouterLink to="/eventos" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Eventos</RouterLink>
                 <RouterLink to="/noticias" class="text-white text-sm py-2.5 border-b border-white/8" @click="menuAberto = false">Notícias</RouterLink>
                 <RouterLink to="/formadores" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Formadores</RouterLink>
@@ -275,16 +275,16 @@ function copiarLink() {
                         </div>
                     </div>
 
-                    <!-- Trilhas relacionadas -->
-                    <div v-if="trilhasRelacionadas.length" class="bg-white border border-[#E3E6E8] rounded-xl overflow-hidden">
+                    <!-- Jornadas relacionadas -->
+                    <div v-if="jornadasRelacionadas.length" class="bg-white border border-[#E3E6E8] rounded-xl overflow-hidden">
                         <div class="px-4 py-3 border-b border-[#E3E6E8]">
-                            <h2 class="text-xs font-semibold uppercase tracking-widest text-[#6A42C2]">Trilhas disponíveis</h2>
+                            <h2 class="text-xs font-semibold uppercase tracking-widest text-[#6A42C2]">Jornadas disponíveis</h2>
                         </div>
                         <div class="divide-y divide-[#F3F4F5]">
                             <RouterLink
-                                v-for="t in trilhasRelacionadas"
+                                v-for="t in jornadasRelacionadas"
                                 :key="t.hash"
-                                :to="`/ava/trilhas/${t.hash}`"
+                                :to="`/ava/jornadas/${t.hash}`"
                                 class="flex items-center gap-3 px-4 py-3 hover:bg-[#F8F9F9] group transition-colors"
                             >
                                 <div

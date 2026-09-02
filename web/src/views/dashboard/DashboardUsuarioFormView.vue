@@ -408,7 +408,7 @@ async function salvar() {
                 Formador
               </span>
               <p class="text-[12px] text-gray-500 m-0 leading-relaxed">
-                Cria e gerencia trilhas, materiais e formações continuadas.
+                Cria e gerencia jornadas, materiais e formações continuadas.
               </p>
             </li>
             <li class="flex flex-col gap-0.5">
@@ -417,7 +417,7 @@ async function salvar() {
                 Professor
               </span>
               <p class="text-[12px] text-gray-500 m-0 leading-relaxed">
-                Acessa trilhas, materiais e registra sua participação nas formações.
+                Acessa jornadas, materiais e registra sua participação nas formações.
               </p>
             </li>
           </ul>

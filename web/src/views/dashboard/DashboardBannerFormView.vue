@@ -400,7 +400,7 @@ function cancelar() {
                 <label class="field-label">Texto *</label>
                 <InputText
                   v-model="cta.label"
-                  placeholder="ex: Ver Trilhas"
+                  placeholder="ex: Ver Jornadas"
                   class="w-full"
                   :disabled="carregando"
                 />
@@ -409,7 +409,7 @@ function cancelar() {
                 <label class="field-label">Link *</label>
                 <InputText
                   v-model="cta.href"
-                  placeholder="ex: #trilhas ou /trilhas"
+                  placeholder="ex: #jornadas ou /jornadas"
                   class="w-full"
                   :disabled="carregando"
                 />

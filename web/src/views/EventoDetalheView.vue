@@ -115,7 +115,7 @@ const modalidadeConfig: Record<string, { label: string; color: string; bg: strin
         </RouterLink>
 
         <nav class="hidden md:flex gap-0.5" role="navigation" aria-label="Menu principal">
-          <RouterLink to="/trilhas" class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Trilhas</RouterLink>
+          <RouterLink to="/jornadas" class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Jornadas</RouterLink>
           <RouterLink to="/eventos" class="text-white text-sm px-3 py-1.5 rounded bg-white/10">Eventos</RouterLink>
           <RouterLink to="/noticias" class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Notícias</RouterLink>
           <RouterLink to="/formadores" class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Formadores</RouterLink>
@@ -132,7 +132,7 @@ const modalidadeConfig: Record<string, { label: string; color: string; bg: strin
       </div>
 
       <div v-if="menuAberto" class="md:hidden bg-[#1A1B1E] border-t border-white/8 px-6 py-4 flex flex-col gap-1">
-        <RouterLink to="/trilhas" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Trilhas</RouterLink>
+        <RouterLink to="/jornadas" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Jornadas</RouterLink>
         <RouterLink to="/eventos" class="text-white text-sm py-2.5 border-b border-white/8 font-medium" @click="menuAberto = false">Eventos</RouterLink>
         <RouterLink to="/noticias" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Notícias</RouterLink>
         <RouterLink to="/formadores" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Formadores</RouterLink>
@@ -391,7 +391,7 @@ const modalidadeConfig: Record<string, { label: string; color: string; bg: strin
         <div>
           <h4 class="text-[#6A42C2] text-xs uppercase tracking-wider font-medium mb-4">Acesso rápido</h4>
           <ul class="space-y-2 list-none p-0 m-0">
-            <li><RouterLink to="/trilhas" class="text-white/50 text-sm hover:text-white transition-colors">Trilhas de aprendizagem</RouterLink></li>
+            <li><RouterLink to="/jornadas" class="text-white/50 text-sm hover:text-white transition-colors">Jornadas de aprendizagem</RouterLink></li>
             <li><RouterLink to="/eventos" class="text-white/50 text-sm hover:text-white transition-colors">Eventos de formação</RouterLink></li>
             <li><RouterLink to="/noticias" class="text-white/50 text-sm hover:text-white transition-colors">Notícias e avisos</RouterLink></li>
             <li><RouterLink to="/formadores" class="text-white/50 text-sm hover:text-white transition-colors">Equipe de formadores</RouterLink></li>

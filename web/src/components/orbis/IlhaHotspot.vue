@@ -112,7 +112,7 @@ const style = computed(() => ({
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 70%, transparent);
 }
 
-/* Regiões ainda sem trilha: marcador permanente para não prometer viagem vazia */
+/* Regiões ainda sem jornada: marcador permanente para não prometer viagem vazia */
 .ilha-hotspot.is-soon {
   cursor: default;
 }

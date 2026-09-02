@@ -8,12 +8,12 @@ class InscricoesTest extends ApiTestCase
 {
     use FeatureTestTrait;
 
-    private int    $trilhaId;
-    private string $trilhaHash   = 'insc_trilha_h1';
-    private int    $modulo1Id;
-    private string $modulo1Hash  = 'insc_mod1_h1';
-    private int    $modulo2Id;
-    private string $modulo2Hash  = 'insc_mod2_h1';
+    private int    $jornadaId;
+    private string $jornadaHash   = 'insc_jornada_h1';
+    private int    $missao1Id;
+    private string $missao1Hash  = 'insc_mod1_h1';
+    private int    $missao2Id;
+    private string $missao2Hash  = 'insc_mod2_h1';
     private int    $material1Id;
     private string $material1Hash = 'insc_mat1_h1';
     private int    $material2Id;
@@ -27,49 +27,49 @@ class InscricoesTest extends ApiTestCase
         $db    = \Config\Database::connect();
         $agora = date('Y-m-d H:i:s');
 
-        // Trilha com 2 módulos e 3 materiais (2 no módulo 1, 1 no módulo 2)
-        $db->table('trilhas')->insert([
-            'hash'                 => $this->trilhaHash,
-            'titulo'               => 'Trilha de Inscricoes',
-            'descricao'            => 'Trilha para testar inscrições e progresso',
+        // Jornada com 2 missões e 3 materiais (2 na missão 1, 1 na missão 2)
+        $db->table('jornadas')->insert([
+            'hash'                 => $this->jornadaHash,
+            'titulo'               => 'Jornada de Inscricoes',
+            'descricao'            => 'Jornada para testar inscrições e progresso',
             'area_conhecimento_id' => 1,
             'etapa_ensino_id'      => 1,
             'status'               => 'ativo',
             'criado_por'           => 1,
-            'slug'                 => 'trilha-inscricoes',
+            'slug'                 => 'jornada-inscricoes',
             'publicada'            => true,
             'created_at'           => $agora,
             'updated_at'           => $agora,
         ]);
-        $this->trilhaId = (int) $db->insertID();
+        $this->jornadaId = (int) $db->insertID();
 
-        $db->table('modulos')->insert([
-            'hash'           => $this->modulo1Hash,
-            'trilha_id'      => $this->trilhaId,
-            'titulo'         => 'Módulo A',
-            'descricao'      => 'Primeiro módulo',
+        $db->table('missoes')->insert([
+            'hash'           => $this->missao1Hash,
+            'jornada_id'      => $this->jornadaId,
+            'titulo'         => 'Missão A',
+            'descricao'      => 'Primeiro missão',
             'ordem_exibicao' => 1,
             'status'         => 'ativo',
             'created_at'     => $agora,
             'updated_at'     => $agora,
         ]);
-        $this->modulo1Id = (int) $db->insertID();
+        $this->missao1Id = (int) $db->insertID();
 
-        $db->table('modulos')->insert([
-            'hash'           => $this->modulo2Hash,
-            'trilha_id'      => $this->trilhaId,
-            'titulo'         => 'Módulo B',
-            'descricao'      => 'Segundo módulo',
+        $db->table('missoes')->insert([
+            'hash'           => $this->missao2Hash,
+            'jornada_id'      => $this->jornadaId,
+            'titulo'         => 'Missão B',
+            'descricao'      => 'Segunda missão',
             'ordem_exibicao' => 2,
             'status'         => 'ativo',
             'created_at'     => $agora,
             'updated_at'     => $agora,
         ]);
-        $this->modulo2Id = (int) $db->insertID();
+        $this->missao2Id = (int) $db->insertID();
 
         $db->table('materiais')->insert([
             'hash'           => $this->material1Hash,
-            'modulo_id'      => $this->modulo1Id,
+            'missao_id'      => $this->missao1Id,
             'titulo'         => 'Aula 1',
             'tipo'           => 'video',
             'url'            => 'https://example.com/video1',
@@ -81,7 +81,7 @@ class InscricoesTest extends ApiTestCase
 
         $db->table('materiais')->insert([
             'hash'           => $this->material2Hash,
-            'modulo_id'      => $this->modulo1Id,
+            'missao_id'      => $this->missao1Id,
             'titulo'         => 'Aula 2',
             'tipo'           => 'video',
             'url'            => 'https://example.com/video2',
@@ -93,7 +93,7 @@ class InscricoesTest extends ApiTestCase
 
         $db->table('materiais')->insert([
             'hash'           => $this->material3Hash,
-            'modulo_id'      => $this->modulo2Id,
+            'missao_id'      => $this->missao2Id,
             'titulo'         => 'Aula 3',
             'tipo'           => 'texto',
             'conteudo_html'  => '<p>Conteúdo</p>',
@@ -106,28 +106,28 @@ class InscricoesTest extends ApiTestCase
 
     // ── ingressar ──────────────────────────────────────────────────────────
 
-    public function testIngressarTrilhaCriaInscricao(): void
+    public function testIngressarJornadaCriaInscricao(): void
     {
         $response = $this->withHeaders($this->withAuth())
-            ->post("api/trilhas/{$this->trilhaHash}/ingressar");
+            ->post("api/jornadas/{$this->jornadaHash}/ingressar");
 
         $response->assertStatus(201);
         $data = $this->jsonDecode($response);
 
         $this->assertEquals(1, (int) $data['usuario_id']);
-        $this->assertEquals($this->trilhaId, (int) $data['trilha_id']);
+        $this->assertEquals($this->jornadaId, (int) $data['jornada_id']);
         $this->assertEquals(0, (int) $data['percentual_conclusao']);
     }
 
-    public function testIngressarTrilhaIdempotente(): void
+    public function testIngressarJornadaIdempotente(): void
     {
         // Primeira inscrição
         $this->withHeaders($this->withAuth())
-            ->post("api/trilhas/{$this->trilhaHash}/ingressar");
+            ->post("api/jornadas/{$this->jornadaHash}/ingressar");
 
         // Segunda tentativa — deve retornar a mesma inscrição sem criar duplicata
         $response = $this->withHeaders($this->withAuth())
-            ->post("api/trilhas/{$this->trilhaHash}/ingressar");
+            ->post("api/jornadas/{$this->jornadaHash}/ingressar");
 
         $response->assertStatus(200);
         $data = $this->jsonDecode($response);
@@ -135,7 +135,7 @@ class InscricoesTest extends ApiTestCase
         $db = \Config\Database::connect();
         $total = $db->table('inscricoes')
             ->where('usuario_id', 1)
-            ->where('trilha_id', $this->trilhaId)
+            ->where('jornada_id', $this->jornadaId)
             ->countAllResults();
 
         $this->assertEquals(1, $total);
@@ -143,43 +143,43 @@ class InscricoesTest extends ApiTestCase
 
     public function testIngressarSemAutenticacaoRetorna401(): void
     {
-        $response = $this->post("api/trilhas/{$this->trilhaHash}/ingressar");
+        $response = $this->post("api/jornadas/{$this->jornadaHash}/ingressar");
         $response->assertStatus(401);
     }
 
-    public function testIngressarTrilhaInexistenteRetorna404(): void
+    public function testIngressarJornadaInexistenteRetorna404(): void
     {
         $response = $this->withHeaders($this->withAuth())
-            ->post('api/trilhas/hash_inexistente/ingressar');
+            ->post('api/jornadas/hash_inexistente/ingressar');
 
         $response->assertStatus(404);
     }
 
-    // ── concluirModulo ─────────────────────────────────────────────────────
+    // ── concluirMissao ─────────────────────────────────────────────────────
 
-    public function testConcluirModuloAtualizaProgresso(): void
+    public function testConcluirMissaoAtualizaProgresso(): void
     {
         // Garante inscrição
         $this->withHeaders($this->withAuth())
-            ->post("api/trilhas/{$this->trilhaHash}/ingressar");
+            ->post("api/jornadas/{$this->jornadaHash}/ingressar");
 
         $response = $this->withHeaders($this->withAuth())
-            ->post("api/modulos/{$this->modulo1Hash}/concluir");
+            ->post("api/missoes/{$this->missao1Hash}/concluir");
 
         $response->assertStatus(200);
         $data = $this->jsonDecode($response);
 
-        // 2 módulos no total, 1 concluído = 50%
+        // 2 missões no total, 1 concluído = 50%
         $this->assertEquals(50, (int) $data['percentual_conclusao']);
-        $this->assertEquals(1, (int) $data['modulos_concluidos']);
-        $this->assertEquals(2, (int) $data['total_modulos']);
+        $this->assertEquals(1, (int) $data['missoes_concluidos']);
+        $this->assertEquals(2, (int) $data['total_missoes']);
     }
 
-    public function testConcluirModuloCriaInscricaoSeNaoExiste(): void
+    public function testConcluirMissaoCriaInscricaoSeNaoExiste(): void
     {
         // Sem inscrição prévia — o controller deve criar automaticamente
         $response = $this->withHeaders($this->withAuth())
-            ->post("api/modulos/{$this->modulo1Hash}/concluir");
+            ->post("api/missoes/{$this->missao1Hash}/concluir");
 
         $response->assertStatus(200);
         $data = $this->jsonDecode($response);
@@ -190,64 +190,64 @@ class InscricoesTest extends ApiTestCase
         $db = \Config\Database::connect();
         $inscricao = $db->table('inscricoes')
             ->where('usuario_id', 1)
-            ->where('trilha_id', $this->trilhaId)
+            ->where('jornada_id', $this->jornadaId)
             ->get()->getRowArray();
 
         $this->assertNotNull($inscricao);
     }
 
-    public function testConcluirModuloIdempotente(): void
+    public function testConcluirMissaoIdempotente(): void
     {
         $this->withHeaders($this->withAuth())
-            ->post("api/trilhas/{$this->trilhaHash}/ingressar");
+            ->post("api/jornadas/{$this->jornadaHash}/ingressar");
 
         // Concluir duas vezes
         $this->withHeaders($this->withAuth())
-            ->post("api/modulos/{$this->modulo1Hash}/concluir");
+            ->post("api/missoes/{$this->missao1Hash}/concluir");
 
         $response = $this->withHeaders($this->withAuth())
-            ->post("api/modulos/{$this->modulo1Hash}/concluir");
+            ->post("api/missoes/{$this->missao1Hash}/concluir");
 
         $response->assertStatus(200);
         $data = $this->jsonDecode($response);
 
         // Ainda deve ser 50% (não duplica)
         $this->assertEquals(50, (int) $data['percentual_conclusao']);
-        $this->assertEquals(1, (int) $data['modulos_concluidos']);
+        $this->assertEquals(1, (int) $data['missoes_concluidos']);
     }
 
-    public function testConcluirTodosModulosResultaEm100Porcento(): void
+    public function testConcluirTodosMissoesResultaEm100Porcento(): void
     {
         $this->withHeaders($this->withAuth())
-            ->post("api/trilhas/{$this->trilhaHash}/ingressar");
+            ->post("api/jornadas/{$this->jornadaHash}/ingressar");
 
         $this->withHeaders($this->withAuth())
-            ->post("api/modulos/{$this->modulo1Hash}/concluir");
+            ->post("api/missoes/{$this->missao1Hash}/concluir");
 
         $response = $this->withHeaders($this->withAuth())
-            ->post("api/modulos/{$this->modulo2Hash}/concluir");
+            ->post("api/missoes/{$this->missao2Hash}/concluir");
 
         $response->assertStatus(200);
         $data = $this->jsonDecode($response);
 
         $this->assertEquals(100, (int) $data['percentual_conclusao']);
-        $this->assertEquals(2, (int) $data['modulos_concluidos']);
-        $this->assertEquals(2, (int) $data['total_modulos']);
+        $this->assertEquals(2, (int) $data['missoes_concluidos']);
+        $this->assertEquals(2, (int) $data['total_missoes']);
     }
 
-    public function testConcluirModuloSemAutenticacaoRetorna401(): void
+    public function testConcluirMissaoSemAutenticacaoRetorna401(): void
     {
-        $response = $this->post("api/modulos/{$this->modulo1Hash}/concluir");
+        $response = $this->post("api/missoes/{$this->missao1Hash}/concluir");
         $response->assertStatus(401);
     }
 
-    public function testConcluirModuloInexistenteRetorna404(): void
+    public function testConcluirMissaoInexistenteRetorna404(): void
     {
         $response = $this->withHeaders($this->withAuth())
-            ->post('api/modulos/9999/concluir');
+            ->post('api/missoes/9999/concluir');
 
         $response->assertStatus(404);
-        $response->assertJSONFragment(['error' => 'Módulo não encontrado.']);
+        $response->assertJSONFragment(['error' => 'Missão não encontrada.']);
     }
 
     // ── concluirAula ───────────────────────────────────────────────────────
@@ -255,7 +255,7 @@ class InscricoesTest extends ApiTestCase
     public function testConcluirAulaAtualizaProgresso(): void
     {
         $this->withHeaders($this->withAuth())
-            ->post("api/trilhas/{$this->trilhaHash}/ingressar");
+            ->post("api/jornadas/{$this->jornadaHash}/ingressar");
 
         $response = $this->withHeaders($this->withAuth())
             ->post("api/aulas/{$this->material1Hash}/concluir");
@@ -281,7 +281,7 @@ class InscricoesTest extends ApiTestCase
         $db = \Config\Database::connect();
         $inscricao = $db->table('inscricoes')
             ->where('usuario_id', 1)
-            ->where('trilha_id', $this->trilhaId)
+            ->where('jornada_id', $this->jornadaId)
             ->get()->getRowArray();
 
         $this->assertNotNull($inscricao);
@@ -290,7 +290,7 @@ class InscricoesTest extends ApiTestCase
     public function testConcluirAulaIdempotente(): void
     {
         $this->withHeaders($this->withAuth())
-            ->post("api/trilhas/{$this->trilhaHash}/ingressar");
+            ->post("api/jornadas/{$this->jornadaHash}/ingressar");
 
         $this->withHeaders($this->withAuth())
             ->post("api/aulas/{$this->material1Hash}/concluir");
@@ -308,7 +308,7 @@ class InscricoesTest extends ApiTestCase
     public function testConcluirTodasAulasResultaEm100Porcento(): void
     {
         $this->withHeaders($this->withAuth())
-            ->post("api/trilhas/{$this->trilhaHash}/ingressar");
+            ->post("api/jornadas/{$this->jornadaHash}/ingressar");
 
         $this->withHeaders($this->withAuth())
             ->post("api/aulas/{$this->material1Hash}/concluir");
@@ -340,16 +340,16 @@ class InscricoesTest extends ApiTestCase
         $response->assertJSONFragment(['error' => 'Aula não encontrada.']);
     }
 
-    // ── Integração: módulos + aulas ────────────────────────────────────────
+    // ── Integração: missões + aulas ────────────────────────────────────────
 
-    public function testProgressoModuloEProgressoAulaSaoIndependentes(): void
+    public function testProgressoMissaoEProgressoAulaSaoIndependentes(): void
     {
         $this->withHeaders($this->withAuth())
-            ->post("api/trilhas/{$this->trilhaHash}/ingressar");
+            ->post("api/jornadas/{$this->jornadaHash}/ingressar");
 
-        // Concluir 1 módulo (50% por módulo)
+        // Concluir 1 missão (50% por missão)
         $this->withHeaders($this->withAuth())
-            ->post("api/modulos/{$this->modulo1Hash}/concluir");
+            ->post("api/missoes/{$this->missao1Hash}/concluir");
 
         // Concluir 1 aula (33% por aula)
         $this->withHeaders($this->withAuth())
@@ -357,9 +357,9 @@ class InscricoesTest extends ApiTestCase
 
         $db = \Config\Database::connect();
 
-        // Verifica progresso_modulos
-        $pm = $db->table('progresso_modulos')
-            ->where('modulo_id', $this->modulo1Id)
+        // Verifica progresso_missoes
+        $pm = $db->table('progresso_missoes')
+            ->where('missao_id', $this->missao1Id)
             ->where('concluido', 1)
             ->countAllResults();
         $this->assertEquals(1, $pm);
@@ -374,7 +374,7 @@ class InscricoesTest extends ApiTestCase
         // A inscrição deve refletir o último cálculo (aulas = 33%)
         $inscricao = $db->table('inscricoes')
             ->where('usuario_id', 1)
-            ->where('trilha_id', $this->trilhaId)
+            ->where('jornada_id', $this->jornadaId)
             ->get()->getRowArray();
 
         // O último update foi por aula (33%)

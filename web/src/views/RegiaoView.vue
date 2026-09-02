@@ -41,7 +41,7 @@ const totalMissoes = computed(() => resumo.value?.totalMissoes ?? 0)
 const missoesFeitas = computed(() => resumo.value?.missoesConcluidas ?? 0)
 const xpDisponivel = computed(() => resumo.value?.xpDisponivel ?? 0)
 const xpFeito = computed(() => resumo.value?.xpConquistadoRegiao ?? 0)
-const temTrilhas = computed(() => (resumo.value?.totalTrilhas ?? 0) > 0)
+const temJornadas = computed(() => (resumo.value?.totalJornadas ?? 0) > 0)
 
 function entrar() {
   if (regiao.value) router.push(regiao.value.destino)
@@ -92,14 +92,14 @@ function entrar() {
             </span>
             <span v-if="auth.isAuthenticated && xpFeito > 0" class="rv__meter-sub">{{ xpFeito }} conquistados</span>
           </div>
-          <div v-if="temTrilhas" class="rv__meter-row">
+          <div v-if="temJornadas" class="rv__meter-row">
             <span class="rv__meter-lead">{{ missoesFeitas }} de {{ totalMissoes }} missões concluídas</span>
             <span class="rv__meter-pct">{{ percentual }}%</span>
           </div>
-          <div v-if="temTrilhas" class="rv__track"><div class="rv__track-fill" :style="{ transform: `scaleX(${percentual / 100})` }" /></div>
+          <div v-if="temJornadas" class="rv__track"><div class="rv__track-fill" :style="{ transform: `scaleX(${percentual / 100})` }" /></div>
         </div>
 
-        <button v-if="temTrilhas" type="button" class="rv__cta" @click="entrar">
+        <button v-if="temJornadas" type="button" class="rv__cta" @click="entrar">
           {{ percentual > 0 ? 'Continuar em' : 'Entrar em' }} {{ regiao.nome }}
           <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M10 4l6 6-6 6" /></svg>
         </button>
@@ -118,19 +118,19 @@ function entrar() {
         Carregando…
       </p>
 
-      <ol v-else-if="temTrilhas" class="rv__lista">
-        <li v-for="t in resumo!.trilhas" :key="t.hash">
-          <RouterLink :to="`/ava/trilhas/${t.hash}/modulos`" class="rv__linha">
+      <ol v-else-if="temJornadas" class="rv__lista">
+        <li v-for="t in resumo!.jornadas" :key="t.hash">
+          <RouterLink :to="`/ava/jornadas/${t.hash}/missoes`" class="rv__linha">
             <div class="rv__linha-main">
               <div class="rv__linha-head">
                 <span v-if="t.nivel" class="rv__nivel">{{ nivelLabel[t.nivel] || t.nivel }}</span>
-                <span class="rv__linha-meta">{{ t.totalModulos }} missões · {{ t.duracao }}</span>
+                <span class="rv__linha-meta">{{ t.totalMissoes }} missões · {{ t.duracao }}</span>
               </div>
               <p class="rv__linha-titulo">{{ t.titulo }}</p>
             </div>
             <span class="rv__linha-xp">
               <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z" /></svg>
-              {{ t.xpTrilha }} XP
+              {{ t.xpJornada }} XP
             </span>
             <span class="rv__linha-go" :aria-label="t.progresso > 0 ? 'Continuar' : 'Começar'">
               <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M10 4l6 6-6 6" /></svg>

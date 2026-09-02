@@ -5,9 +5,9 @@ namespace Tests\Support\Database\Seeds;
 use App\Database\Factories\EscolaFactory;
 use App\Database\Factories\EventoFactory;
 use App\Database\Factories\MaterialFactory;
-use App\Database\Factories\ModuloFactory;
+use App\Database\Factories\MissaoFactory;
 use App\Database\Factories\NoticiaFactory;
-use App\Database\Factories\TrilhaFactory;
+use App\Database\Factories\JornadaFactory;
 use App\Database\Factories\UserFactory;
 use CodeIgniter\Database\Seeder;
 
@@ -141,21 +141,21 @@ class TestSeeder extends Seeder
             $forge->createTable('etapa_ensino');
         }
 
-        // Recriar tabelas de trilhas e avaliações (garante schema correto em toda execução)
+        // Recriar tabelas de jornadas e avaliações (garante schema correto em toda execução)
         $forge->dropTable('respostas_usuarios', true);
         $forge->dropTable('tentativas_avaliacoes', true);
         $forge->dropTable('alternativas', true);
         $forge->dropTable('questoes', true);
         $forge->dropTable('avaliacoes', true);
         $forge->dropTable('progresso_aulas', true);
-        $forge->dropTable('progresso_modulos', true);
+        $forge->dropTable('progresso_missoes', true);
         $forge->dropTable('inscricoes', true);
         $forge->dropTable('materiais', true);
-        $forge->dropTable('modulos', true);
-        $forge->dropTable('trilhas', true);
+        $forge->dropTable('missoes', true);
+        $forge->dropTable('jornadas', true);
 
-        // Criar tabela trilhas
-        if (! $db->tableExists('trilhas')) {
+        // Criar tabela jornadas
+        if (! $db->tableExists('jornadas')) {
             $forge->addField([
                 'id'                   => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'auto_increment' => true],
                 'hash'                 => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => true],
@@ -175,15 +175,15 @@ class TestSeeder extends Seeder
                 'updated_at'           => ['type' => 'DATETIME', 'null' => true],
             ]);
             $forge->addKey('id', true);
-            $forge->createTable('trilhas');
+            $forge->createTable('jornadas');
         }
 
-        // Criar tabela modulos
-        if (! $db->tableExists('modulos')) {
+        // Criar tabela missoes
+        if (! $db->tableExists('missoes')) {
             $forge->addField([
                 'id'             => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'auto_increment' => true],
                 'hash'           => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => true],
-                'trilha_id'      => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true],
+                'jornada_id'      => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true],
                 'titulo'         => ['type' => 'VARCHAR', 'constraint' => 255],
                 'descricao'      => ['type' => 'TEXT', 'null' => true],
                 'ordem_exibicao' => ['type' => 'INT', 'constraint' => 11, 'default' => 1],
@@ -193,7 +193,7 @@ class TestSeeder extends Seeder
                 'deleted_at'     => ['type' => 'DATETIME', 'null' => true],
             ]);
             $forge->addKey('id', true);
-            $forge->createTable('modulos');
+            $forge->createTable('missoes');
         }
 
         // Criar tabela materiais
@@ -201,7 +201,7 @@ class TestSeeder extends Seeder
             $forge->addField([
                 'id'             => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'auto_increment' => true],
                 'hash'           => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => true],
-                'modulo_id'      => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true],
+                'missao_id'      => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true],
                 'titulo'         => ['type' => 'VARCHAR', 'constraint' => 255],
                 'descricao'      => ['type' => 'TEXT', 'null' => true],
                 'tipo'           => ['type' => 'VARCHAR', 'constraint' => 20, 'default' => 'video'],
@@ -222,7 +222,7 @@ class TestSeeder extends Seeder
                 'id'                   => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'auto_increment' => true],
                 'hash'                 => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => true],
                 'usuario_id'           => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true],
-                'trilha_id'            => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
+                'jornada_id'            => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
                 'evento_id'            => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
                 'percentual_conclusao' => ['type' => 'DECIMAL', 'constraint' => '5,2', 'default' => 0],
                 'data_inscricao'       => ['type' => 'DATETIME', 'null' => true],
@@ -235,19 +235,19 @@ class TestSeeder extends Seeder
             $forge->createTable('inscricoes');
         }
 
-        // Criar tabela progresso_modulos
-        if (! $db->tableExists('progresso_modulos')) {
+        // Criar tabela progresso_missoes
+        if (! $db->tableExists('progresso_missoes')) {
             $forge->addField([
                 'id'             => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'auto_increment' => true],
                 'inscricao_id'   => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true],
-                'modulo_id'      => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true],
+                'missao_id'      => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true],
                 'concluido'      => ['type' => 'BOOLEAN', 'default' => false],
                 'data_conclusao' => ['type' => 'DATETIME', 'null' => true],
                 'created_at'     => ['type' => 'DATETIME', 'null' => true],
                 'updated_at'     => ['type' => 'DATETIME', 'null' => true],
             ]);
             $forge->addKey('id', true);
-            $forge->createTable('progresso_modulos');
+            $forge->createTable('progresso_missoes');
         }
 
         // Criar tabela progresso_aulas
@@ -270,7 +270,7 @@ class TestSeeder extends Seeder
             $forge->addField([
                 'id'             => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'auto_increment' => true],
                 'hash'           => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => true],
-                'modulo_id'      => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true],
+                'missao_id'      => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true],
                 'titulo'         => ['type' => 'VARCHAR', 'constraint' => 255],
                 'descricao'      => ['type' => 'TEXT', 'null' => true],
                 'nota_minima'    => ['type' => 'DECIMAL', 'constraint' => '5,2'],
@@ -571,12 +571,12 @@ class TestSeeder extends Seeder
         if (! $db->tableExists('certificados')) {
             $forge->addField([
                 'id'                  => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'auto_increment' => true],
-                'tipo'                => ['type' => 'ENUM', 'constraint' => ['evento', 'trilha'], 'default' => 'evento'],
+                'tipo'                => ['type' => 'ENUM', 'constraint' => ['evento', 'jornada'], 'default' => 'evento'],
                 'inscricao_evento_id' => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
                 'inscricao_id'        => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
                 'usuario_id'          => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true],
                 'evento_id'           => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
-                'trilha_id'           => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
+                'jornada_id'           => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
                 'hash'                => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => true],
                 'codigo_certificado'  => ['type' => 'VARCHAR', 'constraint' => 64],
                 'carga_horaria'       => ['type' => 'SMALLINT', 'unsigned' => true, 'null' => true],
@@ -595,7 +595,7 @@ class TestSeeder extends Seeder
         $tabelas = [
             'certificados',
             'feedback', 'disparo_logs', 'audit_logs', 'respostas_usuarios', 'tentativas_avaliacoes', 'alternativas', 'questoes', 'avaliacoes',
-            'progresso_aulas', 'progresso_modulos', 'inscricoes', 'materiais', 'modulos', 'trilhas',
+            'progresso_aulas', 'progresso_missoes', 'inscricoes', 'materiais', 'missoes', 'jornadas',
             'inscricoes_eventos', 'eventos', 'noticias', 'configuracoes',
             'perfil_formadores', 'roles_users', 'users', 'escolas', 'tipo_escolas', 'area_conhecimento', 'etapa_ensino', 'banners', 'roles',
         ];
@@ -734,19 +734,19 @@ class TestSeeder extends Seeder
             ['chave' => 'whatsapp_instancia_id', 'valor' => '',       'sensivel' => 0, 'created_at' => $agora, 'updated_at' => $agora],
         ]);
 
-        $trilhaFactory = new TrilhaFactory();
+        $jornadaFactory = new JornadaFactory();
 
-        $db->table('trilhas')->insertBatch([
-            $trilhaFactory->raw([
+        $db->table('jornadas')->insertBatch([
+            $jornadaFactory->raw([
                 'id'                   => 1,
-                'hash'                 => 'trilha_hash_1',
-                'titulo'               => 'Trilha de Teste',
-                'descricao'            => 'Descrição da trilha de teste',
+                'hash'                 => 'jornada_hash_1',
+                'titulo'               => 'Jornada de Teste',
+                'descricao'            => 'Descrição da jornada de teste',
                 'area_conhecimento_id' => 1,
                 'etapa_ensino_id'      => 1,
                 'status'               => 'ativo',
                 'criado_por'           => 1,
-                'slug'                 => 'trilha-de-teste',
+                'slug'                 => 'jornada-de-teste',
                 'area_color'           => 'blue',
                 'publicada'            => true,
                 'restrita'             => false,
@@ -756,15 +756,15 @@ class TestSeeder extends Seeder
             ]),
         ]);
 
-        $moduloFactory = new ModuloFactory();
+        $missaoFactory = new MissaoFactory();
 
-        $db->table('modulos')->insertBatch([
-            $moduloFactory->raw([
+        $db->table('missoes')->insertBatch([
+            $missaoFactory->raw([
                 'id'             => 1,
-                'hash'           => 'modulo_hash_1',
-                'trilha_id'      => 1,
-                'titulo'         => 'Módulo 1 — Introdução',
-                'descricao'      => 'Primeiro módulo da trilha de teste',
+                'hash'           => 'missao_hash_1',
+                'jornada_id'      => 1,
+                'titulo'         => 'Missão 1 — Introdução',
+                'descricao'      => 'Primeira missão da jornada de teste',
                 'ordem_exibicao' => 1,
                 'status'         => 'ativo',
                 'created_at'     => date('Y-m-d H:i:s'),
@@ -778,9 +778,9 @@ class TestSeeder extends Seeder
             $materialFactory->raw([
                 'id'             => 1,
                 'hash'           => 'material_hash_1',
-                'modulo_id'      => 1,
+                'missao_id'      => 1,
                 'titulo'         => 'Aula 1 — Conceitos iniciais',
-                'descricao'      => 'Primeira aula do módulo',
+                'descricao'      => 'Primeira aula da missão',
                 'tipo'           => 'video',
                 'url'            => 'https://www.youtube.com/watch?v=example',
                 'ordem_exibicao' => 1,
@@ -850,7 +850,7 @@ class TestSeeder extends Seeder
             [
                 'id'                   => 1,
                 'hash'                 => 'inscricao_hash1',
-                'trilha_id'            => 1,
+                'jornada_id'            => 1,
                 'usuario_id'           => 3,
                 'percentual_conclusao' => 100,
                 'created_at'           => date('Y-m-d H:i:s'),
@@ -879,7 +879,7 @@ class TestSeeder extends Seeder
                 'inscricao_id'        => null,
                 'usuario_id'          => 3,
                 'evento_id'           => 3,
-                'trilha_id'           => null,
+                'jornada_id'           => null,
                 'codigo_certificado'  => 'abc123testcertificadocodigoexistente00',
                 'carga_horaria'       => 8,
                 'data_emissao'        => date('Y-m-d H:i:s'),
@@ -889,13 +889,13 @@ class TestSeeder extends Seeder
             [
                 'id'                  => 2,
                 'hash'                => 'cert_hash_2',
-                'tipo'                => 'trilha',
+                'tipo'                => 'jornada',
                 'inscricao_evento_id' => null,
                 'inscricao_id'        => 1,
                 'usuario_id'          => 3,
                 'evento_id'           => null,
-                'trilha_id'           => 1,
-                'codigo_certificado'  => 'def456testcertificadotrilhaexistente00',
+                'jornada_id'           => 1,
+                'codigo_certificado'  => 'def456testcertificadojornadaexistente00',
                 'carga_horaria'       => 2,
                 'data_emissao'        => date('Y-m-d H:i:s'),
                 'created_at'          => date('Y-m-d H:i:s'),

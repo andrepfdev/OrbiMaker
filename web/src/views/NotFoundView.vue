@@ -18,7 +18,7 @@ const auth = useAuthStore()
                 </RouterLink>
 
                 <nav class="hidden md:flex items-center gap-1" aria-label="Navegação principal">
-                    <RouterLink to="/trilhas"    class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Trilhas</RouterLink>
+                    <RouterLink to="/jornadas"    class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Jornadas</RouterLink>
                     <RouterLink to="/eventos"    class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Eventos</RouterLink>
                     <RouterLink to="/noticias"   class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Notícias</RouterLink>
                     <RouterLink to="/formadores" class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Formadores</RouterLink>

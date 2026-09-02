@@ -15,7 +15,7 @@ const filtroTipo = ref('todos')
 const opcoesTipo = [
   { label: 'Todos', value: 'todos' },
   { label: 'Eventos', value: 'evento' },
-  { label: 'Trilhas', value: 'trilha' },
+  { label: 'Jornadas', value: 'jornada' },
 ]
 
 const certificadosFiltrados = computed(() => {
@@ -122,16 +122,16 @@ onMounted(() => certStore.carregarMeusCertificados())
         <div>
           <p class="text-[15px] font-semibold text-gray-500 m-0">Nenhum certificado ainda</p>
           <p class="text-[13px] text-gray-400 m-0 mt-1">
-            Conclua trilhas ou participe de eventos para receber certificados.
+            Conclua jornadas ou participe de eventos para receber certificados.
           </p>
         </div>
         <div class="flex gap-3 mt-2">
           <RouterLink
-            to="/ava/trilhas"
+            to="/ava/jornadas"
             class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1B1B4B] text-white text-[13px] font-medium no-underline hover:bg-[#014d2c] transition-colors"
           >
             <i class="pi pi-bookmark" />
-            Ver Trilhas
+            Ver Jornadas
           </RouterLink>
           <RouterLink
             to="/ava/eventos"
@@ -194,7 +194,7 @@ onMounted(() => certStore.carregarMeusCertificados())
                 :class="cert.tipo === 'evento' ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700'"
               >
                 <i :class="cert.tipo === 'evento' ? 'pi pi-calendar' : 'pi pi-bookmark'" />
-                {{ cert.tipo === 'evento' ? 'Evento' : 'Trilha' }}
+                {{ cert.tipo === 'evento' ? 'Evento' : 'Jornada' }}
               </span>
               <span
                 v-if="cert.carga_horaria"
