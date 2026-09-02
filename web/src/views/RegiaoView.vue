@@ -46,6 +46,13 @@ const temJornadas = computed(() => (resumo.value?.totalJornadas ?? 0) > 0)
 function entrar() {
   if (regiao.value) router.push(regiao.value.destino)
 }
+
+function irLogin() {
+  router.push({ path: '/login', query: { redirect: route.fullPath } })
+}
+function sairDaConta() {
+  auth.logout()
+}
 </script>
 
 <template>
@@ -74,6 +81,24 @@ function entrar() {
       >
         <svg v-if="somLigado" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M5 9v6h4l5 4V5L9 9zm11.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm0-8v2a6 6 0 0 1 0 12v2a8 8 0 0 0 0-16z" /></svg>
         <svg v-else viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M5 9v6h4l5 4V5L9 9zm13.6 3L21 9.6 19.4 8 17 10.4 14.6 8 13 9.6 15.4 12 13 14.4 14.6 16 17 13.6 19.4 16 21 14.4z" /></svg>
+      </button>
+      <button
+        v-if="auth.isAuthenticated"
+        type="button"
+        class="rv__auth"
+        @click="sairDaConta"
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3" /></svg>
+        <span class="rv__auth-txt">Sair</span>
+      </button>
+      <button
+        v-else
+        type="button"
+        class="rv__auth"
+        @click="irLogin"
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M14 17l5-5-5-5M19 12H7" /></svg>
+        <span class="rv__auth-txt">Entrar</span>
       </button>
     </header>
 
@@ -224,6 +249,23 @@ function entrar() {
 .rv__xp + .rv__som { margin-left: 10px; }
 .rv__som:hover { color: var(--c-ink); border-color: var(--c-ink); }
 .rv__som.is-on { color: var(--c-ink); border-color: color-mix(in srgb, var(--c) 40%, #fff); background: color-mix(in srgb, var(--c) 8%, #fff); }
+
+.rv__auth {
+  margin-left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: #fff;
+  color: color-mix(in srgb, var(--ink) 60%, var(--c));
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, filter 0.15s ease;
+}
+.rv__auth:hover { color: var(--c-ink); border-color: var(--c-ink); background: color-mix(in srgb, var(--c) 6%, #fff); }
 
 /* ---- hero ---- */
 .rv__hero {
@@ -456,6 +498,8 @@ function entrar() {
   .rv__back svg { width: 17px; height: 17px; }
   .rv__xp .rv__nivel-txt { display: none; }
   .rv__nome { font-size: 44px; }
+  .rv__auth { margin-left: 8px; padding: 8px; gap: 0; }
+  .rv__auth-txt { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rv__art img, .rv__intro > *, .rv__art, .rv__track-fill, .rv__linha-progress, .rv__cta { animation: none; transition: none; }
