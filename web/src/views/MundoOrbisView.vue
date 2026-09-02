@@ -14,12 +14,13 @@ const prefersReduced =
     document.documentElement.classList.contains('reduzir-animacoes'))
 
 function onEnter(regiao: Regiao) {
+  const alvo = `/regiao/${regiao.slug}`
   if (prefersReduced) {
-    router.push(regiao.destino)
+    router.push(alvo)
     return
   }
   flying.value = regiao
-  window.setTimeout(() => router.push(regiao.destino), 720)
+  window.setTimeout(() => router.push(alvo), 720)
 }
 </script>
 

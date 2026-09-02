@@ -20,6 +20,7 @@ use App\Controllers\Api\NoticiasController;
 use App\Controllers\Api\QuestoesController;
 use App\Controllers\Api\TipoEscolaController;
 use App\Controllers\Api\CertificadoController;
+use App\Controllers\Api\RegioesController;
 use App\Controllers\Api\TrilhasController;
 use App\Controllers\Api\UserController;
 use CodeIgniter\Router\RouteCollection;
@@ -56,6 +57,10 @@ $routes->options('api/noticias', [NoticiasController::class, 'index'], ['filter'
 $routes->get('api/noticias', [NoticiasController::class, 'index'], ['filter' => 'cors']);
 $routes->options('api/noticias/(:segment)', [NoticiasController::class, 'show'], ['filter' => 'cors']);
 $routes->get('api/noticias/(:segment)', [NoticiasController::class, 'show'], ['filter' => 'cors']);
+
+// Regiões de Orbis — resumo público (página de destino)
+$routes->options('api/regioes/(:segment)/resumo', [RegioesController::class, 'resumo'], ['filter' => 'cors']);
+$routes->get('api/regioes/(:segment)/resumo', [RegioesController::class, 'resumo'], ['filter' => 'cors']);
 
 // Trilhas — listagem e visualização pública
 $routes->options('api/trilhas', [TrilhasController::class, 'index'], ['filter' => 'cors']);

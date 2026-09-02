@@ -18,6 +18,8 @@ export interface Regiao {
   destino: string
   /** arte isométrica da ilha (em /public/orbi/regioes/) */
   imagem: string
+  /** teaser dos desafios da região (2–3 frases) */
+  narrativa: string
 }
 
 export const regioes: Regiao[] = [
@@ -31,6 +33,7 @@ export const regioes: Regiao[] = [
     pos: { x: 25, y: 17 },
     destino: '/ava/trilhas?regiao=orbicity',
     imagem: '/orbi/regioes/orbicity.png',
+    narrativa: 'A rede de energia caiu e OrbiCity ficou no escuro. Aqui você acende os primeiros LEDs, cria semáforos lógicos e chega a uma iluminação inteligente que reage sozinha ao ambiente.',
   },
   {
     slug: 'orbiwater',
@@ -42,6 +45,7 @@ export const regioes: Regiao[] = [
     pos: { x: 66, y: 16 },
     destino: '/ava/trilhas?regiao=orbiwater',
     imagem: '/orbi/regioes/orbiwater.png',
+    narrativa: 'As comportas de Orbis travaram e o rio parou. Nas missões desta região você mede o nível da água, controla bombas e automatiza a distribuição com sensores.',
   },
   {
     slug: 'orbifactory',
@@ -53,6 +57,7 @@ export const regioes: Regiao[] = [
     pos: { x: 83, y: 40 },
     destino: '/ava/trilhas?regiao=orbifactory',
     imagem: '/orbi/regioes/orbifactory.png',
+    narrativa: 'A linha de montagem de OrbiFactory parou. Você vai programar esteiras, contadores e braços mecânicos para a fábrica voltar a produzir sozinha.',
   },
   {
     slug: 'orbicontrol',
@@ -64,6 +69,7 @@ export const regioes: Regiao[] = [
     pos: { x: 57, y: 40 },
     destino: '/ava/trilhas?regiao=orbicontrol',
     imagem: '/orbi/regioes/orbicontrol.png',
+    narrativa: 'O centro de comando de Orbis perdeu a lógica. Estas missões são sobre condições, estados e automações que decidem sozinhas o que fazer.',
   },
   {
     slug: 'orbilab',
@@ -75,6 +81,7 @@ export const regioes: Regiao[] = [
     pos: { x: 35, y: 44 },
     destino: '/ava/trilhas?regiao=orbilab',
     imagem: '/orbi/regioes/orbilab.png',
+    narrativa: 'Os experimentos de OrbiLab falharam. Aqui a missão é testar hipóteses, coletar dados com sensores e transformar erro em descoberta.',
   },
   {
     slug: 'orbistation',
@@ -86,6 +93,7 @@ export const regioes: Regiao[] = [
     pos: { x: 75, y: 70 },
     destino: '/ava/trilhas?regiao=orbistation',
     imagem: '/orbi/regioes/orbistation.png',
+    narrativa: 'As rotas de Orbis se perderam. Você constrói sistemas de trânsito, controla trens de mesa e sinaliza estações com sensores de presença.',
   },
   {
     slug: 'orbihome',
@@ -97,6 +105,7 @@ export const regioes: Regiao[] = [
     pos: { x: 16, y: 70 },
     destino: '/ava/trilhas?regiao=orbihome',
     imagem: '/orbi/regioes/orbihome.png',
+    narrativa: 'As casas de Orbis ficaram sem automação. Você vai criar luzes que acendem ao entrar, alarmes e pequenos assistentes para o dia a dia.',
   },
   {
     slug: 'orbifarm',
@@ -108,6 +117,7 @@ export const regioes: Regiao[] = [
     pos: { x: 46, y: 78 },
     destino: '/ava/trilhas?regiao=orbifarm',
     imagem: '/orbi/regioes/orbifarm.png',
+    narrativa: 'A colheita de Orbis parou. Nas missões desta região você monitora umidade e temperatura, controla irrigação e cria uma estufa que se cuida sozinha.',
   },
 ]
 

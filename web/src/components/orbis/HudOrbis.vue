@@ -1,88 +1,27 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useAccessibility } from '@/composables/useAccessibility'
+import { useAmbiente } from '@/composables/useAmbiente'
 import { useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
 
-/**
- * Trilha ambiente do mundo de Orbis (web/public/orbi/ambiente.mp3).
- * Áudio: "Maltine" por teefyz / Pixabay (Pixabay Content License — uso livre).
- * Reencodado para ~112 kbps.
- */
-const TRILHA_AMBIENTE = '/orbi/ambiente.mp3'
-const SOM_PREF = 'orbi_som'
+// Trilha ambiente: estado em módulo (useAmbiente) — segue tocando ao ir para /regiao/:slug.
+const { ligado: somLigado, alternar: toggleSom, armarAutoInicio } = useAmbiente()
 
 const { textLevel, highContrast, increaseTextSize, decreaseTextSize, resetTextSize, toggleHighContrast } =
   useAccessibility()
 
 const configAberto = ref(false)
-const somLigado = ref(false)
-const somDisponivel = ref(false)
 const reduzirAnim = ref(document.documentElement.classList.contains('reduzir-animacoes'))
-
-let audio: HTMLAudioElement | null = null
-
-function getAudio(): HTMLAudioElement {
-  if (!audio) {
-    audio = new Audio(TRILHA_AMBIENTE)
-    audio.loop = true
-    audio.volume = 0.32
-    audio.addEventListener('canplaythrough', () => { somDisponivel.value = true })
-    audio.addEventListener('error', () => { somDisponivel.value = false })
-  }
-  return audio
-}
-
-async function tocar() {
-  try {
-    await getAudio().play()
-    somLigado.value = true
-    somDisponivel.value = true
-    try { localStorage.setItem(SOM_PREF, '1') } catch { /* ignore */ }
-  } catch {
-    // Sem arquivo ainda, ou autoplay bloqueado antes de qualquer gesto
-    somLigado.value = false
-  }
-}
-
-function pausar() {
-  audio?.pause()
-  somLigado.value = false
-  try { localStorage.setItem(SOM_PREF, '0') } catch { /* ignore */ }
-}
-
-function toggleSom() {
-  somLigado.value ? pausar() : tocar()
-}
-
-// Autoinício na primeira interação do usuário (browsers bloqueiam autoplay "seco"),
-// a menos que a pessoa tenha desligado o som numa visita anterior.
-function autoIniciar() {
-  window.removeEventListener('pointerdown', autoIniciar)
-  window.removeEventListener('keydown', autoIniciar)
-  let pref: string | null = null
-  try { pref = localStorage.getItem(SOM_PREF) } catch { /* ignore */ }
-  if (pref !== '0') tocar()
-}
 
 function toggleReduzirAnim() {
   reduzirAnim.value = !reduzirAnim.value
   document.documentElement.classList.toggle('reduzir-animacoes', reduzirAnim.value)
 }
 
-onMounted(() => {
-  window.addEventListener('pointerdown', autoIniciar, { once: true })
-  window.addEventListener('keydown', autoIniciar, { once: true })
-})
-
-onBeforeUnmount(() => {
-  window.removeEventListener('pointerdown', autoIniciar)
-  window.removeEventListener('keydown', autoIniciar)
-  audio?.pause()
-  audio = null
-})
+onMounted(armarAutoInicio)
 </script>
 
 <template>

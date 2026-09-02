@@ -22,6 +22,11 @@ const router = createRouter({
       meta: { title: 'Orbi Maker' },
     },
     {
+      path: '/regiao/:slug',
+      component: () => import('@/views/RegiaoView.vue'),
+      meta: { title: 'Região de Orbis — Orbi Maker' },
+    },
+    {
       path: '/login',
       component: () => import('@/views/LoginView.vue'),
     },
