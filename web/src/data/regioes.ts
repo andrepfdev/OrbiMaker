@@ -132,7 +132,7 @@ export const regioes: Regiao[] = [
     destino: '/ava/trilhas?regiao=orbifarm',
     imagem: '/orbi/regioes/orbifarm.png',
     narrativa: 'A colheita de Orbis parou. Nas missões desta região você monitora umidade e temperatura, controla irrigação e cria uma estufa que se cuida sozinha.',
-    disponivel: false,
+    disponivel: true,
   },
 ]
 

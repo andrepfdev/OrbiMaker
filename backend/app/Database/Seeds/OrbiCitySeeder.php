@@ -37,7 +37,7 @@ class OrbiCitySeeder extends Seeder
 
         $trilhaModel = new TrilhaModel();
         $trilhaModel->insert([
-            'titulo'               => 'OrbiCity — Energia e iluminação',
+            'titulo'               => 'OrbiCity · Parte 1 — Energia e iluminação',
             'descricao'            => 'A cidade de Orbis ficou no escuro. Nesta trilha o professor vive quatro missões '
                 . 'de eletrônica e programação — do primeiro LED à rede de iluminação inteligente — no ritmo do '
                 . 'Método Orbi Maker: descobrir, planejar, construir, testar e compartilhar.',
@@ -65,7 +65,7 @@ class OrbiCitySeeder extends Seeder
             $this->inserirQuiz($db, $moduloId, $missao['quiz']);
         }
 
-        echo "OrbiCitySeeder: trilha 'OrbiCity' (iniciante) criada com 4 missões.\n";
+        echo "OrbiCitySeeder: trilha 'OrbiCity · Parte 1' (iniciante) criada com 4 missões.\n";
     }
 
     // ─────────────────────────────────────────────────────────────────

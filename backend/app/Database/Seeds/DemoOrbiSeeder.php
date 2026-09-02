@@ -6,7 +6,9 @@ use CodeIgniter\Database\Seeder;
 
 /**
  * Dados de demonstração do Orbi Maker (não roda em produção).
- * Hoje: a trilha da OrbiCity + o usuário professor de demonstração.
+ *  - usuário professor de demonstração
+ *  - OrbiCity · Parte 1 — Energia e iluminação (OrbiCitySeeder)
+ *  - OrbiCity Partes 2 e 3 + OrbiFarm Parte 1 (OrbiTrilhasExtraSeeder)
  *
  * Uso: php spark db:seed DemoOrbiSeeder
  */
@@ -19,6 +21,7 @@ class DemoOrbiSeeder extends Seeder
         }
 
         $this->call('OrbiCitySeeder');
+        $this->call('OrbiTrilhasExtraSeeder');
 
         echo "DemoOrbiSeeder: concluído.\n";
     }
