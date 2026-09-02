@@ -166,9 +166,11 @@ function alternarTudo() {
 }
 
 const quizCount = computed(() => (jornada.value?.missoes ?? []).filter(m => m.avaliacao).length)
-const bnccTotal = computed(
-  () => new Set((jornada.value?.missoes ?? []).flatMap(m => m.bnccCodigos ?? [])).size,
+const bnccCodigos = computed(
+  () => [...new Set((jornada.value?.missoes ?? []).flatMap(m => m.bnccCodigos ?? []))],
 )
+const bnccTotal = computed(() => bnccCodigos.value.length)
+const mostrarBncc = ref(false)
 
 function habilidadesDaMissao(m: Missao) {
   return (m.bnccCodigos ?? []).map(codigo => ({ codigo, info: bncc.getHabilidade(codigo) }))
@@ -249,22 +251,22 @@ onBeforeUnmount(() => heroObserver?.disconnect())
         class="absolute inset-0 w-full h-full object-cover"
       />
       <!-- Overlay com gradiente direcional: mais escuro à esquerda (texto) → transparente à direita -->
-      <div v-if="jornada.capa" class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/70 to-black/30" />
+      <div v-if="jornada.capa" class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/70 to-black/30" />
       <!-- Segunda camada: reforça a legibilidade na base onde fica o botão -->
       <div v-if="jornada.capa" class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
       <div class="max-w-[1100px] mx-auto px-4 md:px-7 relative z-10">
 
         <!-- Breadcrumb -->
         <nav class="flex items-center gap-1.5 mb-6 overflow-x-auto">
-          <RouterLink to="/ava" class="text-[12px] text-white/45 no-underline hover:text-white/85 transition-colors whitespace-nowrap">AVA</RouterLink>
-          <i class="pi pi-chevron-right text-[9px] text-white/20 shrink-0" />
-          <RouterLink to="/ava/jornadas" class="text-[12px] text-white/45 no-underline hover:text-white/85 transition-colors whitespace-nowrap">Jornadas</RouterLink>
-          <i class="pi pi-chevron-right text-[9px] text-white/20 shrink-0" />
-          <span class="text-[12px] text-white/65 font-medium whitespace-nowrap">{{ jornada.titulo }}</span>
+          <RouterLink to="/ava" class="text-[12px] text-white/60 no-underline hover:text-white/90 transition-colors whitespace-nowrap">AVA</RouterLink>
+          <i class="pi pi-chevron-right text-[9px] text-white/30 shrink-0" aria-hidden="true" />
+          <RouterLink to="/ava/jornadas" class="text-[12px] text-white/60 no-underline hover:text-white/90 transition-colors whitespace-nowrap">Jornadas</RouterLink>
+          <i class="pi pi-chevron-right text-[9px] text-white/30 shrink-0" aria-hidden="true" />
+          <span class="text-[12px] text-white/75 font-medium whitespace-nowrap">{{ jornada.titulo }}</span>
         </nav>
 
         <!-- Grid: info + card -->
-        <div class="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-8 md:gap-10 items-start">
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-8 md:gap-10 items-start md:items-center">
 
           <!-- Esquerda -->
           <div>
@@ -279,8 +281,8 @@ onBeforeUnmount(() => heroObserver?.disconnect())
                   {{ jornada.publicada ? '● Publicada' : '○ Rascunho' }}
                 </span>
               </div>
-              <h1 class="text-[28px] sm:text-[32px] font-extrabold text-white leading-tight mb-3">{{ jornada.titulo }}</h1>
-              <p class="text-[14px] text-white/55 leading-relaxed max-w-2xl mb-5">{{ jornada.descricao }}</p>
+              <h1 class="text-[28px] sm:text-[32px] font-extrabold text-white leading-tight mb-3 text-balance">{{ jornada.titulo }}</h1>
+              <p class="text-[14px] text-white/75 leading-relaxed max-w-xl mb-5 text-pretty">{{ jornada.descricao }}</p>
               <button v-if="isFormador"
                 class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-white/65 bg-white/10 border border-white/15 rounded-lg px-3.5 py-2 cursor-pointer hover:bg-white/18 hover:text-white transition-all"
                 @click="modoEdicao = true; tituloEdit = jornada.titulo; descricaoEdit = jornada.descricao"
@@ -346,14 +348,37 @@ onBeforeUnmount(() => heroObserver?.disconnect())
 
           <!-- Info card -->
           <div ref="heroCardRef" class="bg-white/8 border border-white/12 rounded-[14px] p-5 backdrop-blur-sm flex flex-col gap-3">
-            <div class="flex items-center gap-2.5 text-[13px] text-white/75"><i class="pi pi-box text-white/45 w-4 text-center" /> {{ jornada.missoes.length }} missões</div>
-            <div class="flex items-center gap-2.5 text-[13px] text-white/75"><i class="pi pi-book text-white/45 w-4 text-center" /> {{ totalAulas }} aulas<template v-if="quizCount"> · {{ quizCount }} {{ quizCount === 1 ? 'quiz' : 'quizzes' }}</template></div>
-            <div class="flex items-center gap-2.5 text-[13px] text-white/75"><i class="pi pi-clock text-white/45 w-4 text-center" /> {{ jornada.duracao }}</div>
-            <div v-if="bnccTotal" class="flex items-center gap-2.5 text-[13px] text-white/75"><i class="pi pi-verified text-white/45 w-4 text-center" /> {{ bnccTotal }} {{ bnccTotal === 1 ? 'habilidade BNCC' : 'habilidades BNCC' }}</div>
-            <div class="flex items-center gap-2.5 text-[13px] text-white/75"><i class="pi pi-user text-white/45 w-4 text-center" /> {{ jornada.formador }}</div>
+            <div class="flex items-center gap-2.5 text-[13px] text-white/75"><i class="pi pi-box text-white/60 w-4 text-center" /> {{ jornada.missoes.length }} missões</div>
+            <div class="flex items-center gap-2.5 text-[13px] text-white/75"><i class="pi pi-book text-white/60 w-4 text-center" /> {{ totalAulas }} aulas<template v-if="quizCount"> · {{ quizCount }} {{ quizCount === 1 ? 'avaliação' : 'avaliações' }}</template></div>
+            <div class="flex items-center gap-2.5 text-[13px] text-white/75"><i class="pi pi-clock text-white/60 w-4 text-center" /> {{ jornada.duracao }}</div>
 
-            <!-- Progresso (apenas logado + não formador) -->
-            <template v-if="logado && !isFormador">
+            <!-- Habilidades BNCC — clicável, abre a lista dos códigos -->
+            <div v-if="bnccTotal">
+              <button
+                class="flex items-center gap-2.5 w-full text-left text-[13px] text-white/75 bg-transparent border-none cursor-pointer p-0 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded"
+                :aria-expanded="mostrarBncc"
+                @click="mostrarBncc = !mostrarBncc"
+              >
+                <i class="pi pi-verified text-white/60 w-4 text-center" />
+                {{ bnccTotal }} {{ bnccTotal === 1 ? 'habilidade BNCC' : 'habilidades BNCC' }}
+                <i class="pi pi-chevron-down text-[10px] text-white/50 transition-transform" :class="{ 'rotate-180': mostrarBncc }" />
+              </button>
+              <div v-if="mostrarBncc" class="mt-2 ml-[26px] flex flex-wrap gap-1.5">
+                <span
+                  v-for="c in bnccCodigos"
+                  :key="c"
+                  class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/12 text-white/85 border border-white/15"
+                  :title="bncc.getHabilidade(c) ? `${bncc.getHabilidade(c)!.eixo} — ${bncc.getHabilidade(c)!.texto}` : 'BNCC Computação'"
+                >
+                  {{ c }}
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 text-[13px] text-white/75"><i class="pi pi-user text-white/60 w-4 text-center" /> {{ jornada.formador }}</div>
+
+            <!-- Progresso — só depois de começar -->
+            <template v-if="logado && !isFormador && progresso > 0">
               <div class="h-px bg-white/10" />
               <div class="flex justify-between text-[12px] text-white/60">
                 <span>Progresso</span>
