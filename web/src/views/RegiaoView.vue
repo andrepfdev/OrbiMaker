@@ -32,6 +32,10 @@ async function carregar() {
 onMounted(() => { carregar(); armarAutoInicio() })
 watch(slug, carregar)
 
+/** Regiões cujo tom é claro o bastante para exigir texto escuro no botão. */
+const REGIOES_CLARAS = new Set(['orbicity', 'orbifarm', 'orbiwater', 'orbistation'])
+const ctaFg = computed(() => (REGIOES_CLARAS.has(slug.value) ? '#14143a' : '#ffffff'))
+
 const percentual = computed(() => resumo.value?.percentual ?? 0)
 const totalMissoes = computed(() => resumo.value?.totalMissoes ?? 0)
 const missoesFeitas = computed(() => resumo.value?.missoesConcluidas ?? 0)
@@ -45,7 +49,7 @@ function entrar() {
 </script>
 
 <template>
-  <div v-if="regiao" class="rv" :style="{ '--c': regiao.corVar }">
+  <div v-if="regiao" class="rv" :style="{ '--c': regiao.corVar, '--cta-fg': ctaFg }">
     <div class="rv__glow" aria-hidden="true" />
 
     <header class="rv__top">
@@ -58,7 +62,7 @@ function entrar() {
       </RouterLink>
       <span v-if="auth.isAuthenticated" class="rv__xp">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z" /></svg>
-        {{ auth.xp }} XP · {{ auth.nivel }}
+        {{ auth.xp }} XP<span class="rv__nivel-txt"> · {{ auth.nivel }}</span>
       </span>
       <button
         type="button"
@@ -147,6 +151,8 @@ function entrar() {
 <style scoped>
 .rv {
   --ink: #16163a;
+  /* versão legível do tom da região para TEXTO sobre fundo claro (≥ 4.5:1) */
+  --c-ink: color-mix(in srgb, var(--c) 50%, #14143a);
   --hair: color-mix(in srgb, var(--c) 16%, #e7e4f2);
   position: relative;
   min-height: 100dvh;
@@ -187,7 +193,7 @@ function entrar() {
   color: color-mix(in srgb, var(--ink) 62%, var(--c));
   text-decoration: none;
 }
-.rv__back:hover { color: var(--c); }
+.rv__back:hover { color: var(--c-ink); }
 .rv__xp {
   margin-left: auto;
   display: inline-flex;
@@ -195,11 +201,13 @@ function entrar() {
   gap: 6px;
   font-size: 12px;
   font-weight: 800;
+  white-space: nowrap;
   color: #7a5c00;
   background: var(--orbi-yellow);
   padding: 6px 13px;
   border-radius: 999px;
 }
+.rv__xp .rv__nivel-txt { opacity: 0.75; }
 .rv__som {
   margin-left: auto;
   display: grid;
@@ -214,8 +222,8 @@ function entrar() {
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 .rv__xp + .rv__som { margin-left: 10px; }
-.rv__som:hover { color: var(--c); border-color: var(--c); }
-.rv__som.is-on { color: var(--c); border-color: color-mix(in srgb, var(--c) 40%, #fff); background: color-mix(in srgb, var(--c) 8%, #fff); }
+.rv__som:hover { color: var(--c-ink); border-color: var(--c-ink); }
+.rv__som.is-on { color: var(--c-ink); border-color: color-mix(in srgb, var(--c) 40%, #fff); background: color-mix(in srgb, var(--c) 8%, #fff); }
 
 /* ---- hero ---- */
 .rv__hero {
@@ -242,7 +250,7 @@ function entrar() {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--c);
+  color: var(--c-ink);
   margin: 14px 0 18px;
 }
 .rv__narrativa {
@@ -269,7 +277,7 @@ function entrar() {
   font-family: 'Poppins', sans-serif;
   font-weight: 800;
   font-size: 16px;
-  color: var(--c);
+  color: var(--c-ink);
 }
 .rv__track {
   height: 6px;
@@ -296,7 +304,7 @@ function entrar() {
   font-family: 'Poppins', sans-serif;
   font-weight: 800;
   font-size: 15.5px;
-  color: #fff;
+  color: var(--cta-fg, #fff);
   background: var(--c);
   padding: 14px 26px;
   border-radius: 14px;
@@ -331,7 +339,7 @@ function entrar() {
   margin: 0 0 8px;
 }
 .rv__status { display: flex; align-items: center; gap: 9px; font-size: 14px; color: color-mix(in srgb, var(--ink) 55%, #fff); }
-.rv__spin { animation: rv-spin 0.8s linear infinite; color: var(--c); }
+.rv__spin { animation: rv-spin 0.8s linear infinite; color: var(--c-ink); }
 
 .rv__lista { list-style: none; margin: 12px 0 0; padding: 0; }
 .rv__lista li { border-top: 1px solid var(--hair); }
@@ -342,12 +350,13 @@ function entrar() {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 20px 6px;
+  padding: 20px 8px;
+  border-radius: 12px;
   text-decoration: none;
   color: inherit;
-  transition: background 0.15s ease, padding-left 0.15s ease;
+  transition: background 0.15s ease;
 }
-.rv__linha:hover { background: color-mix(in srgb, var(--c) 6%, transparent); padding-left: 14px; }
+.rv__linha:hover { background: color-mix(in srgb, var(--c) 7%, transparent); }
 .rv__linha-main { flex: 1; min-width: 0; }
 .rv__linha-head { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
 .rv__nivel {
@@ -355,7 +364,7 @@ function entrar() {
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--c);
+  color: var(--c-ink);
   background: color-mix(in srgb, var(--c) 12%, #fff);
   padding: 3px 9px;
   border-radius: 999px;
@@ -388,12 +397,12 @@ function entrar() {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  color: var(--c);
+  color: var(--c-ink);
   background: color-mix(in srgb, var(--c) 12%, #fff);
   transition: background 0.15s ease, transform 0.15s ease;
   flex-shrink: 0;
 }
-.rv__linha:hover .rv__linha-go { background: var(--c); color: #fff; transform: translateX(2px); }
+.rv__linha:hover .rv__linha-go { background: var(--c-ink); color: #fff; transform: translateX(2px); }
 .rv__linha-progress {
   position: absolute;
   left: 0;
@@ -417,7 +426,7 @@ function entrar() {
   margin-top: 8px;
   font-weight: 700;
   font-size: 13.5px;
-  color: var(--c);
+  color: var(--c-ink);
   text-decoration: none;
 }
 .rv__breve-link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -440,6 +449,13 @@ function entrar() {
   .rv__art { order: -1; }
   .rv__art img { max-width: 320px; }
   .rv__narrativa { max-width: none; }
+}
+@media (max-width: 460px) {
+  .rv__top { gap: 12px; padding-top: 16px; }
+  .rv__back { font-size: 0; gap: 0; }
+  .rv__back svg { width: 17px; height: 17px; }
+  .rv__xp .rv__nivel-txt { display: none; }
+  .rv__nome { font-size: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rv__art img, .rv__intro > *, .rv__art, .rv__track-fill, .rv__linha-progress, .rv__cta { animation: none; transition: none; }
