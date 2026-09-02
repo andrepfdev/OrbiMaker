@@ -142,6 +142,13 @@ export const useTrilhasStore = defineStore('trilhas', () => {
           trilhas.value.push(t)
         }
       }
+      // Descarta cópias obsoletas: mesma trilha (slug) com hash antigo — acontece
+      // quando o backend recria a trilha (reseed) e o hash muda.
+      const hashPorSlug = new Map(lista.filter(t => t.slug).map(t => [t.slug, t.hash]))
+      trilhas.value = trilhas.value.filter((t) => {
+        const atual = hashPorSlug.get(t.slug)
+        return !atual || atual === t.hash
+      })
       // Reordena para manter a ordem da API (mais recentes primeiro)
       const listaHashes = lista.map(t => t.hash)
       trilhas.value.sort((a, b) => {
