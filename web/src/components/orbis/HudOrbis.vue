@@ -27,7 +27,7 @@ onMounted(armarAutoInicio)
 <template>
   <div class="hud">
     <RouterLink to="/" class="hud__logo" aria-label="Orbi Maker — início">
-      <img src="/orbi/logo_orbi_maker.webp" width="400" height="230" alt="Orbi Maker" />
+      <img src="/images/logo-orbi-white.webp" width="440" height="253" alt="Orbi Maker" />
     </RouterLink>
 
     <div class="hud__actions">
@@ -95,11 +95,13 @@ onMounted(armarAutoInicio)
   position: absolute;
   top: 18px;
   left: 20px;
+  display: flex;
 }
 .hud__logo img {
-  height: 40px;
+  height: 34px;
   width: auto;
-  filter: drop-shadow(0 4px 10px rgba(20, 20, 60, 0.25));
+  display: block;
+  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.45));
 }
 
 @media (max-width: 640px) {
@@ -126,17 +128,17 @@ onMounted(armarAutoInicio)
   height: 38px;
   padding: 0 12px;
   border-radius: 999px;
-  border: 0;
-  background: rgba(20, 20, 60, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.1);
   color: #fff;
   font-weight: 700;
   font-size: 13px;
   text-decoration: none;
   cursor: pointer;
-  backdrop-filter: blur(6px);
-  transition: background 0.15s ease;
+  backdrop-filter: blur(10px);
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
-.hud__btn:hover { background: rgba(20, 20, 60, 0.6); }
+.hud__btn:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.24); }
 .hud__btn:focus-visible { outline: 3px solid var(--orbi-yellow); outline-offset: 2px; }
 
 .hud__btn--xp {

@@ -114,15 +114,16 @@ const style = computed(() => ({
   left: 50%;
   top: calc(50% + clamp(22px, 4vmin, 40px));
   transform: translateX(-50%);
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(20, 20, 60, 0.55);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.3px;
   white-space: nowrap;
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(6px);
   pointer-events: none;
 }
 

@@ -213,10 +213,14 @@ onBeforeUnmount(() => {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(180deg, #bfe4ff 0%, #8ec9f5 45%, #6aa9e6 100%);
-}
-.dark .mundo {
-  background: linear-gradient(180deg, #10102e 0%, #171744 55%, #1e1e57 100%);
+  /* O planeta Orbis flutua no espaço, não sob um céu diurno: fundo cósmico
+     na família do roxo da marca, com nebulosa no topo e vinheta que assenta
+     o planeta no centro do quadro. */
+  background:
+    radial-gradient(circle at 50% 46%, transparent 38%, rgba(5, 4, 18, 0.62) 100%),
+    radial-gradient(120% 75% at 50% 4%, #2a1e5c 0%, transparent 58%),
+    radial-gradient(90% 65% at 50% 116%, #07071c 0%, transparent 55%),
+    linear-gradient(180deg, #14123a 0%, #191541 48%, #0c0a24 100%);
 }
 
 .mundo__sky,
@@ -225,23 +229,31 @@ onBeforeUnmount(() => {
   inset: -6%;
   pointer-events: none;
 }
+/* Nebulosa: nuvens de gás em roxo da marca + um calor de amarelo ao fundo. */
 .mundo__sky {
   background:
-    radial-gradient(60% 40% at 20% 12%, rgba(255, 255, 255, 0.55), transparent 70%),
-    radial-gradient(45% 35% at 82% 22%, rgba(255, 255, 255, 0.35), transparent 70%);
+    radial-gradient(52% 40% at 20% 14%, color-mix(in srgb, var(--orbi-purple) 55%, transparent), transparent 72%),
+    radial-gradient(46% 36% at 84% 20%, color-mix(in srgb, #4834a6 60%, transparent), transparent 74%),
+    radial-gradient(42% 32% at 66% 82%, color-mix(in srgb, var(--orbi-yellow) 14%, transparent), transparent 72%);
+  opacity: 0.6;
+  mix-blend-mode: screen;
   transform: translate3d(calc(var(--par-x) * -14px), calc(var(--par-y) * -14px), 0);
 }
 .mundo__stars {
+  /* Campo de estrelas: um tile SVG de pontinhos brancos espalhados (a poeira
+     distante) + algumas estrelas maiores por cima, com o brilho amarelo da
+     marca em uma delas, para dar profundidade. */
   background-image:
-    radial-gradient(2px 2px at 12% 30%, rgba(255, 255, 255, 0.9), transparent),
-    radial-gradient(2px 2px at 68% 12%, rgba(255, 255, 255, 0.8), transparent),
-    radial-gradient(1.5px 1.5px at 40% 70%, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(1.5px 1.5px at 85% 62%, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(2px 2px at 25% 85%, rgba(255, 255, 255, 0.8), transparent);
-  opacity: 0.5;
+    radial-gradient(2.5px 2.5px at 12% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 68% 13%, rgba(255, 255, 255, 0.92), transparent),
+    radial-gradient(2px 2px at 25% 84%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.8px 1.8px at 85% 62%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(3px 3px at 78% 84%, color-mix(in srgb, var(--orbi-yellow) 55%, #fff), transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Ccircle cx='103.6' cy='48.3' r='0.5' fill='%23fff' opacity='0.39'/%3E%3Ccircle cx='171.5' cy='117.0' r='0.5' fill='%23fff' opacity='0.9'/%3E%3Ccircle cx='68.7' cy='27.5' r='1.1' fill='%23fff' opacity='0.39'/%3E%3Ccircle cx='29.0' cy='135.8' r='0.6' fill='%23fff' opacity='0.92'/%3E%3Ccircle cx='201.8' cy='186.6' r='0.5' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='126.9' cy='312.4' r='0.5' fill='%23fff' opacity='0.68'/%3E%3Ccircle cx='42.6' cy='134.1' r='0.6' fill='%23fff' opacity='0.69'/%3E%3Ccircle cx='179.3' cy='218.2' r='0.6' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='204.5' cy='119.2' r='0.6' fill='%23fff' opacity='0.69'/%3E%3Ccircle cx='198.1' cy='158.9' r='1.1' fill='%23fff' opacity='0.82'/%3E%3Ccircle cx='149.0' cy='295.5' r='1.0' fill='%23fff' opacity='0.53'/%3E%3Ccircle cx='254.2' cy='223.7' r='0.8' fill='%23fff' opacity='0.4'/%3E%3Ccircle cx='96.1' cy='158.4' r='1.0' fill='%23fff' opacity='0.79'/%3E%3Ccircle cx='92.1' cy='313.7' r='0.6' fill='%23fff' opacity='0.66'/%3E%3Ccircle cx='52.8' cy='109.5' r='1.3' fill='%23fff' opacity='0.6'/%3E%3Ccircle cx='307.8' cy='24.8' r='1.0' fill='%23fff' opacity='0.55'/%3E%3Ccircle cx='112.1' cy='158.9' r='1.3' fill='%23fff' opacity='0.39'/%3E%3Ccircle cx='30.0' cy='86.4' r='0.6' fill='%23fff' opacity='0.39'/%3E%3Ccircle cx='224.5' cy='207.1' r='1.3' fill='%23fff' opacity='0.52'/%3E%3Ccircle cx='123.5' cy='214.0' r='0.5' fill='%23fff' opacity='0.91'/%3E%3Ccircle cx='113.7' cy='195.5' r='1.3' fill='%23fff' opacity='0.39'/%3E%3Ccircle cx='245.8' cy='41.4' r='0.8' fill='%23fff' opacity='0.59'/%3E%3Ccircle cx='293.4' cy='158.9' r='0.7' fill='%23fff' opacity='0.62'/%3E%3Ccircle cx='175.8' cy='282.7' r='1.1' fill='%23fff' opacity='0.87'/%3E%3Ccircle cx='89.1' cy='132.9' r='1.0' fill='%23fff' opacity='0.76'/%3E%3Ccircle cx='121.7' cy='73.8' r='0.6' fill='%23fff' opacity='0.46'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  opacity: 0.9;
   transform: translate3d(calc(var(--par-x) * -26px), calc(var(--par-y) * -26px), 0);
 }
-.dark .mundo__stars { opacity: 0.9; }
 
 .mundo__stage {
   position: absolute;
@@ -263,7 +275,10 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 40px 60px rgba(20, 20, 70, 0.35));
+  /* No espaço o planeta é a única fonte de luz: sombra funda + um halo de marca. */
+  filter:
+    drop-shadow(0 34px 70px rgba(0, 0, 8, 0.55))
+    drop-shadow(0 0 60px color-mix(in srgb, var(--orbi-purple) 45%, transparent));
   user-select: none;
 }
 
@@ -287,13 +302,14 @@ onBeforeUnmount(() => {
   bottom: 64px;
   transform: translateX(-50%);
   margin: 0;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(18, 18, 46, 0.66);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92);
   font-size: 12.5px;
   font-weight: 600;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(8px);
   white-space: nowrap;
 }
 
@@ -425,9 +441,11 @@ onBeforeUnmount(() => {
 .orbis-grid {
   min-height: 100dvh;
   padding: 92px 20px 56px;
-  background: linear-gradient(180deg, #bfe4ff, #6aa9e6);
+  /* mesmo cosmos do mapa, para as duas versões contarem a mesma história */
+  background:
+    radial-gradient(120% 60% at 50% 0%, #2a1e5c 0%, transparent 60%),
+    linear-gradient(180deg, #14123a 0%, #100d2e 60%, #0c0a24 100%);
 }
-.dark .orbis-grid { background: linear-gradient(180deg, #10102e, #1e1e57); }
 
 .orbis-grid__title {
   font-size: 26px;
