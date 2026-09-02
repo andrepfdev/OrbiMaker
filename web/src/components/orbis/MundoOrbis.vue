@@ -21,15 +21,26 @@ function refreshMode() {
   simpleMode.value = Boolean(mqReduce?.matches || mqSmall?.matches)
 }
 
+let parallaxRaf = 0
+
 function onPointerMove(e: PointerEvent) {
   if (simpleMode.value || pending.value) return
-  const w = window.innerWidth
-  const h = window.innerHeight
-  par.x = (e.clientX / w - 0.5) * 2
-  par.y = (e.clientY / h - 0.5) * 2
+  // Coalesce em um frame: sem isto, cada pointermove dispara update reativo +
+  // recálculo de estilo + composite nas camadas do parallax.
+  if (parallaxRaf) return
+  const { clientX, clientY } = e
+  parallaxRaf = requestAnimationFrame(() => {
+    parallaxRaf = 0
+    par.x = (clientX / window.innerWidth - 0.5) * 2
+    par.y = (clientY / window.innerHeight - 0.5) * 2
+  })
 }
 
 function onPointerLeave() {
+  if (parallaxRaf) {
+    cancelAnimationFrame(parallaxRaf)
+    parallaxRaf = 0
+  }
   par.x = 0
   par.y = 0
 }
@@ -125,6 +136,7 @@ onBeforeUnmount(() => {
     @pointermove="onPointerMove"
     @pointerleave="onPointerLeave"
   >
+    <h1 class="sr-only">Explore o planeta Orbis — escolha uma região para começar a jornada Maker</h1>
     <div class="mundo__sky" aria-hidden="true" />
     <div class="mundo__stars" aria-hidden="true" />
 
@@ -132,7 +144,9 @@ onBeforeUnmount(() => {
       <div class="mundo__planet-wrap">
         <img
           class="mundo__planet"
-          src="/orbi/planeta_orbis.png"
+          src="/orbi/planeta_orbis.webp"
+          width="889"
+          height="878"
           alt="Planeta Orbis com suas oito regiões flutuantes"
           draggable="false"
         />
@@ -149,7 +163,9 @@ onBeforeUnmount(() => {
       <img
         class="mundo__mascote"
         :class="{ 'is-talking': pending }"
-        src="/orbi/robo.png"
+        src="/orbi/robo.webp"
+        width="440"
+        height="638"
         alt=""
         aria-hidden="true"
         draggable="false"
@@ -171,14 +187,23 @@ onBeforeUnmount(() => {
     :aria-label="'Confirmar viagem a ' + pending.nome"
     :style="{ '--c': pending.corVar }"
   >
-    <p class="fala__title">Vamos para <strong>{{ pending.nome }}</strong>?</p>
+    <p class="fala__title">
+      <template v-if="pending.disponivel">Vamos para <strong>{{ pending.nome }}</strong>?</template>
+      <template v-else><strong>{{ pending.nome }}</strong> está chegando</template>
+    </p>
     <p class="fala__area">{{ pending.area }}</p>
-    <p class="fala__tag">{{ pending.tagline }}</p>
+    <p class="fala__tag">
+      {{ pending.disponivel
+        ? pending.tagline
+        : 'As missões desta região ainda estão em preparação. Você pode dar uma espiada no que vem por aí.' }}
+    </p>
     <div class="fala__actions">
       <button ref="confirmBtn" type="button" class="fala__go" @click="confirmEnter">
-        Vamos! 🚀
+        {{ pending.disponivel ? 'Vamos! 🚀' : 'Espiar' }}
       </button>
-      <button type="button" class="fala__cancel" @click="cancelEnter">Agora não</button>
+      <button type="button" class="fala__cancel" @click="cancelEnter">
+        {{ pending.disponivel ? 'Agora não' : 'Voltar ao mapa' }}
+      </button>
     </div>
   </div>
 </template>
@@ -199,7 +224,6 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: -6%;
   pointer-events: none;
-  will-change: transform;
 }
 .mundo__sky {
   background:
@@ -265,12 +289,24 @@ onBeforeUnmount(() => {
   margin: 0;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(20, 20, 60, 0.35);
+  background: rgba(18, 18, 46, 0.66);
   color: #fff;
   font-size: 12.5px;
   font-weight: 600;
   backdrop-filter: blur(4px);
   white-space: nowrap;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------------- balão de fala ---------------- */

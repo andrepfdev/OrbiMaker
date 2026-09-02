@@ -69,7 +69,7 @@ function isAtivo(to: string) {
 
         <!-- Brand -->
         <RouterLink :to="homeLink" class="flex items-center gap-2.5 no-underline shrink-0">
-          <img src="/images/logo-orbi.png" alt="Orbi Maker" class="h-[34px] w-auto" />
+          <img src="/images/logo-orbi.webp" width="400" height="230" alt="Orbi Maker" class="h-[34px] w-auto" />
         </RouterLink>
 
         <!-- Nav central (desktop) -->

@@ -20,18 +20,21 @@ const style = computed(() => ({
 <template>
   <button
     class="ilha-hotspot"
-    :class="{ 'is-active': active }"
+    :class="{ 'is-active': active, 'is-soon': !regiao.disponivel }"
     :style="style"
     type="button"
-    :aria-label="`Entrar em ${regiao.nome} — ${regiao.area}`"
+    :aria-label="regiao.disponivel
+      ? `Entrar em ${regiao.nome} — ${regiao.area}`
+      : `${regiao.nome} — ${regiao.area} · em breve`"
     @click="emit('select', regiao)"
   >
     <span class="ilha-hotspot__pulse" aria-hidden="true" />
     <span class="ilha-hotspot__dot" aria-hidden="true" />
+    <span v-if="!regiao.disponivel" class="ilha-hotspot__soon" aria-hidden="true">Em breve</span>
     <span class="ilha-hotspot__label">
       <span class="ilha-hotspot__nome">{{ regiao.nome }}</span>
       <span class="ilha-hotspot__area">{{ regiao.area }}</span>
-      <span class="ilha-hotspot__tag">{{ regiao.tagline }}</span>
+      <span class="ilha-hotspot__tag">{{ regiao.disponivel ? regiao.tagline : 'Missões desta região chegam em breve.' }}</span>
     </span>
   </button>
 </template>
@@ -89,6 +92,38 @@ const style = computed(() => ({
 .ilha-hotspot:focus-visible {
   outline: 3px solid var(--c);
   outline-offset: 4px;
+}
+
+/* Regiões ainda sem trilha: marcador permanente para não prometer viagem vazia */
+.ilha-hotspot.is-soon {
+  cursor: default;
+}
+.ilha-hotspot.is-soon .ilha-hotspot__dot {
+  opacity: 0.5;
+  transform: scale(0.7);
+  background: color-mix(in srgb, var(--c) 30%, #9aa4b2);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+.ilha-hotspot.is-soon:hover .ilha-hotspot__pulse,
+.ilha-hotspot.is-soon:focus-visible .ilha-hotspot__pulse {
+  animation: none;
+  opacity: 0.4;
+}
+.ilha-hotspot__soon {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + clamp(22px, 4vmin, 40px));
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(20, 20, 60, 0.55);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  backdrop-filter: blur(3px);
+  pointer-events: none;
 }
 
 .ilha-hotspot__label {

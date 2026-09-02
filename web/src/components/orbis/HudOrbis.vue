@@ -27,7 +27,7 @@ onMounted(armarAutoInicio)
 <template>
   <div class="hud">
     <RouterLink to="/" class="hud__logo" aria-label="Orbi Maker — início">
-      <img src="/orbi/logo_orbi_maker.png" alt="Orbi Maker" />
+      <img src="/orbi/logo_orbi_maker.webp" width="400" height="230" alt="Orbi Maker" />
     </RouterLink>
 
     <div class="hud__actions">

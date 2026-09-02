@@ -85,6 +85,15 @@ const coverMap: Record<string, string> = {
   teal: 'from-teal-50 to-teal-100', amber: 'from-amber-50 to-amber-100',
   red: 'from-red-50 to-red-100', purple: 'from-purple-50 to-purple-100',
 }
+const COVER_FALLBACK = 'from-slate-50 to-slate-100'
+function coverClass(areaColor: string) {
+  return coverMap[areaColor] ?? COVER_FALLBACK
+}
+
+// Região pedida na URL que ainda não tem nenhuma trilha publicada (não é filtro).
+const regiaoSemConteudo = computed(
+  () => !!regiao.value && !isFormador.value && trilhasBase.value.length === 0,
+)
 const nivelLabel: Record<string, string> = {
   iniciante: 'Iniciante', intermediario: 'Intermediário', avancado: 'Avançado',
 }
@@ -134,6 +143,7 @@ const nivelBadge: Record<string, string> = {
           <input
             v-model="termoBusca"
             type="search"
+            aria-label="Buscar trilhas por título"
             placeholder="Buscar por título..."
             class="w-full h-9 pl-8 pr-3 border border-[#E3E6E8] rounded-lg text-[13px] bg-[#F8F9F9] text-[#3C3F41] outline-none focus:border-[#6A42C2] focus:bg-white transition-colors"
           />
@@ -177,7 +187,26 @@ const nivelBadge: Record<string, string> = {
         <p class="text-[14px] m-0">Carregando trilhas...</p>
       </div>
 
-      <!-- Sem resultados -->
+      <!-- Região pedida ainda sem trilha publicada (não é filtro do usuário) -->
+      <div v-else-if="regiaoSemConteudo" class="flex flex-col items-center justify-center py-16 text-center gap-4">
+        <div class="w-16 h-16 bg-violet-50 rounded-full flex items-center justify-center text-[22px] text-[#6A42C2]">
+          <i class="pi pi-compass" />
+        </div>
+        <p class="text-[16px] font-semibold text-[#3C3F41] m-0">
+          As missões de {{ regiao!.nome }} estão sendo preparadas
+        </p>
+        <p class="text-[13px] text-[#9199A1] m-0 max-w-sm">
+          {{ regiao!.area }} chega em breve. Enquanto isso, comece pelas trilhas que já estão no ar.
+        </p>
+        <RouterLink
+          to="/ava/trilhas"
+          class="px-4 py-2 rounded-lg bg-[#6A42C2] hover:bg-[#5A34AD] text-white text-[13px] font-semibold no-underline transition-colors"
+        >
+          Ver todas as trilhas
+        </RouterLink>
+      </div>
+
+      <!-- Sem resultados (filtros do usuário) -->
       <div v-else-if="trilhasFiltradas.length === 0" class="flex flex-col items-center justify-center py-16 text-center gap-4">
         <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-[22px] text-[#BABFC4]">
           <i class="pi pi-search" />
@@ -215,7 +244,7 @@ const nivelBadge: Record<string, string> = {
                 class="trilha-card bg-white border border-[#E3E6E8] rounded-xl overflow-hidden no-underline flex flex-col"
               >
                 <!-- Capa -->
-                <div class="h-24 flex items-center justify-center bg-gradient-to-br relative overflow-hidden" :class="coverMap[trilha.areaColor]">
+                <div class="h-24 flex items-center justify-center bg-gradient-to-br relative overflow-hidden" :class="coverClass(trilha.areaColor)">
                   <img v-if="trilha.capa" :src="trilha.capa" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" alt="" />
                   <i v-else class="pi pi-bookmark text-[28px] opacity-20 text-[#0C0D0E]" />
                   <span v-if="isFormador" class="absolute top-2.5 right-2.5 text-[10px] font-bold px-2 py-0.5 rounded-full z-10"
@@ -245,9 +274,19 @@ const nivelBadge: Record<string, string> = {
                   <h2 class="text-[14px] font-bold text-[#0C0D0E] leading-snug m-0">{{ trilha.titulo }}</h2>
                   <p class="text-[12px] text-[#6A737C] leading-relaxed line-clamp-2 m-0 flex-1">{{ trilha.descricao }}</p>
 
-                  <!-- Progresso (professor) -->
-                  <div v-if="!isFormador" class="flex items-center gap-2">
-                    <div class="flex-1 h-[5px] bg-[#E3E6E8] rounded-full overflow-hidden">
+                  <!-- Progresso: só para professor autenticado e já iniciado -->
+                  <div
+                    v-if="!isFormador && authStore.isAuthenticated && store.getProgresso(trilha.hash) > 0"
+                    class="flex items-center gap-2"
+                  >
+                    <div
+                      class="flex-1 h-[5px] bg-[#E3E6E8] rounded-full overflow-hidden"
+                      role="progressbar"
+                      aria-label="Progresso na trilha"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      :aria-valuenow="store.getProgresso(trilha.hash)"
+                    >
                       <div class="h-full bg-[#6A42C2] rounded-full transition-all duration-500" :style="{ width: `${store.getProgresso(trilha.hash)}%` }" />
                     </div>
                     <span class="text-[11px] font-bold text-[#6A42C2] min-w-[28px]">{{ store.getProgresso(trilha.hash) }}%</span>
@@ -285,8 +324,6 @@ const nivelBadge: Record<string, string> = {
 <style scoped>
 .trilha-card {
   transition: box-shadow 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-  will-change: transform;
-  transform: translateZ(0);
 }
 .trilha-card:hover {
   border-color: #cfc4ef;
