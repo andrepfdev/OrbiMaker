@@ -76,6 +76,23 @@ const style = computed(() => ({
   transition: opacity 0.25s ease;
 }
 
+/* Repouso: regiões abertas já mostram um farol discreto — é o único sinal de
+   que a ilha é clicável e destaca onde dá pra ir agora. Núcleo branco para
+   ler sobre qualquer ilha (inclusive as douradas). */
+.ilha-hotspot:not(.is-soon) .ilha-hotspot__dot {
+  opacity: 1;
+  transform: scale(0.7);
+  background: #fff;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--c) 70%, transparent),
+    0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.ilha-hotspot:not(.is-soon) .ilha-hotspot__pulse {
+  opacity: 0.55;
+  border-color: #fff;
+  animation: ilha-ping 2.6s ease-out infinite;
+}
+
 .ilha-hotspot:hover .ilha-hotspot__dot,
 .ilha-hotspot:focus-visible .ilha-hotspot__dot,
 .ilha-hotspot.is-active .ilha-hotspot__dot {
@@ -90,8 +107,9 @@ const style = computed(() => ({
 }
 
 .ilha-hotspot:focus-visible {
-  outline: 3px solid var(--c);
-  outline-offset: 4px;
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 70%, transparent);
 }
 
 /* Regiões ainda sem trilha: marcador permanente para não prometer viagem vazia */

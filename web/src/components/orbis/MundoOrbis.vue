@@ -25,6 +25,9 @@ let parallaxRaf = 0
 
 function onPointerMove(e: PointerEvent) {
   if (simpleMode.value || pending.value) return
+  // Respeita "Reduzir animações" (classe global do HUD, além do prefers-reduced-motion):
+  // sem isto o planeta continua deslizando sob o cursor.
+  if (document.documentElement.classList.contains('reduzir-animacoes')) return
   // Coalesce em um frame: sem isto, cada pointermove dispara update reativo +
   // recálculo de estilo + composite nas camadas do parallax.
   if (parallaxRaf) return
@@ -173,7 +176,7 @@ onBeforeUnmount(() => {
     </div>
 
     <p v-if="!pending" class="mundo__hint">
-      Passe o mouse pelas ilhas e clique para entrar · use as setas do teclado
+      Toque em uma ilha para explorar · ou use as setas do teclado
     </p>
   </div>
 
@@ -287,7 +290,7 @@ onBeforeUnmount(() => {
   right: clamp(12px, 8vw, 140px);
   bottom: clamp(12px, 10vh, 120px);
   width: clamp(80px, 12vw, 150px);
-  filter: drop-shadow(0 16px 26px rgba(20, 20, 70, 0.3));
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 6, 0.55));
   animation: mascote-bob 5s ease-in-out infinite;
   user-select: none;
   transform-origin: bottom center;
@@ -480,17 +483,29 @@ onBeforeUnmount(() => {
   padding: 16px 18px;
   border-radius: 18px;
   border: 0;
-  border-left: 6px solid var(--c);
   background: var(--card);
   color: var(--card-foreground);
   box-shadow: 0 10px 24px rgba(20, 20, 60, 0.16);
   cursor: pointer;
 }
 .orbis-card__nome {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   font-family: 'Poppins', sans-serif;
   font-weight: 800;
   font-size: 17px;
   color: var(--c);
+}
+/* identidade de cor da região sem a barra lateral de "card genérico" */
+.orbis-card__nome::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--c);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent);
 }
 .orbis-card__area {
   font-size: 11px;
