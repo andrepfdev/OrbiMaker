@@ -38,17 +38,23 @@ const comentarios = computed<Comentario[]>(() => store.porAula[props.aulaHash] ?
 const meta = computed(() => store.metaPorAula[props.aulaHash] ?? null)
 const total = computed(() => meta.value?.total ?? comentarios.value.length)
 
-/** Reordena no cliente para o toggle responder na hora; o refetch corrige a paginação. */
+/**
+ * "Não respondidos" filtra (só os sem resposta do professor); "Mais recentes"
+ * mostra tudo. Filtro no cliente responde na hora; o refetch corrige a paginação.
+ */
 const comentariosOrdenados = computed<Comentario[]>(() => {
-  const arr = [...comentarios.value]
-  arr.sort((a, b) => {
-    if (ordenar.value === 'nao_respondidos' && a.respondido !== b.respondido) {
-      return a.respondido ? 1 : -1
-    }
-    return b.criadoEm.localeCompare(a.criadoEm)
-  })
+  let arr = [...comentarios.value]
+  if (ordenar.value === 'nao_respondidos') {
+    arr = arr.filter((c) => !c.respondido)
+  }
+  arr.sort((a, b) => b.criadoEm.localeCompare(a.criadoEm))
   return arr
 })
+
+/** Todos já foram respondidos e o filtro "Não respondidos" está ativo. */
+const tudoRespondido = computed(
+  () => ordenar.value === 'nao_respondidos' && comentarios.value.length > 0 && !comentariosOrdenados.value.length,
+)
 
 async function carregar(page = 1) {
   recarregando.value = true
@@ -72,7 +78,8 @@ watch(
   },
   { immediate: true },
 )
-watch(ordenar, () => carregar(1))
+// O toggle "Mais recentes" / "Não respondidos" é 100% client-side (filtra + ordena
+// a lista já carregada) — sem refetch, sem piscar.
 
 /* -------- publicar comentário (aluno) -------- */
 async function publicar() {
@@ -263,6 +270,18 @@ function expandir(c: Comentario) {
         <i class="pi pi-comment text-[22px] text-[#C9CED4]" />
         <p class="text-[14px] font-semibold text-[#1b1b4b] mt-2 mb-1">Ainda não há comentários nesta aula</p>
         <p v-if="podeComentar" class="text-[13px] text-[#9199A1] m-0">Seja o primeiro a perguntar.</p>
+      </div>
+
+      <div
+        v-else-if="tudoRespondido"
+        class="bg-white border border-[#E3E6E8] rounded-xl px-5 py-8 text-center"
+      >
+        <i class="pi pi-check-circle text-[22px] text-emerald-500" />
+        <p class="text-[14px] font-semibold text-[#1b1b4b] mt-2 mb-1">Todos os comentários já foram respondidos</p>
+        <button
+          class="text-[13px] font-semibold text-[#6A42C2] hover:underline cursor-pointer bg-transparent border-none p-0"
+          @click="ordenar = 'recentes'"
+        >Ver todos</button>
       </div>
 
       <ul

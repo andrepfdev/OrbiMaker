@@ -50,6 +50,7 @@ class ComentarioController extends BaseController
 
         $builder = $this->model->where('aula_id', $aula['id'])->where('parent_id', null);
         if ($ordenar === 'nao_respondidos') {
+            // Traz os sem resposta primeiro; o front filtra/ordena o restante.
             $builder->orderBy($sub, 'ASC', false);
         }
         $builder->orderBy('created_at', 'DESC');
