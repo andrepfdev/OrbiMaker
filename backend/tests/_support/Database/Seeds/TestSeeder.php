@@ -43,6 +43,7 @@ class TestSeeder extends Seeder
                 'matricula' => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => true],
                 'whatsapp'  => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => true],
                 'school_id' => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
+                'municipio_id' => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
                 'status' => ['type' => 'VARCHAR', 'constraint' => 20, 'default' => 'active'],
                 'avatar' => ['type' => 'VARCHAR', 'constraint' => 255, 'null' => true],
                 'last_login' => ['type' => 'DATETIME', 'null' => true],
@@ -517,11 +518,16 @@ class TestSeeder extends Seeder
             $forge->createTable('municipios');
         }
 
-        // Garantir coluna municipio_id em users (multi-tenancy)
+        // Garantir coluna municipio_id em users para bancos de teste criados antes do multi-tenancy
+        // (já vem no CREATE acima; o try/catch cobre cache de metadados desatualizado no mesmo processo)
         if ($db->tableExists('users') && ! $db->fieldExists('municipio_id', 'users')) {
-            $forge->addColumn('users', [
-                'municipio_id' => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
-            ]);
+            try {
+                $forge->addColumn('users', [
+                    'municipio_id' => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
+                ]);
+            } catch (\Throwable $e) {
+                // coluna já existe — segue o jogo
+            }
         }
 
         // Garantir coluna whatsapp em users (pode faltar em bancos de teste criados antes da migration)

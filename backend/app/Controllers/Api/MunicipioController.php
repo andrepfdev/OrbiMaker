@@ -4,6 +4,7 @@ namespace App\Controllers\Api;
 
 use App\Controllers\BaseController;
 use App\Models\MunicipioModel;
+use App\Services\AuditService;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class MunicipioController extends BaseController
@@ -63,7 +64,10 @@ class MunicipioController extends BaseController
             return $this->response->setStatusCode(422)->setJSON(['errors' => $this->model->errors()]);
         }
 
-        $novo = $this->model->find($this->model->getInsertID());
+        $id = $this->model->getInsertID();
+        AuditService::logCreate('municipios', (int) $id, $mapped);
+
+        $novo = $this->model->find($id);
         unset($novo['id']);
 
         return $this->response->setStatusCode(201)->setJSON(['message' => 'Município criado.', 'municipio' => $novo]);
@@ -88,6 +92,8 @@ class MunicipioController extends BaseController
             return $this->response->setStatusCode(422)->setJSON(['errors' => $this->model->errors()]);
         }
 
+        AuditService::logUpdate('municipios', (int) $m['id'], $m, $mapped);
+
         $atual = $this->model->find($m['id']);
         unset($atual['id']);
 
@@ -108,6 +114,7 @@ class MunicipioController extends BaseController
         }
 
         $this->model->delete($m['id']);
+        AuditService::logDelete('municipios', (int) $m['id'], $m);
 
         return $this->response->setJSON(['message' => 'Município removido.']);
     }
