@@ -565,14 +565,24 @@ class UserController extends BaseController
 
         $alunos = $builder->orderBy('u.name', 'ASC')->get()->getResultArray();
 
-        foreach ($alunos as &$aluno) {
-            $resumo = $db->table('inscricoes')
-                ->select('COUNT(*) AS total, AVG(percentual_conclusao) AS media, MAX(ultimo_acesso) AS ultimo_acesso, SUM(percentual_conclusao = 100) AS concluidas')
-                ->where('usuario_id', $aluno['id'])
+        // Resumo de progresso de todos os alunos numa única query (evita N+1).
+        $ids     = array_column($alunos, 'id');
+        $resumos = [];
+        if ($ids) {
+            $linhas = $db->table('inscricoes')
+                ->select('usuario_id, COUNT(*) AS total, AVG(percentual_conclusao) AS media, MAX(ultimo_acesso) AS ultimo_acesso, SUM(percentual_conclusao = 100) AS concluidas')
+                ->whereIn('usuario_id', $ids)
                 ->where('jornada_id IS NOT NULL', null, false)
                 ->where('deleted_at', null)
-                ->get()->getRowArray();
+                ->groupBy('usuario_id')
+                ->get()->getResultArray();
+            foreach ($linhas as $linha) {
+                $resumos[(int) $linha['usuario_id']] = $linha;
+            }
+        }
 
+        foreach ($alunos as &$aluno) {
+            $resumo = $resumos[(int) $aluno['id']] ?? null;
             $aluno['jornadas_total']      = (int) ($resumo['total'] ?? 0);
             $aluno['jornadas_concluidas'] = (int) ($resumo['concluidas'] ?? 0);
             $aluno['percentual_medio']    = (int) round((float) ($resumo['media'] ?? 0));

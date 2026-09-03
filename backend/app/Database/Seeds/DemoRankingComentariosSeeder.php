@@ -188,6 +188,53 @@ class DemoRankingComentariosSeeder extends Seeder
             $db->table('users')->where('email', $mail)->update(['xp' => $xp]);
         }
 
+        // ── Inscrições fake: progresso + "último acesso" ──
+        $demoAlunoIds = array_merge(...array_values($alunoIdsPorMunicipio));
+        foreach (['aluno@orbimaker.com.br', 'beatriz.aluno@orbimaker.com.br', 'caio.aluno@orbimaker.com.br'] as $mail) {
+            $id = $db->table('users')->select('id')->where('email', $mail)->get()->getRowArray()['id'] ?? null;
+            if ($id) {
+                $demoAlunoIds[] = (int) $id;
+            }
+        }
+        // A conta demo principal sempre com progresso (não cai no "nunca" aleatório).
+        $alunoPrincipalId = (int) ($db->table('users')->select('id')->where('email', 'aluno@orbimaker.com.br')->get()->getRowArray()['id'] ?? 0);
+
+        $jornadaIds = array_column($db->table('jornadas')->select('id')->get()->getResultArray(), 'id');
+        $totalInscricoes = 0;
+
+        if ($jornadaIds && $demoAlunoIds) {
+            $db->table('inscricoes')->whereIn('usuario_id', $demoAlunoIds)->delete();
+
+            $pcts    = [0, 20, 40, 60, 60, 80, 100, 100];
+            $insRows = [];
+            foreach ($demoAlunoIds as $aid) {
+                // ~15% dos alunos ficam sem nenhuma jornada (coluna mostra "nunca")
+                if ($aid !== $alunoPrincipalId && random_int(1, 100) <= 15) {
+                    continue;
+                }
+                $qtd  = min(count($jornadaIds), random_int(1, 4));
+                $pick = (array) array_rand(array_flip($jornadaIds), $qtd);
+                foreach ($pick as $jid) {
+                    $ultimo   = date('Y-m-d H:i:s', time() - random_int(0, 21) * 86400 - random_int(0, 80000));
+                    $inscrito = date('Y-m-d H:i:s', strtotime($ultimo) - random_int(1, 20) * 86400);
+                    $insRows[] = [
+                        'usuario_id'           => $aid,
+                        'jornada_id'           => (int) $jid,
+                        'percentual_conclusao' => $pcts[array_rand($pcts)],
+                        'data_inscricao'       => $inscrito,
+                        'ultimo_acesso'        => $ultimo,
+                        'created_at'           => $inscrito,
+                        'updated_at'           => $ultimo,
+                        'hash'                 => bin2hex(random_bytes(10)),
+                    ];
+                }
+            }
+            if ($insRows) {
+                $db->table('inscricoes')->insertBatch($insRows);
+                $totalInscricoes = count($insRows);
+            }
+        }
+
         // ── Comentários fake nas aulas ──
         // Zera comentários demo anteriores para não empilhar a cada run
         $db->query("DELETE FROM comentarios_aulas WHERE corpo IN (" . implode(',', array_fill(0, count(self::COMENTARIOS) + count(self::RESPOSTAS), '?')) . ")", array_merge(self::COMENTARIOS, self::RESPOSTAS));
@@ -255,7 +302,7 @@ class DemoRankingComentariosSeeder extends Seeder
         }
 
         $nAlunos = count($todosAlunos);
-        echo "DemoRankingComentariosSeeder: 3 municípios, {$nAlunos} alunos novos, {$totalComentarios} comentários, {$totalRespostas} respostas.\n";
+        echo "DemoRankingComentariosSeeder: 3 municípios, {$nAlunos} alunos novos, {$totalInscricoes} inscrições, {$totalComentarios} comentários, {$totalRespostas} respostas.\n";
         echo "Logins de teste (senha " . self::SENHA . "): a01.sitio-novo@demo.orbimaker.com.br, prof.montesaltos@demo.orbimaker.com.br, ...\n";
     }
 
