@@ -157,36 +157,54 @@ async function marcarConcluida() {
   store.marcarAulaConcluida(jornada.value.slug, aulaAtual.value.hash)
   authStore.carregarMe()
 
-  // Se todas as aulas da missão estão concluídas → persistir no backend
+  // A missão só encerra quando todas as aulas estão feitas E, se houver avaliação,
+  // ela foi aprovada. Missão com quiz: a comemoração acontece em onAvaliacaoAprovada().
   const todasConcluidas = missaoAtual.value.aulas.every((a) => a.concluida)
-  if (todasConcluidas) {
-    celebrar()
-    await store.concluirMissao(missaoAtual.value.hash, jornada.value.hash)
-    authStore.carregarMe()
-
-    // Verifica se a jornada inteira foi concluída agora
-    const progressoAtual = store.getProgresso(jornada.value.hash)
-    if (progressoAtual === 100 && !isFormador.value) {
-      toast.add({
-        severity: 'success',
-        summary: '🎉 Jornada concluída!',
-        detail: 'Parabéns! Você concluiu 100% desta jornada. Baixe seu certificado.',
-        life: 8000,
-      })
-      // Emite e baixa o certificado automaticamente
-      baixandoCertificado.value = true
-      try {
-        const cert = await certStore.emitirCertificadoJornada(jornada.value.hash)
-        await certStore.downloadCertificado(cert.codigo_certificado, jornada.value.titulo)
-      } catch {
-        // Silencia — o usuário pode baixar pelo botão na AvaJornadaView
-      } finally {
-        baixandoCertificado.value = false
-      }
-    }
+  if (todasConcluidas && !missaoAtual.value.avaliacao) {
+    await encerrarMissao(missaoAtual.value)
   }
 
   avancarAula()
+}
+
+/**
+ * Persiste a conclusão da missão e, quando `comemorar`, dispara confete + trata o 100%
+ * da jornada. `comemorar = false` cobre a re-sincronização de uma missão já concluída
+ * (ex.: reabrir um quiz aprovado numa sessão anterior).
+ */
+async function encerrarMissao(missao: Missao, comemorar = true) {
+  if (!jornada.value) return
+  if (comemorar) celebrar()
+  await store.concluirMissao(missao.hash, jornada.value.hash)
+  authStore.carregarMe()
+
+  if (!comemorar) return
+
+  const progressoAtual = store.getProgresso(jornada.value.hash)
+  if (progressoAtual === 100 && !isFormador.value) {
+    toast.add({
+      severity: 'success',
+      summary: '🎉 Jornada concluída!',
+      detail: 'Parabéns! Você concluiu 100% desta jornada. Baixe seu certificado.',
+      life: 8000,
+    })
+    // Emite e baixa o certificado automaticamente
+    baixandoCertificado.value = true
+    try {
+      const cert = await certStore.emitirCertificadoJornada(jornada.value.hash)
+      await certStore.downloadCertificado(cert.codigo_certificado, jornada.value.titulo)
+    } catch {
+      // Silencia — o usuário pode baixar pelo botão na AvaJornadaView
+    } finally {
+      baixandoCertificado.value = false
+    }
+  }
+}
+
+/** Quiz aprovado → agora sim a missão (com avaliação) está encerrada. */
+async function onAvaliacaoAprovada(fresh: boolean) {
+  if (!avaliacaoAtual.value) return
+  await encerrarMissao(avaliacaoAtual.value.missao, fresh)
 }
 
 function avancarAula() {
@@ -938,7 +956,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
               <span class="text-[#E3E6E8]">|</span>
               <span class="text-[var(--muted-foreground)]">{{ avaliacaoAtual.missao.titulo }}</span>
             </div>
-            <AvaliacaoPlayer :key="avaliacaoAtual.resumo.hash" :avaliacao="avaliacaoAtual.resumo" />
+            <AvaliacaoPlayer :key="avaliacaoAtual.resumo.hash" :avaliacao="avaliacaoAtual.resumo" @aprovado="onAvaliacaoAprovada" />
 
             <div v-if="!isFormador && proximoMissaoAposAvaliacao" class="mt-4 border-t border-[#E3E6E8] pt-4">
               <button

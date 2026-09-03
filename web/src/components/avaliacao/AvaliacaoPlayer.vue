@@ -224,6 +224,9 @@ import { useAvaliacoesStore } from '@/stores/avaliacoes'
 import type { Questao, ResultadoTentativa } from '@/stores/avaliacoes'
 
 const props = defineProps<{ avaliacao: AvaliacaoResumo }>()
+// `fresh` = aprovação recém-conquistada nesta tentativa (dispara comemoração);
+// `false` = já estava aprovada ao abrir a tela (só re-sincroniza a conclusão).
+const emit = defineEmits<{ aprovado: [fresh: boolean] }>()
 
 const route = useRoute()
 const currentPath = computed(() => route.fullPath)
@@ -266,6 +269,9 @@ onMounted(async () => {
       resultado.value = res.tentativa as unknown as ResultadoTentativa
       // Conta tentativas usadas a partir da última
       tentativasUsadas.value = (res.tentativa as any).tentativa_numero ?? 1
+      // Missão com quiz já aprovado numa sessão anterior: re-sincroniza a conclusão
+      // (sem comemorar de novo).
+      if (resultado.value?.aprovado) emit('aprovado', false)
     }
   } catch (e: any) {
     erro.value = e.message
@@ -310,6 +316,8 @@ async function finalizar() {
     )
     tentativasUsadas.value = tentativaAtiva.value.numero
     tentativaAtiva.value = null
+    // Só agora a missão está de fato encerrada — avisa a tela para comemorar.
+    if (resultado.value?.aprovado) emit('aprovado', true)
   } catch (e: any) {
     erro.value = e.message
   } finally {
