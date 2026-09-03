@@ -256,6 +256,15 @@ Ponto circular posicionado em `%` sobre `planeta_orbis.png`. Núcleo `color-mix(
 ### Signature: Página de Região (`/regiao/*`)
 Full-height, `--c` = cor da região, `--glow` radial no topo. Hero em 2 colunas: à esquerda nome em Display + área em Label + narrativa em Body + medidor de XP/missões + `.rv__cta`; à direita a ilha isométrica flutuando (`animation: float 7s`, drop-shadow tingido). Abaixo, a lista "Desafios que você vai encontrar" com linhas que abrem a jornada. A tela de onboarding (`/bem-vindo`) é uma variante desta linguagem (`--c` = Roxo Orbi, prefixo `.bv`).
 
+### Signature: Tabela de Placar (`/ava/ranking`)
+Herói **fora de card**: troféu 3D transparente (`/orbi/trofeu.webp`, ~28 KB) flutuando (`translateY` ±7px, 6s `ease-in-out`) com drop-shadow amarelo (`rgba(255,193,7,0.32)`), ao lado do título em Display. "Sua posição" é uma **frase**, não um card de KPI: o número em Display + a pílula de XP (`amarelo-xp-fundo` / `amarelo-xp-texto`, `pi pi-bolt`). A tabela fica calma (é para escanear): `min-width` com scroll horizontal no mobile, cabeçalho `cinza-ava`, linhas com borda-topo 1px `#EAECF0`, filtros no mesmo card branco do resto do AVA. Colocação 1–3 = disco de 28px (1º `amarelo-xp` com número navy; 2º prata `#98a2b3`, 3º bronze `#c17a45`, número branco); da 4ª em diante só o número em `texto-suave`. XP por linha = ícone `pi pi-bolt` amarelo + número tabular. A linha do próprio usuário recebe fundo `roxo-orbi-claro` + chip "VOCÊ" roxo sólido — nunca só a cor.
+
+### Signature: Thread de Comentários (`ComentariosAula.vue`, embaixo da aula)
+Comentários de aluno, cada um em card branco 1px. **A resposta do professor é um bloco `roxo-orbi-claro`** (`#f2effc` + borda `#e3d9fb`, `rounded-xl`), indentado, com o selo "PROFESSOR" roxo sólido em Label — nunca um recuo cinza com trilho lateral. Texto secundário no bloco tingido do roxo (`#6b5e93`), nunca cinza. O composer só aparece para aluno; visitante anônimo vê um card de login. Alternar a ordenação ("Mais recentes" / "Não respondidos") reordena no cliente na hora e só **esmaece** a lista (`opacity-50`, 150ms) durante o refetch — a lista nunca é desmontada por um estado de carregamento. O painel do professor (`/ava/comentarios`) abre por padrão em "Pendentes" e marca as linhas não respondidas com o wash `amarelo-xp-fundo`.
+
+### Signature: Sino de Notificações (topbar do AVA)
+Botão `pi pi-bell` antes do menu de usuário, com badge circular `rosa-alerta` ("9+" no teto). Dropdown branco 1px; item não lido com fundo `roxo-orbi-claro`; ícone por tipo (`pi pi-comment` para comentário). Contagem por polling de 60s. No mobile, entra como item da nav do drawer com a lista inline.
+
 ## Do's and Don'ts
 
 ### Do:

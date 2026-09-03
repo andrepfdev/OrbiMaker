@@ -25,6 +25,8 @@ use App\Controllers\Api\TipoEscolaController;
 use App\Controllers\Api\CertificadoController;
 use App\Controllers\Api\RegioesController;
 use App\Controllers\Api\RankingController;
+use App\Controllers\Api\ComentarioController;
+use App\Controllers\Api\NotificacaoController;
 use App\Controllers\Api\JornadasController;
 use App\Controllers\Api\UserController;
 use CodeIgniter\Router\RouteCollection;
@@ -113,6 +115,12 @@ $routes->group('api', ['filter' => ['jwtauth', 'cors']], static function ($route
     // Usuário autenticado (XP, nível)
     $routes->get('me', [MeController::class, 'index']);
     $routes->put('me', [MeController::class, 'atualizar']);
+
+    // Notificações (sino do AVA) — cada usuário só vê as próprias
+    $routes->get('notificacoes', [NotificacaoController::class, 'index']);
+    $routes->get('notificacoes/nao-lidas/contagem', [NotificacaoController::class, 'contagemNaoLidas']);
+    $routes->put('notificacoes/lidas', [NotificacaoController::class, 'marcarTodasLidas']);
+    $routes->put('notificacoes/(:segment)/lida', [NotificacaoController::class, 'marcarLida']);
 
     // Configurações — admin/gestor
     $routes->get('admin/configuracoes/whatsapp/status', [ConfiguracoesController::class, 'whatsappStatus']);
@@ -258,6 +266,16 @@ $routes->group('api', ['filter' => ['jwtauth', 'cors']], static function ($route
     $routes->post('avaliacoes/(:segment)/iniciar', [AvaliacoesController::class, 'iniciar']);
     $routes->post('avaliacoes/(:segment)/submeter', [AvaliacoesController::class, 'submeter']);
     $routes->get('avaliacoes/(:segment)/resultado', [AvaliacoesController::class, 'resultado']);
+
+    // Comentários nas aulas das missões
+    $routes->get('aulas/(:segment)/comentarios', [ComentarioController::class, 'index']);
+    $routes->post('aulas/(:segment)/comentarios', [ComentarioController::class, 'store'], ['filter' => 'role:aluno']);
+    $routes->post('comentarios/(:segment)/respostas', [ComentarioController::class, 'responder'], ['filter' => 'role:professor,formador,admin']);
+    $routes->put('comentarios/(:segment)', [ComentarioController::class, 'update']);
+    $routes->delete('comentarios/(:segment)', [ComentarioController::class, 'destroy']);
+    // Painel do professor
+    $routes->get('comentarios', [ComentarioController::class, 'painel'], ['filter' => 'role:professor,formador,admin']);
+    $routes->get('comentarios/(:segment)', [ComentarioController::class, 'show'], ['filter' => 'role:professor,formador,admin']);
 
     // Questões — CRUD (formador)
     $routes->post('avaliacoes/(:segment)/questoes', [QuestoesController::class, 'store'], ['filter' => 'role:formador']);

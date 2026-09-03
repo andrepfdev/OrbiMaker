@@ -276,6 +276,12 @@ const router = createRouter({
           meta: { title: 'Ranking — AVA', requiresAuth: true },
         },
         {
+          path: 'comentarios',
+          name: 'ava-comentarios',
+          component: () => import('@/views/ava/AvaComentariosView.vue'),
+          meta: { title: 'Comentários — AVA', requiresAuth: true, roles: ['professor', 'formador', 'admin'] },
+        },
+        {
           path: 'meus-certificados',
           component: () => import('@/views/ava/AvaMeusCertificadosView.vue'),
           meta: { title: 'Meus Certificados — AVA', requiresAuth: true },

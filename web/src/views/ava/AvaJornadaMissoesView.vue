@@ -12,6 +12,7 @@ const AvaliacaoEditor = defineAsyncComponent(() => import('@/components/avaliaca
 import AvaliacaoPlayer from '@/components/avaliacao/AvaliacaoPlayer.vue'
 import { useBnccStore, nivelDaEtapa } from '@/stores/bncc'
 import ConteudoAula from '@/components/ConteudoAula.vue'
+import ComentariosAula from '@/components/comentarios/ComentariosAula.vue'
 import draggable from 'vuedraggable'
 import { useConfirm } from 'primevue/useconfirm'
 import { useToast } from 'primevue/usetoast'
@@ -122,6 +123,20 @@ onMounted(async () => {
     authStore.carregarMe()
   }
   if (isFormador.value) bncc.carregar()
+
+  // Deep-link do sino: ?aula=<hash> abre a aula e rola até os comentários
+  const alvo = route.query.aula
+  if (typeof alvo === 'string' && jornada.value) {
+    for (const m of jornada.value.missoes) {
+      const a = m.aulas.find((x) => x.hash === alvo)
+      if (a) {
+        selecionarAula(m, a)
+        await nextTick()
+        document.getElementById('comentarios')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        break
+      }
+    }
+  }
 })
 
 // ── Progresso (professor) ──────────────────────────────────────────────────
@@ -1156,6 +1171,14 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
                   {{ labelProximoPasso }} <i class="pi pi-arrow-right" />
                 </button>
               </div>
+
+              <!-- Comentários da aula -->
+              <ComentariosAula
+                v-if="aulaAtual"
+                :key="aulaAtual.hash"
+                :aula-hash="aulaAtual.hash"
+                class="mt-10 border-t border-[#E3E6E8] pt-8 px-4 sm:px-6 lg:px-0"
+              />
 
             </div>
 

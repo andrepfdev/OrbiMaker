@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-02T20:20:00Z",
+  "generatedAt": "2026-09-03T03:49:35Z",
   "title": "Design System: Orbi Maker",
   "extensions": {
     "colorMeta": {
@@ -8,68 +8,204 @@
         "role": "primary",
         "displayName": "Roxo Orbi",
         "canonical": "#6a42c2",
-        "tonalRamp": ["#1c1136", "#2c1a54", "#3d2676", "#4b2e8a", "#5a34ad", "#6a42c2", "#8f6ff0", "#b7a2ef", "#f2effc"]
+        "tonalRamp": [
+          "#1c1136",
+          "#2c1a54",
+          "#3d2676",
+          "#4b2e8a",
+          "#5a34ad",
+          "#6a42c2",
+          "#8f6ff0",
+          "#b7a2ef",
+          "#f2effc"
+        ]
       },
       "amarelo-xp": {
         "role": "secondary",
         "displayName": "Amarelo XP",
         "canonical": "#ffc107",
-        "tonalRamp": ["#3d2e00", "#5c4600", "#7a5c00", "#997300", "#c79600", "#ffc107", "#ffd873", "#fff6d6", "#fffbeb"]
+        "tonalRamp": [
+          "#3d2e00",
+          "#5c4600",
+          "#7a5c00",
+          "#997300",
+          "#c79600",
+          "#ffc107",
+          "#ffd873",
+          "#fff6d6",
+          "#fffbeb"
+        ]
       },
       "ciano-orbi": {
         "role": "tertiary",
         "displayName": "Ciano Orbi",
         "canonical": "#00bcd4",
-        "tonalRamp": ["#062f36", "#0a4650", "#0f5f6b", "#137a89", "#1799ad", "#00bcd4", "#5fd8e6", "#a8ecf3", "#e6f9fb"]
+        "tonalRamp": [
+          "#062f36",
+          "#0a4650",
+          "#0f5f6b",
+          "#137a89",
+          "#1799ad",
+          "#00bcd4",
+          "#5fd8e6",
+          "#a8ecf3",
+          "#e6f9fb"
+        ]
       },
       "rosa-alerta": {
         "role": "tertiary",
         "displayName": "Rosa Alerta",
         "canonical": "#e91e63",
-        "tonalRamp": ["#3a0819", "#570c26", "#7a1035", "#a01547", "#c81a58", "#e91e63", "#f2669a", "#f8a8c4", "#fde3ec"]
+        "tonalRamp": [
+          "#3a0819",
+          "#570c26",
+          "#7a1035",
+          "#a01547",
+          "#c81a58",
+          "#e91e63",
+          "#f2669a",
+          "#f8a8c4",
+          "#fde3ec"
+        ]
       },
       "navy-orbis": {
         "role": "neutral",
         "displayName": "Navy Orbis",
         "canonical": "#1b1b4b",
-        "tonalRamp": ["#0c0a24", "#14143a", "#1b1b4b", "#262663", "#3a3a7e", "#5a607f", "#a7a9d0", "#d7d8ec", "#eef0ff"]
+        "tonalRamp": [
+          "#0c0a24",
+          "#14143a",
+          "#1b1b4b",
+          "#262663",
+          "#3a3a7e",
+          "#5a607f",
+          "#a7a9d0",
+          "#d7d8ec",
+          "#eef0ff"
+        ]
       },
       "papel-frio": {
         "role": "neutral",
         "displayName": "Papel Frio",
         "canonical": "#fbfaff",
-        "tonalRamp": ["#1b1b2e", "#3a3a52", "#5a607f", "#9199a1", "#c9cbe0", "#e2e2ee", "#eceef5", "#f8f9f9", "#fbfaff"]
+        "tonalRamp": [
+          "#1b1b2e",
+          "#3a3a52",
+          "#5a607f",
+          "#9199a1",
+          "#c9cbe0",
+          "#e2e2ee",
+          "#eceef5",
+          "#f8f9f9",
+          "#fbfaff"
+        ]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Nome de região, título de onboarding, herói de página. Um por tela. Poppins 900, tracking -0.03em." },
-      "headline": { "displayName": "Headline", "purpose": "Título de jornada, h1 do AVA, cabeçalho de seção grande. Poppins 800." },
-      "title": { "displayName": "Title", "purpose": "Rótulo de CTA, nome de card, título de missão, h2/h3. Poppins 700." },
-      "body": { "displayName": "Body", "purpose": "Descrições, narrativa, conteúdo de aula. Nunito 400, line-height 1.6, medida ~46-65ch." },
-      "label": { "displayName": "Label", "purpose": "Sobrancelhas e rótulos de metadado. UPPERCASE, tracking 0.14-0.16em." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Nome de região, título de onboarding, herói de página. Um por tela. Poppins 900, tracking -0.03em."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de jornada, h1 do AVA, cabeçalho de seção grande. Poppins 800."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Rótulo de CTA, nome de card, título de missão, h2/h3. Poppins 700."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descrições, narrativa, conteúdo de aula. Nunito 400, line-height 1.6, medida ~46-65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sobrancelhas e rótulos de metadado. UPPERCASE, tracking 0.14-0.16em."
+      }
     },
     "shadows": [
-      { "name": "elevacao-hover", "value": "0 14px 30px -8px rgba(106,66,194,0.22), 0 4px 10px rgba(20,20,60,0.06)", "purpose": "Card de jornada ao passar o mouse. Deslocada, borrada, tingida de roxo." },
-      { "name": "brilho-cta", "value": "0 16px 34px -14px color-mix(in srgb, var(--c) 78%, transparent)", "purpose": "Sob o CTA grande das páginas de região e do onboarding. A cor é a do contexto." },
-      { "name": "anel-selecao", "value": "0 0 0 3px var(--primary)", "purpose": "Estado escolhido em cards de personagem, opções e chips." },
-      { "name": "halo-hotspot", "value": "0 0 0 3px color-mix(in srgb, var(--c) 40%, transparent), 0 6px 18px color-mix(in srgb, var(--c) 55%, transparent)", "purpose": "Ao redor do ponto de região no mapa. Pulsa." },
-      { "name": "vidro-mapa", "value": "background: rgba(255,255,255,0.09); backdrop-filter: blur(8px)", "purpose": "Painéis de informação sobre o céu cósmico. Só no mapa." }
+      {
+        "name": "elevacao-hover",
+        "value": "0 14px 30px -8px rgba(106,66,194,0.22), 0 4px 10px rgba(20,20,60,0.06)",
+        "purpose": "Card de jornada ao passar o mouse. Deslocada, borrada, tingida de roxo."
+      },
+      {
+        "name": "brilho-cta",
+        "value": "0 16px 34px -14px color-mix(in srgb, var(--c) 78%, transparent)",
+        "purpose": "Sob o CTA grande das páginas de região e do onboarding. A cor é a do contexto."
+      },
+      {
+        "name": "anel-selecao",
+        "value": "0 0 0 3px var(--primary)",
+        "purpose": "Estado escolhido em cards de personagem, opções e chips."
+      },
+      {
+        "name": "halo-hotspot",
+        "value": "0 0 0 3px color-mix(in srgb, var(--c) 40%, transparent), 0 6px 18px color-mix(in srgb, var(--c) 55%, transparent)",
+        "purpose": "Ao redor do ponto de região no mapa. Pulsa."
+      },
+      {
+        "name": "vidro-mapa",
+        "value": "background: rgba(255,255,255,0.09); backdrop-filter: blur(8px)",
+        "purpose": "Painéis de informação sobre o céu cósmico. Só no mapa."
+      }
     ],
     "motion": [
-      { "name": "ease-suave", "value": "cubic-bezier(0.2, 0.7, 0.2, 1)", "purpose": "Easing padrão de entrada (bv-up / rv-up)." },
-      { "name": "ease-mapa", "value": "cubic-bezier(0.2, 0.75, 0.15, 1)", "purpose": "Entrada da arte no mapa e nas páginas de região." },
-      { "name": "dur-estado", "value": "0.15s", "purpose": "Hover, foco, mudança de estado." },
-      { "name": "dur-entrada", "value": "0.55s", "purpose": "Animação de entrada escalonada de blocos." },
-      { "name": "float", "value": "translateY(-10px) rotate(0.5deg) em ciclo de 7s", "purpose": "Flutuação ociosa das ilhas isométricas e dos personagens." }
+      {
+        "name": "ease-suave",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Easing padrão de entrada (bv-up / rv-up)."
+      },
+      {
+        "name": "ease-mapa",
+        "value": "cubic-bezier(0.2, 0.75, 0.15, 1)",
+        "purpose": "Entrada da arte no mapa e nas páginas de região."
+      },
+      {
+        "name": "dur-estado",
+        "value": "0.15s",
+        "purpose": "Hover, foco, mudança de estado."
+      },
+      {
+        "name": "dur-entrada",
+        "value": "0.55s",
+        "purpose": "Animação de entrada escalonada de blocos."
+      },
+      {
+        "name": "float",
+        "value": "translateY(-10px) rotate(0.5deg) em ciclo de 7s",
+        "purpose": "Flutuação ociosa das ilhas isométricas e dos personagens."
+      }
     ],
     "breakpoints": [
-      { "name": "xs", "value": "460px" },
-      { "name": "compacto", "value": "520px" },
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "hero-regiao", "value": "820px" },
-      { "name": "grid-4-2", "value": "900px" },
-      { "name": "lg", "value": "1024px" }
+      {
+        "name": "xs",
+        "value": "460px"
+      },
+      {
+        "name": "compacto",
+        "value": "520px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "hero-regiao",
+        "value": "820px"
+      },
+      {
+        "name": "grid-4-2",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
     ]
   },
   "components": [
@@ -136,6 +272,22 @@
       "description": "Ponto pulsante sobre a arte do planeta; toda a cor deriva da região via --c.",
       "html": "<button class=\"ds-hotspot\" style=\"--c:#03a9f4\" aria-label=\"OrbiWater\"><span class=\"ds-hotspot__core\"></span></button>",
       "css": ".ds-hotspot { position:relative; width:44px; height:44px; border-radius:999px; border:0; background:transparent; cursor:pointer; } .ds-hotspot__core { position:absolute; inset:0; margin:auto; width:18px; height:18px; border-radius:999px; background:color-mix(in srgb, var(--c,#fbc02d) 85%, #fff); box-shadow:0 0 0 3px color-mix(in srgb, var(--c,#fbc02d) 40%, transparent), 0 6px 18px color-mix(in srgb, var(--c,#fbc02d) 55%, transparent); transition:transform .25s ease; } .ds-hotspot:hover .ds-hotspot__core { transform:scale(1.25); } .ds-hotspot:focus-visible { outline:2px solid var(--c,#fbc02d); outline-offset:4px; }"
+    },
+    {
+      "name": "Linha de Placar",
+      "kind": "custom",
+      "refersTo": "xp-pill",
+      "description": "Linha da tabela de ranking em /ava/ranking. Disco de colocação para o top 3, avatar, nome, chip VOCÊ na linha do próprio usuário, XP com raio amarelo.",
+      "html": "<div class=\"ds-rank-row ds-rank-row--me\"><span class=\"ds-rank-disc ds-rank-disc--1\">1</span><span class=\"ds-rank-av\">EM</span><span class=\"ds-rank-name\">Enzo Martins</span><span class=\"ds-rank-you\">VOCÊ</span><span class=\"ds-rank-xp\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"#ffc107\"><path d=\"M13 2 3 14h7l-1 8 10-12h-7z\"/></svg>869</span></div>",
+      "css": ".ds-rank-row { display:flex; align-items:center; gap:10px; padding:12px 20px; font:600 13px Nunito,system-ui,sans-serif; color:#1b1b4b; border-top:1px solid #EAECF0; } .ds-rank-row--me { background:#f2effc; } .ds-rank-disc { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:999px; font:800 12px Nunito,system-ui,sans-serif; font-variant-numeric:tabular-nums; } .ds-rank-disc--1 { background:#ffc107; color:#1b1b4b; } .ds-rank-av { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:999px; background:#F1F0F7; color:#6a42c2; font:700 11px Nunito,system-ui,sans-serif; } .ds-rank-name { flex:1; } .ds-rank-you { font:700 10px Poppins,Nunito,sans-serif; padding:2px 8px; border-radius:999px; background:#6a42c2; color:#fff; } .ds-rank-xp { display:inline-flex; align-items:center; gap:6px; font-weight:800; font-variant-numeric:tabular-nums; }"
+    },
+    {
+      "name": "Resposta do Professor (thread)",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Resposta da equipe num comentário de aula. Bloco roxo-orbi-claro com selo PROFESSOR sólido — nunca um recuo cinza com trilho lateral.",
+      "html": "<div class=\"ds-reply\"><span class=\"ds-reply__av\">RS</span><div class=\"ds-reply__body\"><div class=\"ds-reply__head\"><strong>Rui Santos</strong><span class=\"ds-reply__badge\">PROFESSOR</span><span class=\"ds-reply__time\">há 2 h</span></div><p class=\"ds-reply__text\">Em série a corrente é a mesma em todos os componentes. Traz sua montagem amanhã que a gente revisa.</p></div></div>",
+      "css": ".ds-reply { display:flex; gap:10px; align-items:flex-start; padding:12px; border-radius:16px; background:#f2effc; border:1px solid #e3d9fb; font-family:Nunito,system-ui,sans-serif; } .ds-reply__av { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:999px; background:#fff; color:#6A42C2; font:700 10px Nunito,system-ui,sans-serif; flex-shrink:0; } .ds-reply__head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; } .ds-reply__head strong { font:700 13px Nunito,system-ui,sans-serif; color:#1b1b4b; } .ds-reply__badge { font:800 10px Poppins,Nunito,sans-serif; letter-spacing:.06em; padding:2px 6px; border-radius:4px; background:#6A42C2; color:#fff; text-transform:uppercase; } .ds-reply__time { font-size:11px; color:#6b5e93; } .ds-reply__text { margin:4px 0 0; font-size:13px; line-height:1.6; color:#3a3255; }"
     }
   ],
   "narrative": {
@@ -150,12 +302,36 @@
       "Acessibilidade é tema de primeira classe: .dark, html.high-contrast (P&B + amarelo) e html.reduzir-animacoes são modos shipados."
     ],
     "rules": [
-      { "name": "A Regra da Voz Única", "body": "Roxo Orbi aparece na ação principal e no estado ativo — nunca como enfeite. Se um botão não é a ação da tela, ele não é roxo sólido (é fantasma, contorno, ou texto).", "section": "colors" },
-      { "name": "A Regra da Cor de Região", "body": "Dentro de um contexto de região (/regiao/*, hotspots do mapa, AVA com ?regiao=), todos os acentos derivam da cor daquela região via color-mix(in srgb, var(--c) N%, …). Nunca um segundo matiz hardcoded. Para texto legível sobre fundo claro, a variante é color-mix(in srgb, var(--c) 50%, #14143a) (garante ≥ 4,5:1).", "section": "colors" },
-      { "name": "A Regra dos Dois Terrenos", "body": "O que você explora é escuro e cósmico; o que você faz é claro e quente. UI de aplicação nunca vai sobre o fundo do mapa, e o mapa nunca ganha o ground claro.", "section": "colors" },
-      { "name": "Poppins Grita, Nunito Fala", "body": "Poppins só em títulos e rótulos de ação. Todo texto que se lê (parágrafo, item de lista, corpo de card) é Nunito. Não use Poppins em corpo — o peso e o tracking cansam.", "section": "typography" },
-      { "name": "A Regra do Plano-Até-Tocar", "body": "Nada tem sombra em repouso no mundo lit. A sombra é feedback: hover, seleção, elevação de foco. Um card parado é uma borda de 1px e nada mais.", "section": "elevation" },
-      { "name": "A Regra do Vidro no Mapa", "body": "backdrop-filter e halos de brilho existem só sobre o fundo cósmico. Num fundo claro, vidro é decoração — proibido.", "section": "elevation" }
+      {
+        "name": "A Regra da Voz Única",
+        "body": "Roxo Orbi aparece na ação principal e no estado ativo — nunca como enfeite. Se um botão não é a ação da tela, ele não é roxo sólido (é fantasma, contorno, ou texto).",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra da Cor de Região",
+        "body": "Dentro de um contexto de região (/regiao/*, hotspots do mapa, AVA com ?regiao=), todos os acentos derivam da cor daquela região via color-mix(in srgb, var(--c) N%, …). Nunca um segundo matiz hardcoded. Para texto legível sobre fundo claro, a variante é color-mix(in srgb, var(--c) 50%, #14143a) (garante ≥ 4,5:1).",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra dos Dois Terrenos",
+        "body": "O que você explora é escuro e cósmico; o que você faz é claro e quente. UI de aplicação nunca vai sobre o fundo do mapa, e o mapa nunca ganha o ground claro.",
+        "section": "colors"
+      },
+      {
+        "name": "Poppins Grita, Nunito Fala",
+        "body": "Poppins só em títulos e rótulos de ação. Todo texto que se lê (parágrafo, item de lista, corpo de card) é Nunito. Não use Poppins em corpo — o peso e o tracking cansam.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra do Plano-Até-Tocar",
+        "body": "Nada tem sombra em repouso no mundo lit. A sombra é feedback: hover, seleção, elevação de foco. Um card parado é uma borda de 1px e nada mais.",
+        "section": "elevation"
+      },
+      {
+        "name": "A Regra do Vidro no Mapa",
+        "body": "backdrop-filter e halos de brilho existem só sobre o fundo cósmico. Num fundo claro, vidro é decoração — proibido.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do derivar todo acento de uma página de região da --c daquela região via color-mix — inclusive o texto legível: color-mix(in srgb, var(--c) 50%, #14143a).",

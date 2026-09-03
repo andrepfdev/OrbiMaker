@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Libraries\HashGenerator;
 use CodeIgniter\Model;
 
 class NotificacaoModel extends Model
@@ -17,6 +18,8 @@ class NotificacaoModel extends Model
         'tipo',
         'titulo',
         'mensagem',
+        'link',
+        'hash',
         'lida',
         'lida_em',
     ];
@@ -37,10 +40,11 @@ class NotificacaoModel extends Model
     // Validation
     protected $validationRules      = [
         'usuario_id' => 'required|integer',
-        'tipo' => 'required|string',
-        'titulo' => 'required|string',
+        'tipo' => 'required|in_list[info,alerta,certidicado,evento,comentario]',
+        'titulo' => 'required|string|max_length[255]',
         'mensagem' => 'required|string',
-        'lida' => 'boolean',
+        'link' => 'permit_empty|max_length[255]',
+        'lida' => 'permit_empty|in_list[0,1]',
         'lida_em' => 'permit_empty|valid_date',
     ];
     protected $validationMessages   = [
@@ -50,7 +54,7 @@ class NotificacaoModel extends Model
         ],
         'tipo' => [
             'required' => 'O campo tipo é obrigatório.',
-            'string' => 'O campo tipo deve ser uma string.',
+            'in_list' => 'Tipo de notificação inválido.',
         ],
         'titulo' => [
             'required' => 'O campo titulo é obrigatório.',
@@ -72,7 +76,7 @@ class NotificacaoModel extends Model
 
     // Callbacks
     protected $allowCallbacks = true;
-    protected $beforeInsert   = [];
+    protected $beforeInsert   = ['generateHash'];
     protected $afterInsert    = [];
     protected $beforeUpdate   = [];
     protected $afterUpdate    = [];
@@ -80,4 +84,20 @@ class NotificacaoModel extends Model
     protected $afterFind      = [];
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
+
+    /**
+     * Gera o hash público. Só dispara em insert() single — o fan-out de
+     * comentários usa insertBatch(), que NÃO chama beforeInsert, e precisa
+     * montar o hash de cada linha na mão.
+     */
+    protected function generateHash(array $data): array
+    {
+        if (empty($data['data']['hash'])) {
+            $data['data']['hash'] = HashGenerator::generateUnique(
+                fn ($h) => $this->where('hash', $h)->withDeleted()->first() !== null
+            );
+        }
+
+        return $data;
+    }
 }

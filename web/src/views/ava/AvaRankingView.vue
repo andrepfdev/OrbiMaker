@@ -64,7 +64,12 @@ function limparFiltros() {
 
 const minhaLinha = computed(() => store.dados.find((a) => a.eu) ?? null)
 
-const corMedalha = ['#e8a400', '#98a2b3', '#c17a45'] // ouro · prata · bronze
+// ouro (amarelo XP) · prata · bronze
+const medalhas = [
+  { bg: '#ffc107', fg: '#1b1b4b' },
+  { bg: '#98a2b3', fg: '#ffffff' },
+  { bg: '#c17a45', fg: '#ffffff' },
+]
 
 function fmt(n: number): string {
   return n.toLocaleString('pt-BR')
@@ -96,38 +101,44 @@ onMounted(() => store.carregar())
 <template>
   <div class="min-h-[calc(100vh-58px)] bg-[#F8F9F9]">
     <div class="max-w-[1100px] mx-auto px-6 py-8 flex flex-col gap-6">
-      <!-- Cabeçalho -->
-      <div class="flex items-center gap-3">
-        <img src="/orbi/estrela_sm.png" alt="" class="w-8 h-8 shrink-0 -translate-y-1.5" />
-        <div>
-          <h1 class="text-[26px] font-extrabold text-[#1b1b4b] m-0 tracking-tight">Ranking Orbi Maker</h1>
-          <p class="text-[14px] text-[#5b6470] mt-1 m-0">
-            Todos os Makers, do maior XP para o menor. {{ store.total }} aluno{{ store.total === 1 ? '' : 's' }} no placar.
+      <!-- Hero -->
+      <header class="flex items-start gap-4 sm:gap-6 pt-1">
+        <img
+          src="/orbi/trofeu.webp"
+          alt=""
+          width="80"
+          height="80"
+          decoding="async"
+          class="orbi-trofeu w-14 h-14 sm:w-20 sm:h-20 shrink-0 select-none"
+        />
+        <div class="min-w-0">
+          <h1 class="font-black text-[#1b1b4b] m-0 leading-[1.05] tracking-[-0.03em] text-[clamp(27px,6vw,44px)]">
+            Ranking Orbi&nbsp;Maker
+          </h1>
+          <p
+            v-if="minhaLinha"
+            class="flex flex-wrap items-baseline gap-x-2 gap-y-1 mt-2 m-0 text-[15px] text-[#5b6470]"
+          >
+            Você está em
+            <span class="text-[#1b1b4b] font-black text-[22px] tabular-nums leading-none">{{ minhaLinha.posicao }}º</span>
+            de {{ store.total }} Makers
+            <span class="inline-flex items-center gap-1.5 bg-[#fff6d6] border border-[#ffd873] text-[#8a6d00] font-extrabold text-[13px] px-3 py-1 rounded-full">
+              <i class="pi pi-bolt text-[#b26b00] text-[12px]" /> {{ fmt(minhaLinha.xp) }} XP
+            </span>
+            <button
+              class="text-[13px] font-semibold text-[#6a42c2] hover:underline cursor-pointer bg-transparent border-none p-0"
+              @click="irParaMinhaLinha"
+            >Ver na tabela</button>
+          </p>
+          <p v-else class="text-[15px] text-[#5b6470] mt-2 m-0">
+            Todos os Makers, do maior XP para o menor.
+            <span class="text-[#1b1b4b] font-bold">{{ store.total }}</span> no placar.
           </p>
         </div>
-      </div>
-
-      <!-- Sua posição -->
-      <div
-        v-if="minhaLinha"
-        class="flex flex-wrap items-center gap-x-4 gap-y-1 bg-[#f2effc] border border-[#e3d9fb] rounded-2xl px-5 py-4"
-      >
-        <span class="text-[12px] font-bold uppercase tracking-wide text-[#6a42c2]">Sua posição</span>
-        <span class="text-[20px] font-extrabold text-[#1b1b4b] tabular-nums">{{ minhaLinha.posicao }}º</span>
-        <span class="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#1b1b4b]">
-          <img src="/orbi/estrela_sm.png" alt="" class="w-4 h-4" />
-          {{ fmt(minhaLinha.xp) }} XP
-        </span>
-        <button
-          class="ml-auto text-[13px] font-semibold text-[#6a42c2] hover:underline cursor-pointer bg-transparent border-none p-0"
-          @click="irParaMinhaLinha"
-        >
-          Ver na tabela
-        </button>
-      </div>
+      </header>
 
       <!-- Filtros -->
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="bg-white border border-[#EAECF0] rounded-2xl p-4 flex flex-wrap items-center gap-3">
         <InputText v-model="busca" placeholder="Buscar aluno pelo nome" class="flex-1 min-w-[200px]" />
         <Select
           v-model="fMunicipio"
@@ -169,7 +180,7 @@ onMounted(() => store.carregar())
         v-else-if="!filtrados.length"
         class="bg-white border border-[#EAECF0] rounded-2xl px-6 py-14 text-center"
       >
-        <i class="pi pi-users text-[28px] text-[#C9CED4]" />
+        <i class="pi pi-trophy text-[28px] text-[#C9CED4]" />
         <p class="text-[14px] font-semibold text-[#1b1b4b] mt-3 mb-1">
           {{ temFiltro ? 'Nenhum aluno com esses filtros' : 'Ainda não há alunos no placar' }}
         </p>
@@ -203,8 +214,8 @@ onMounted(() => store.carregar())
                 <td class="px-5 py-3">
                   <span
                     v-if="a.posicao <= 3"
-                    class="inline-flex items-center justify-center w-7 h-7 rounded-full text-white text-[12px] font-extrabold tabular-nums"
-                    :style="{ background: corMedalha[a.posicao - 1] }"
+                    class="inline-flex items-center justify-center w-7 h-7 rounded-full text-[12px] font-extrabold tabular-nums"
+                    :style="{ background: medalhas[a.posicao - 1].bg, color: medalhas[a.posicao - 1].fg }"
                   >
                     {{ a.posicao }}
                   </span>
@@ -220,6 +231,10 @@ onMounted(() => store.carregar())
                       v-if="personagemThumb(a.personagem)"
                       :src="personagemThumb(a.personagem)!"
                       alt=""
+                      width="32"
+                      height="32"
+                      loading="lazy"
+                      decoding="async"
                       class="w-8 h-8 rounded-full object-cover bg-[#F1F0F7] shrink-0"
                     />
                     <span
@@ -244,7 +259,7 @@ onMounted(() => store.carregar())
                 <!-- XP -->
                 <td class="px-5 py-3 text-right">
                   <span class="inline-flex items-center gap-1.5 font-extrabold text-[#1b1b4b] tabular-nums">
-                    <img src="/orbi/estrela_sm.png" alt="" class="w-4 h-4" />
+                    <i class="pi pi-bolt text-[#ffc107] text-[13px]" />
                     {{ fmt(a.xp) }}
                   </span>
                 </td>
@@ -256,3 +271,20 @@ onMounted(() => store.carregar())
     </div>
   </div>
 </template>
+
+<style scoped>
+.orbi-trofeu {
+  filter: drop-shadow(0 10px 22px rgba(255, 193, 7, 0.32));
+  animation: orbi-trofeu-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes orbi-trofeu-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+</style>

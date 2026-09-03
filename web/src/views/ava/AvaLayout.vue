@@ -6,6 +6,7 @@ import ConfirmDialog from 'primevue/confirmdialog'
 import AccessibilityBar from '@/components/AccessibilityBar.vue'
 import UserMenu from '@/components/UserMenu.vue'
 import { useAuthStore } from '@/stores/auth'
+import { useNotificacoesStore } from '@/stores/notificacoes'
 import { getRegiao } from '@/data/regioes'
 
 const router = useRouter()
@@ -21,19 +22,53 @@ onUnmounted(() => {
 
 const authStore = useAuthStore()
 
+const notificacoesStore = useNotificacoesStore()
+
 const usuario = computed(() => {
   const nome = authStore.user?.name.split(" ").slice(0, 2).join(" ") ?? ''
-  const role = (authStore.user?.role ?? 'professor') as 'professor' | 'formador' | 'aluno'
+  const role = (authStore.user?.role ?? 'professor') as 'professor' | 'formador' | 'aluno' | 'admin'
   const avatar = authStore.user?.avatar ?? null
   return { nome, avatar, role }
 })
 
 const isFormador = computed(() => usuario.value.role === 'formador')
 const isProfessor = computed(() => usuario.value.role === 'professor')
+const ehStaff = computed(() => ['professor', 'formador', 'admin'].includes(usuario.value.role))
 const isAutenticado = computed(() => authStore.isAuthenticated)
 const homeLink = computed(() => isAutenticado.value ? '/ava' : '/')
 
-onMounted(() => { if (isAutenticado.value) authStore.carregarMe() })
+/* ── Sino de notificações ── */
+const sinoAberto = ref(false)
+let pollTimer: ReturnType<typeof setInterval> | undefined
+
+function toggleSino() {
+  sinoAberto.value = !sinoAberto.value
+  if (sinoAberto.value) notificacoesStore.carregar({ apenasNaoLidas: false })
+}
+async function abrirNotificacao(hash: string, link: string | null) {
+  await notificacoesStore.marcarLida(hash)
+  sinoAberto.value = false
+  if (link) router.push(link)
+}
+
+onMounted(() => {
+  if (isAutenticado.value) {
+    authStore.carregarMe()
+    notificacoesStore.carregarContagem()
+    pollTimer = setInterval(() => notificacoesStore.carregarContagem(), 60000)
+  }
+})
+onUnmounted(() => { if (pollTimer) clearInterval(pollTimer) })
+
+function tempoRelativo(iso: string): string {
+  const d = new Date(iso.replace(' ', 'T'))
+  const min = Math.floor((Date.now() - d.getTime()) / 60000)
+  if (min < 1) return 'agora'
+  if (min < 60) return `há ${min} min`
+  const h = Math.floor(min / 60)
+  if (h < 24) return `há ${h} h`
+  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })
+}
 
 /** Região de Orbis pela qual o professor "entrou" (?regiao=slug) */
 const regiaoAtual = computed(() => {
@@ -50,6 +85,7 @@ const navItems = computed(() => [
   { label: 'Início', to: homeLink.value, icon: 'pi pi-home' },
   { label: 'Jornadas', to: '/ava/jornadas', icon: 'pi pi-bookmark' },
   ...(isProfessor.value ? [{ label: 'Meus alunos', to: '/ava/alunos', icon: 'pi pi-users' }] : []),
+  ...(ehStaff.value ? [{ label: 'Comentários', to: '/ava/comentarios', icon: 'pi pi-comments' }] : []),
   { label: 'Ranking', to: '/ava/ranking', icon: 'pi pi-trophy' },
 ])
 
@@ -121,6 +157,65 @@ function isAtivo(to: string) {
         >
           <i class="pi pi-bolt text-[#b26b00] text-[12px]" /> {{ authStore.xp }} XP
           <span class="font-bold text-[#a98a2b] hidden lg:inline">· {{ authStore.nivel }}</span>
+        </div>
+
+        <!-- Sino de notificações (desktop) -->
+        <div v-if="isAutenticado" class="hidden md:block relative">
+          <button
+            class="relative flex items-center justify-center w-9 h-9 rounded-lg text-[#1b1b4b]/70 hover:bg-[#1b1b4b]/5 hover:text-[#1b1b4b] transition-colors cursor-pointer border-none bg-transparent"
+            :aria-label="`Notificações${notificacoesStore.contagem ? ` (${notificacoesStore.contagem} não lidas)` : ''}`"
+            @click="toggleSino"
+          >
+            <i class="pi pi-bell text-[16px]" />
+            <span
+              v-if="notificacoesStore.contagem"
+              class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#e91e63] text-white text-[10px] font-bold flex items-center justify-center"
+            >{{ notificacoesStore.contagem > 9 ? '9+' : notificacoesStore.contagem }}</span>
+          </button>
+
+          <div
+            v-if="sinoAberto"
+            class="fixed inset-0 z-40"
+            @click="sinoAberto = false"
+          />
+          <div
+            v-if="sinoAberto"
+            class="absolute right-0 mt-2 w-[340px] max-h-[420px] overflow-y-auto bg-white border border-[#E3E6E8] rounded-xl shadow-lg z-50"
+          >
+            <div class="flex items-center justify-between px-4 py-3 border-b border-[#F0F2F3]">
+              <span class="text-[13px] font-bold text-[#1b1b4b]">Notificações</span>
+              <button
+                v-if="notificacoesStore.contagem"
+                class="text-[11px] font-semibold text-[#6A42C2] cursor-pointer bg-transparent border-none hover:underline"
+                @click="notificacoesStore.marcarTodasLidas()"
+              >Marcar todas como lidas</button>
+            </div>
+            <div v-if="notificacoesStore.carregando" class="px-4 py-6 text-center text-[12px] text-[#9199A1]">
+              <i class="pi pi-spin pi-spinner" />
+            </div>
+            <div v-else-if="!notificacoesStore.itens.length" class="px-4 py-8 text-center text-[12px] text-[#9199A1]">
+              Nenhuma notificação ainda.
+            </div>
+            <ul v-else class="list-none p-0 m-0">
+              <li
+                v-for="n in notificacoesStore.itens.slice(0, 12)"
+                :key="n.hash"
+                class="flex gap-2.5 px-4 py-3 border-b border-[#F5F6F7] last:border-b-0 cursor-pointer hover:bg-[#FAFAFB] transition-colors"
+                :class="{ 'bg-violet-50/60': !n.lida }"
+                @click="abrirNotificacao(n.hash, n.link)"
+              >
+                <i
+                  class="text-[13px] mt-0.5 shrink-0"
+                  :class="n.tipo === 'comentario' ? 'pi pi-comment text-[#6A42C2]' : 'pi pi-info-circle text-[#9199A1]'"
+                />
+                <div class="min-w-0 flex-1">
+                  <p class="text-[12px] font-bold text-[#1b1b4b] m-0">{{ n.titulo }}</p>
+                  <p class="text-[12px] text-[#5b6470] leading-snug m-0 line-clamp-2">{{ n.mensagem }}</p>
+                  <p class="text-[10px] text-[#9199A1] mt-0.5 m-0">{{ tempoRelativo(n.createdAt) }}</p>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <!-- Avatar + dropdown (desktop) -->
@@ -225,6 +320,36 @@ function isAtivo(to: string) {
             <i :class="item.icon" class="text-[15px] w-5 text-center" />
             {{ item.label }}
           </RouterLink>
+          <button
+            v-if="isAutenticado"
+            class="w-full flex items-center gap-3 px-5 py-3 text-[14px] font-medium text-[#3C3F41] bg-transparent border-none cursor-pointer hover:bg-gray-50 transition-colors"
+            @click="toggleSino"
+          >
+            <i class="pi pi-bell text-[15px] w-5 text-center" />
+            Notificações
+            <span
+              v-if="notificacoesStore.contagem"
+              class="ml-auto min-w-[18px] h-[18px] px-1 rounded-full bg-[#e91e63] text-white text-[10px] font-bold flex items-center justify-center"
+            >{{ notificacoesStore.contagem > 9 ? '9+' : notificacoesStore.contagem }}</span>
+          </button>
+          <ul v-if="sinoAberto" class="list-none p-0 m-0 bg-[#FAFAFB] border-y border-[#F0F2F3]">
+            <li
+              v-for="n in notificacoesStore.itens.slice(0, 8)"
+              :key="n.hash"
+              class="flex gap-2.5 px-5 py-3 border-b border-[#F0F2F3] last:border-b-0"
+              :class="{ 'bg-violet-50/60': !n.lida }"
+              @click="abrirNotificacao(n.hash, n.link); menuAberto = false"
+            >
+              <i class="pi pi-comment text-[12px] text-[#6A42C2] mt-0.5 shrink-0" />
+              <div class="min-w-0">
+                <p class="text-[12px] font-bold text-[#1b1b4b] m-0">{{ n.titulo }}</p>
+                <p class="text-[11px] text-[#5b6470] leading-snug m-0 line-clamp-2">{{ n.mensagem }}</p>
+              </div>
+            </li>
+            <li v-if="!notificacoesStore.itens.length" class="px-5 py-4 text-[12px] text-[#9199A1] text-center">
+              Nenhuma notificação.
+            </li>
+          </ul>
           <RouterLink
             to="/"
             target="_blank"
