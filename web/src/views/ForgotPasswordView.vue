@@ -6,6 +6,7 @@ import InputOtp from 'primevue/inputotp'
 import Password from 'primevue/password'
 import Button from 'primevue/button'
 import Message from 'primevue/message'
+import AuthShell from '@/components/auth/AuthShell.vue'
 import { api } from '@/services/api'
 
 const router = useRouter()
@@ -110,22 +111,7 @@ async function redefinirSenha() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#F8F9F9] flex flex-col">
-
-    <!-- Header com logo -->
-    <header class="bg-[#1B1B4B] px-6 h-[60px] flex items-center">
-      <RouterLink
-        to="/"
-        class="flex items-center gap-2 text-white font-semibold text-lg no-underline"
-        aria-label="Voltar à página inicial"
-      >
-        <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-8" />
-      </RouterLink>
-    </header>
-
-    <!-- Conteúdo central -->
-    <main class="flex-1 flex items-center justify-center px-4 py-12">
-      <div class="w-full max-w-[420px]">
+  <AuthShell :max-width="420" frase="Recupere seu acesso.">
 
         <!-- ── Etapa 1: Informe o e-mail ── -->
         <div v-if="etapa === 'email'" class="bg-white rounded-xl border border-[#E3E6E8] px-8 py-10 flex flex-col gap-6">
@@ -309,11 +295,5 @@ async function redefinirSenha() {
           />
         </div>
 
-      </div>
-    </main>
-
-    <footer class="text-center text-xs text-[#9199A1] py-5 border-t border-[#E3E6E8]">
-      © {{ new Date().getFullYear() }} Orbi Maker · OrbiHub Sistemas
-    </footer>
-  </div>
+  </AuthShell>
 </template>

@@ -5,6 +5,7 @@ import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
 import Button from 'primevue/button'
 import Message from 'primevue/message'
+import AuthShell from '@/components/auth/AuthShell.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useConfiguracoesStore } from '@/stores/configuracoes'
 
@@ -45,22 +46,7 @@ async function entrar() {
 </script>
 
 <template>
-    <div class="min-h-screen bg-[#F8F9F9] flex flex-col">
-
-        <!-- Topo com logo -->
-        <header class="bg-[#1B1B4B] px-6 h-[60px] flex items-center">
-            <RouterLink
-                to="/"
-                class="flex items-center gap-2 text-white font-semibold text-lg no-underline"
-                aria-label="Voltar à página inicial"
-            >
-                <img src="/images/logo-orbi-white.png" alt="Orbi Maker" class="h-8" />
-            </RouterLink>
-        </header>
-
-        <!-- Área central -->
-        <main class="flex-1 flex items-center justify-center px-4 py-12">
-            <div class="w-full max-w-[400px]">
+    <AuthShell :max-width="400" frase="Pouse no planeta.">
 
                 <!-- Card -->
                 <div class="bg-white rounded-xl border border-[#E3E6E8] px-8 py-10">
@@ -154,17 +140,11 @@ async function entrar() {
                     </form>
                 </div>
 
-                <!-- Rodapé do card -->
-                <p class="text-center text-xs text-[#9199A1] mt-6">
-                    Problemas para acessar?
-                    <a href="#" class="text-[#6A42C2] hover:underline">Fale com a Orbi Maker</a>
-                </p>
-            </div>
-        </main>
-
-        <!-- Footer mínimo -->
-        <footer class="text-center text-xs text-[#9199A1] py-5 border-t border-[#E3E6E8]">
-            © {{ new Date().getFullYear() }} Orbi Maker · OrbiHub Sistemas
-        </footer>
-    </div>
+        <template #rodape>
+            <p class="text-center text-xs text-[#9199A1] mt-6">
+                Problemas para acessar?
+                <a href="#" class="text-[#6A42C2] hover:underline">Fale com a Orbi Maker</a>
+            </p>
+        </template>
+    </AuthShell>
 </template>
