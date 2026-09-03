@@ -1,0 +1,178 @@
+================================================================================
+                    LISTA DE COMPONENTES POR KIT DE ROBÓTICA
+                             6 KITS IDÊNTICOS
+================================================================================
+Data: 03/09/2026
+Versão: 2.0 (Divisão Ideal)
+
+--------------------------------------------------------------------------------
+KIT Nº 1
+--------------------------------------------------------------------------------
+□ Resistor 12K 1/4W ±5% (GV3-B-005) .................. 2 unidades
+□ Resistor 220R 1/4W ±5% (GV3-E-005) ................. 2 unidades
+□ Módulo Sensor de Som KY-037 (A30-004) ............... 1 peça
+□ Buzzer Passivo 5V (GV4-B-002) ....................... 1 peça
+□ Push Button 6x6x6mm (F30-005) ....................... 3 peças
+□ Placa Nano V3.0 USB-C (A29-005) ..................... 1 peça
+□ Potenciômetro Linear 10KΩ (GV4-A-007) ............... 1 peça
+□ Jumpers Macho/Fêmea 20cm (F3-CP-001) ................ 1 pacote (20 fios)
+□ Sensor Obstáculos IR (A3-002) ........................ 1 peça
+□ Sensor Umidade do Solo (E12-001) .................... 1 peça
+□ Cabo USB Tipo C 1m (F30-004) ........................ 1 peça
+□ LEDs sortidos - 5 cores (B6-001) .................... 33 unidades
+□ Protoboard 830 pontos (E1-CP-001) ................... 1 peça
+□ Jumpers Macho/Macho 20cm (F4-CP-004) ............... 1 pacote (40 fios)
+□ Sensor LDR 5mm (GV4-D-001) .......................... 1 peça
+□ Ultrassônico HC-SR04 (E17-001) ...................... 1 peça
+□ Jumpers Fêmea/Fêmea 10cm (F6-CP-001) ............... 20 unidades (rateado)
+
+--------------------------------------------------------------------------------
+KIT Nº 2
+--------------------------------------------------------------------------------
+□ Resistor 12K 1/4W ±5% (GV3-B-005) .................. 2 unidades
+□ Resistor 220R 1/4W ±5% (GV3-E-005) ................. 2 unidades
+□ Módulo Sensor de Som KY-037 (A30-004) ............... 1 peça
+□ Buzzer Passivo 5V (GV4-B-002) ....................... 1 peça
+□ Push Button 6x6x6mm (F30-005) ....................... 3 peças
+□ Placa Nano V3.0 USB-C (A29-005) ..................... 1 peça
+□ Potenciômetro Linear 10KΩ (GV4-A-007) ............... 1 peça
+□ Jumpers Macho/Fêmea 20cm (F3-CP-001) ................ 1 pacote (20 fios)
+□ Sensor Obstáculos IR (A3-002) ........................ 1 peça
+□ Sensor Umidade do Solo (E12-001) .................... 1 peça
+□ Cabo USB Tipo C 1m (F30-004) ........................ 1 peça
+□ LEDs sortidos - 5 cores (B6-001) .................... 33 unidades
+□ Protoboard 830 pontos (E1-CP-001) ................... 1 peça
+□ Jumpers Macho/Macho 20cm (F4-CP-004) ............... 1 pacote (40 fios)
+□ Sensor LDR 5mm (GV4-D-001) .......................... 1 peça
+□ Ultrassônico HC-SR04 (E17-001) ...................... 1 peça
+□ Jumpers Fêmea/Fêmea 10cm (F6-CP-001) ............... 20 unidades (rateado)
+
+--------------------------------------------------------------------------------
+KIT Nº 3
+--------------------------------------------------------------------------------
+□ Resistor 12K 1/4W ±5% (GV3-B-005) .................. 2 unidades
+□ Resistor 220R 1/4W ±5% (GV3-E-005) ................. 2 unidades
+□ Módulo Sensor de Som KY-037 (A30-004) ............... 1 peça
+□ Buzzer Passivo 5V (GV4-B-002) ....................... 1 peça
+□ Push Button 6x6x6mm (F30-005) ....................... 3 peças
+□ Placa Nano V3.0 USB-C (A29-005) ..................... 1 peça
+□ Potenciômetro Linear 10KΩ (GV4-A-007) ............... 1 peça
+□ Jumpers Macho/Fêmea 20cm (F3-CP-001) ................ 1 pacote (20 fios)
+□ Sensor Obstáculos IR (A3-002) ........................ 1 peça
+□ Sensor Umidade do Solo (E12-001) .................... 1 peça
+□ Cabo USB Tipo C 1m (F30-004) ........................ 1 peça
+□ LEDs sortidos - 5 cores (B6-001) .................... 33 unidades
+□ Protoboard 830 pontos (E1-CP-001) ................... 1 peça
+□ Jumpers Macho/Macho 20cm (F4-CP-004) ............... 1 pacote (40 fios)
+□ Sensor LDR 5mm (GV4-D-001) .......................... 1 peça
+□ Ultrassônico HC-SR04 (E17-001) ...................... 1 peça
+□ Jumpers Fêmea/Fêmea 10cm (F6-CP-001) ............... 20 unidades (rateado)
+
+--------------------------------------------------------------------------------
+KIT Nº 4
+--------------------------------------------------------------------------------
+□ Resistor 12K 1/4W ±5% (GV3-B-005) .................. 2 unidades
+□ Resistor 220R 1/4W ±5% (GV3-E-005) ................. 2 unidades
+□ Módulo Sensor de Som KY-037 (A30-004) ............... 1 peça
+□ Buzzer Passivo 5V (GV4-B-002) ....................... 1 peça
+□ Push Button 6x6x6mm (F30-005) ....................... 3 peças
+□ Placa Nano V3.0 USB-C (A29-005) ..................... 1 peça
+□ Potenciômetro Linear 10KΩ (GV4-A-007) ............... 1 peça
+□ Jumpers Macho/Fêmea 20cm (F3-CP-001) ................ 1 pacote (20 fios)
+□ Sensor Obstáculos IR (A3-002) ........................ 1 peça
+□ Sensor Umidade do Solo (E12-001) .................... 1 peça
+□ Cabo USB Tipo C 1m (F30-004) ........................ 1 peça
+□ LEDs sortidos - 5 cores (B6-001) .................... 33 unidades
+□ Protoboard 830 pontos (E1-CP-001) ................... 1 peça
+□ Jumpers Macho/Macho 20cm (F4-CP-004) ............... 1 pacote (40 fios)
+□ Sensor LDR 5mm (GV4-D-001) .......................... 1 peça
+□ Ultrassônico HC-SR04 (E17-001) ...................... 1 peça
+□ Jumpers Fêmea/Fêmea 10cm (F6-CP-001) ............... 20 unidades (rateado)
+
+--------------------------------------------------------------------------------
+KIT Nº 5
+--------------------------------------------------------------------------------
+□ Resistor 12K 1/4W ±5% (GV3-B-005) .................. 2 unidades
+□ Resistor 220R 1/4W ±5% (GV3-E-005) ................. 2 unidades
+□ Módulo Sensor de Som KY-037 (A30-004) ............... 1 peça
+□ Buzzer Passivo 5V (GV4-B-002) ....................... 1 peça
+□ Push Button 6x6x6mm (F30-005) ....................... 3 peças
+□ Placa Nano V3.0 USB-C (A29-005) ..................... 1 peça
+□ Potenciômetro Linear 10KΩ (GV4-A-007) ............... 1 peça
+□ Jumpers Macho/Fêmea 20cm (F3-CP-001) ................ 1 pacote (20 fios)
+□ Sensor Obstáculos IR (A3-002) ........................ 1 peça
+□ Sensor Umidade do Solo (E12-001) .................... 1 peça
+□ Cabo USB Tipo C 1m (F30-004) ........................ 1 peça
+□ LEDs sortidos - 5 cores (B6-001) .................... 33 unidades
+□ Protoboard 830 pontos (E1-CP-001) ................... 1 peça
+□ Jumpers Macho/Macho 20cm (F4-CP-004) ............... 1 pacote (40 fios)
+□ Sensor LDR 5mm (GV4-D-001) .......................... 1 peça
+□ Ultrassônico HC-SR04 (E17-001) ...................... 1 peça
+□ Jumpers Fêmea/Fêmea 10cm (F6-CP-001) ............... 20 unidades (rateado)
+
+--------------------------------------------------------------------------------
+KIT Nº 6
+--------------------------------------------------------------------------------
+□ Resistor 12K 1/4W ±5% (GV3-B-005) .................. 2 unidades
+□ Resistor 220R 1/4W ±5% (GV3-E-005) ................. 2 unidades
+□ Módulo Sensor de Som KY-037 (A30-004) ............... 1 peça
+□ Buzzer Passivo 5V (GV4-B-002) ....................... 1 peça
+□ Push Button 6x6x6mm (F30-005) ....................... 3 peças
+□ Placa Nano V3.0 USB-C (A29-005) ..................... 1 peça
+□ Potenciômetro Linear 10KΩ (GV4-A-007) ............... 1 peça
+□ Jumpers Macho/Fêmea 20cm (F3-CP-001) ................ 1 pacote (20 fios)
+□ Sensor Obstáculos IR (A3-002) ........................ 1 peça
+□ Sensor Umidade do Solo (E12-001) .................... 1 peça
+□ Cabo USB Tipo C 1m (F30-004) ........................ 1 peça
+□ LEDs sortidos - 5 cores (B6-001) .................... 33 unidades
+□ Protoboard 830 pontos (E1-CP-001) ................... 1 peça
+□ Jumpers Macho/Macho 20cm (F4-CP-004) ............... 1 pacote (40 fios)
+□ Sensor LDR 5mm (GV4-D-001) .......................... 1 peça
+□ Ultrassônico HC-SR04 (E17-001) ...................... 1 peça
+□ Jumpers Fêmea/Fêmea 10cm (F6-CP-001) ............... 20 unidades (rateado)
+
+================================================================================
+                            RESUMO DO PEDIDO
+================================================================================
+Total de kits montados: ...................... 6
+Total de componentes (por kit): .............. 17 tipos diferentes
+Total de itens físicos por kit: .............. Aprox. 116 peças (contando fios)
+Valor total do pedido: ...................... R$ 4.041,36
+Valor aproximado por kit: ................... R$ 673,56
+
+================================================================================
+                         OBSERVAÇÕES IMPORTANTES
+================================================================================
+1. Os LEDs foram rateados: 200 unidades ÷ 6 kits = 33 unidades por kit.
+2. Os Jumpers Fêmea/Fêmea foram rateados: 120 unidades (3 pacotes de 40) ÷ 6 = 20 unidades por kit.
+3. Os resistores vêm em pacotes de 10 unidades. Cada kit recebe 2 resistores de cada valor.
+4. Recomenda-se testar todos os componentes antes de montar os kits.
+5. Guarde os componentes em sacos antiestáticos sempre que possível.
+
+================================================================================
+                        CONFERÊNCIA DO KIT (checklist)
+================================================================================
+Após separar cada kit, marque os itens abaixo para garantir que nada faltou:
+
+COMPONENTE                                    CONFERIDO?
+[ ] Resistor 12K (2 unidades)                 _________
+[ ] Resistor 220R (2 unidades)                _________
+[ ] Módulo Som KY-037                         _________
+[ ] Buzzer Passivo 5V                         _________
+[ ] Push Button (3 unidades)                  _________
+[ ] Placa Nano V3.0 USB-C                     _________
+[ ] Potenciômetro 10KΩ                        _________
+[ ] Jumpers M/F (20 fios)                     _________
+[ ] Sensor IR Obstáculo                       _________
+[ ] Sensor Umidade Solo                       _________
+[ ] Cabo USB Tipo C                           _________
+[ ] LEDs (33 unidades)                        _________
+[ ] Protoboard 830 pontos                     _________
+[ ] Jumpers M/M (40 fios)                     _________
+[ ] Sensor LDR 5mm                            _________
+[ ] Ultrassônico HC-SR04                      _________
+[ ] Jumpers F/F (20 fios)                     _________
+
+Conferido por: __________________  Data: ___/___/______
+
+================================================================================
