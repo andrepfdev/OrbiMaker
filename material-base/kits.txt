@@ -3,13 +3,13 @@
                              6 KITS IDÊNTICOS
 ================================================================================
 Data: 03/09/2026
-Versão: 2.0 (Divisão Ideal)
+Versão: 2.1 (Resistores 15 un/kit)
 
 --------------------------------------------------------------------------------
 KIT Nº 1
 --------------------------------------------------------------------------------
-□ Resistor 12K 1/4W ±5% (GV3-B-005) .................. 2 unidades
-□ Resistor 220R 1/4W ±5% (GV3-E-005) ................. 2 unidades
+□ Resistor 12K 1/4W ±5% (GV3-B-005) ................. 15 unidades
+□ Resistor 220R 1/4W ±5% (GV3-E-005) ................ 15 unidades
 □ Módulo Sensor de Som KY-037 (A30-004) ............... 1 peça
 □ Buzzer Passivo 5V (GV4-B-002) ....................... 1 peça
 □ Push Button 6x6x6mm (F30-005) ....................... 3 peças
@@ -29,8 +29,8 @@ KIT Nº 1
 --------------------------------------------------------------------------------
 KIT Nº 2
 --------------------------------------------------------------------------------
-□ Resistor 12K 1/4W ±5% (GV3-B-005) .................. 2 unidades
-□ Resistor 220R 1/4W ±5% (GV3-E-005) ................. 2 unidades
+□ Resistor 12K 1/4W ±5% (GV3-B-005) ................. 15 unidades
+□ Resistor 220R 1/4W ±5% (GV3-E-005) ................ 15 unidades
 □ Módulo Sensor de Som KY-037 (A30-004) ............... 1 peça
 □ Buzzer Passivo 5V (GV4-B-002) ....................... 1 peça
 □ Push Button 6x6x6mm (F30-005) ....................... 3 peças
@@ -50,8 +50,8 @@ KIT Nº 2
 --------------------------------------------------------------------------------
 KIT Nº 3
 --------------------------------------------------------------------------------
-□ Resistor 12K 1/4W ±5% (GV3-B-005) .................. 2 unidades
-□ Resistor 220R 1/4W ±5% (GV3-E-005) ................. 2 unidades
+□ Resistor 12K 1/4W ±5% (GV3-B-005) ................. 15 unidades
+□ Resistor 220R 1/4W ±5% (GV3-E-005) ................ 15 unidades
 □ Módulo Sensor de Som KY-037 (A30-004) ............... 1 peça
 □ Buzzer Passivo 5V (GV4-B-002) ....................... 1 peça
 □ Push Button 6x6x6mm (F30-005) ....................... 3 peças
@@ -71,8 +71,8 @@ KIT Nº 3
 --------------------------------------------------------------------------------
 KIT Nº 4
 --------------------------------------------------------------------------------
-□ Resistor 12K 1/4W ±5% (GV3-B-005) .................. 2 unidades
-□ Resistor 220R 1/4W ±5% (GV3-E-005) ................. 2 unidades
+□ Resistor 12K 1/4W ±5% (GV3-B-005) ................. 15 unidades
+□ Resistor 220R 1/4W ±5% (GV3-E-005) ................ 15 unidades
 □ Módulo Sensor de Som KY-037 (A30-004) ............... 1 peça
 □ Buzzer Passivo 5V (GV4-B-002) ....................... 1 peça
 □ Push Button 6x6x6mm (F30-005) ....................... 3 peças
@@ -92,8 +92,8 @@ KIT Nº 4
 --------------------------------------------------------------------------------
 KIT Nº 5
 --------------------------------------------------------------------------------
-□ Resistor 12K 1/4W ±5% (GV3-B-005) .................. 2 unidades
-□ Resistor 220R 1/4W ±5% (GV3-E-005) ................. 2 unidades
+□ Resistor 12K 1/4W ±5% (GV3-B-005) ................. 15 unidades
+□ Resistor 220R 1/4W ±5% (GV3-E-005) ................ 15 unidades
 □ Módulo Sensor de Som KY-037 (A30-004) ............... 1 peça
 □ Buzzer Passivo 5V (GV4-B-002) ....................... 1 peça
 □ Push Button 6x6x6mm (F30-005) ....................... 3 peças
@@ -113,8 +113,8 @@ KIT Nº 5
 --------------------------------------------------------------------------------
 KIT Nº 6
 --------------------------------------------------------------------------------
-□ Resistor 12K 1/4W ±5% (GV3-B-005) .................. 2 unidades
-□ Resistor 220R 1/4W ±5% (GV3-E-005) ................. 2 unidades
+□ Resistor 12K 1/4W ±5% (GV3-B-005) ................. 15 unidades
+□ Resistor 220R 1/4W ±5% (GV3-E-005) ................ 15 unidades
 □ Módulo Sensor de Som KY-037 (A30-004) ............... 1 peça
 □ Buzzer Passivo 5V (GV4-B-002) ....................... 1 peça
 □ Push Button 6x6x6mm (F30-005) ....................... 3 peças
@@ -136,7 +136,7 @@ KIT Nº 6
 ================================================================================
 Total de kits montados: ...................... 6
 Total de componentes (por kit): .............. 17 tipos diferentes
-Total de itens físicos por kit: .............. Aprox. 116 peças (contando fios)
+Total de itens físicos por kit: .............. Aprox. 142 peças (contando fios)
 Valor total do pedido: ...................... R$ 4.041,36
 Valor aproximado por kit: ................... R$ 673,56
 
@@ -145,7 +145,7 @@ Valor aproximado por kit: ................... R$ 673,56
 ================================================================================
 1. Os LEDs foram rateados: 200 unidades ÷ 6 kits = 33 unidades por kit.
 2. Os Jumpers Fêmea/Fêmea foram rateados: 120 unidades (3 pacotes de 40) ÷ 6 = 20 unidades por kit.
-3. Os resistores vêm em pacotes de 10 unidades. Cada kit recebe 2 resistores de cada valor.
+3. Os resistores vêm em pacotes de 10 unidades. Cada kit recebe 15 resistores de cada valor (90 de cada valor no total = 9 pacotes de 10).
 4. Recomenda-se testar todos os componentes antes de montar os kits.
 5. Guarde os componentes em sacos antiestáticos sempre que possível.
 
@@ -155,8 +155,8 @@ Valor aproximado por kit: ................... R$ 673,56
 Após separar cada kit, marque os itens abaixo para garantir que nada faltou:
 
 COMPONENTE                                    CONFERIDO?
-[ ] Resistor 12K (2 unidades)                 _________
-[ ] Resistor 220R (2 unidades)                _________
+[ ] Resistor 12K (15 unidades)                _________
+[ ] Resistor 220R (15 unidades)               _________
 [ ] Módulo Som KY-037                         _________
 [ ] Buzzer Passivo 5V                         _________
 [ ] Push Button (3 unidades)                  _________
