@@ -152,7 +152,7 @@ function onPaginar(event: { first: number }) {
         <p class="text-[#FED7AA] text-xs uppercase tracking-widest font-bold mb-2 flex items-center gap-1.5">
           <i class="pi pi-calendar" /> Formação Continuada
         </p>
-        <h1 class="font-['Fraunces',serif] font-black text-3xl md:text-4xl mb-3 drop-shadow-lg">
+        <h1 class="font-black text-3xl md:text-4xl mb-3 drop-shadow-lg">
           Eventos
         </h1>
         <p class="text-white/70 text-base max-w-xl drop-shadow-lg">

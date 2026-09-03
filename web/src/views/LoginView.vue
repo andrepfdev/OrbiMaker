@@ -63,11 +63,11 @@ async function entrar() {
             <div class="w-full max-w-[400px]">
 
                 <!-- Card -->
-                <div class="bg-white rounded-xl border border-[#E3E6E8] shadow-sm px-8 py-10">
+                <div class="bg-white rounded-xl border border-[#E3E6E8] px-8 py-10">
 
                     <!-- Cabeçalho do card -->
                     <div class="mb-8 text-center">
-                        <h1 class="font-['Fraunces',serif] font-bold text-2xl text-[#0C0D0E] mb-3">
+                        <h1 class="font-bold text-2xl text-[#1b1b4b] mb-3">
                             Acesse sua conta
                         </h1>
                         <p class="text-sm text-[#6A737C]">

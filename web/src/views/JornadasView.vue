@@ -139,7 +139,7 @@ const menuAberto = ref(false)
             <div class="absolute inset-0 bg-gradient-to-r from-green-900/95 to-green-900/30"></div>
             <div class="max-w-7xl mx-auto relative z-10 pl-6">
                 <p class="text-[#6A42C2] text-xs uppercase tracking-widest font-bold mb-2 drop-shadow-lg">Portal AVA</p>
-                <h1 class="font-['Fraunces',serif] font-black text-3xl md:text-4xl mb-3 drop-shadow-lg">
+                <h1 class="font-black text-3xl md:text-4xl mb-3 drop-shadow-lg">
                     Jornadas de Aprendizagem
                 </h1>
                 <p class="text-white text-base max-w-xl drop-shadow-lg">

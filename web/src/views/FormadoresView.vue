@@ -163,7 +163,7 @@ function gradiente(hash: string): string {
         style="background-image: url('/images/bg-humanas.png'); background-size: cover; background-position: center; mix-blend-mode: multiply;" />
       <div class="max-w-7xl mx-auto relative z-10 pl-6">
         <p class="text-[#6A42C2] text-xs uppercase tracking-widest font-bold mb-2">Portal AVA</p>
-        <h1 class="font-['Fraunces',serif] font-black text-3xl md:text-4xl mb-3">
+        <h1 class="font-black text-3xl md:text-4xl mb-3">
           Equipe de Formadores
         </h1>
         <p class="text-white/70 text-base max-w-xl">

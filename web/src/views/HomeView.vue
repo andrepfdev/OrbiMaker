@@ -378,7 +378,7 @@ const menuAberto = ref(false);
               </div>
 
               <h1 id="hero-heading"
-                class="font-[Fraunces,serif] font-bold text-[clamp(1.9rem,4vw,3rem)] leading-[1.15] mb-5 text-white">
+                class="font-bold text-[clamp(1.9rem,4vw,3rem)] leading-[1.15] mb-5 text-white">
                 {{ slideAtual.titulo_linha1 }}<br />
                 <em class="text-[#6A42C2] not-italic">{{ slideAtual.titulo_destaque }}</em><br />
                 {{ slideAtual.titulo_linha3 }}
@@ -436,7 +436,7 @@ const menuAberto = ref(false);
         <div class="flex flex-row md:flex-col gap-3" role="region" aria-label="Estatísticas do portal">
           <div v-for="stat in stats" :key="stat.label"
             class="bg-white/85 border border-white rounded-lg p-4 text-center min-w-[100px]">
-            <div class="font-[Fraunces,serif] text-2xl font-semibold text-[#6A42C2] leading-none">{{ stat.value }}</div>
+            <div class="font-[Poppins,Nunito,sans-serif] text-2xl font-semibold text-[#6A42C2] leading-none">{{ stat.value }}</div>
             <div class="text-xs text-[#6A737C] mt-1.5">{{ stat.label }}</div>
           </div>
         </div>
@@ -591,7 +591,7 @@ const menuAberto = ref(false);
       <section id="jornadas" aria-labelledby="sec-jornadas" class="mb-14">
         <div class="flex items-end justify-between gap-4 flex-wrap mb-7">
           <div>
-            <h2 id="sec-jornadas" class="font-[Fraunces,serif] font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
+            <h2 id="sec-jornadas" class="font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
               Jornadas de Aprendizagem
             </h2>
             <p class="text-[#6A737C] text-sm mt-1">Percursos formativos organizados por área do conhecimento</p>
@@ -665,7 +665,7 @@ const menuAberto = ref(false);
             <p class="text-xs font-bold text-[#6A42C2] uppercase tracking-widest mb-1 flex items-center gap-1.5">
               <i class="pi pi-calendar" /> Agenda
             </p>
-            <h2 id="sec-eventos" class="font-[Fraunces,serif] font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
+            <h2 id="sec-eventos" class="font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
               Próximos Eventos
             </h2>
           </div>
@@ -721,7 +721,7 @@ const menuAberto = ref(false);
       <section id="noticias" aria-labelledby="sec-destaques" class="mb-14">
         <div class="flex items-end justify-between gap-4 flex-wrap mb-7">
           <div>
-            <h2 id="sec-destaques" class="font-[Fraunces,serif] font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
+            <h2 id="sec-destaques" class="font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
               Destaques
             </h2>
             <p class="text-[#6A737C] text-sm mt-1">Novidades e avisos do Orbi Maker</p>
@@ -748,7 +748,7 @@ const menuAberto = ref(false);
             </div>
             <div class="p-6">
               <p class="text-xs uppercase tracking-wider text-[#6A42C2] font-medium mb-2">{{ noticiaDestaque.tipo }}</p>
-              <h3 class="font-[Fraunces,serif] font-semibold text-xl mb-2.5 leading-tight">
+              <h3 class="font-semibold text-xl mb-2.5 leading-tight">
                 {{ noticiaDestaque.titulo }}
               </h3>
               <p v-if="noticiaDestaque.descricao" class="text-sm text-white/55 mb-5 leading-relaxed line-clamp-2">
@@ -790,7 +790,7 @@ const menuAberto = ref(false);
       <section id="formadores" aria-labelledby="sec-form" class="mb-14">
         <div class="flex items-end justify-between gap-4 flex-wrap mb-7">
           <div>
-            <h2 id="sec-form" class="font-[Fraunces,serif] font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
+            <h2 id="sec-form" class="font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
               Equipe de Formadores
             </h2>
             <p class="text-[#6A737C] text-sm mt-1">Profissionais responsáveis pelas jornadas do portal</p>

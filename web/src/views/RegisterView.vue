@@ -110,13 +110,13 @@ async function cadastrar() {
       <div class="w-full max-w-[460px]">
 
         <!-- Sucesso -->
-        <div v-if="enviado" class="bg-white rounded-xl border border-[#E3E6E8] shadow-sm px-8 py-12 text-center">
+        <div v-if="enviado" class="bg-white rounded-xl border border-[#E3E6E8] px-8 py-12 text-center">
           <div class="w-14 h-14 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-5">
             <svg class="w-7 h-7 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h2 class="font-bold text-xl text-[#0C0D0E] mb-2">Cadastro concluído!</h2>
+          <h2 class="font-bold text-xl text-[#1b1b4b] mb-2">Cadastro concluído!</h2>
           <p class="text-sm text-[#6A737C] mb-7 leading-relaxed">
             Sua conta foi criada. Você já pode entrar e começar a explorar Orbis.
           </p>
@@ -124,9 +124,9 @@ async function cadastrar() {
         </div>
 
         <!-- Formulário -->
-        <div v-else class="bg-white rounded-xl border border-[#E3E6E8] shadow-sm px-8 py-10">
+        <div v-else class="bg-white rounded-xl border border-[#E3E6E8] px-8 py-10">
           <div class="mb-6 text-center">
-            <h1 class="font-bold text-2xl text-[#0C0D0E] mb-2">Criar conta</h1>
+            <h1 class="font-bold text-2xl text-[#1b1b4b] mb-2">Criar conta</h1>
             <p class="text-sm text-[#6A737C]">Vincule-se ao seu município e à sua escola.</p>
           </div>
 

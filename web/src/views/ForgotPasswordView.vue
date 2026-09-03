@@ -128,12 +128,12 @@ async function redefinirSenha() {
       <div class="w-full max-w-[420px]">
 
         <!-- ── Etapa 1: Informe o e-mail ── -->
-        <div v-if="etapa === 'email'" class="bg-white rounded-xl border border-[#E3E6E8] shadow-sm px-8 py-10 flex flex-col gap-6">
+        <div v-if="etapa === 'email'" class="bg-white rounded-xl border border-[#E3E6E8] px-8 py-10 flex flex-col gap-6">
           <div class="text-center flex flex-col gap-2">
             <div class="w-12 h-12 rounded-full bg-violet-50 flex items-center justify-center mx-auto">
               <i class="pi pi-lock text-[#6A42C2] text-xl" />
             </div>
-            <h1 class="font-bold text-[22px] text-[#0C0D0E] m-0">Recuperar senha</h1>
+            <h1 class="font-bold text-2xl text-[#1b1b4b] m-0">Recuperar senha</h1>
             <p class="text-[14px] text-[#6A737C] m-0">
               Informe o e-mail da sua conta. Enviaremos um código de verificação.
             </p>
@@ -163,7 +163,7 @@ async function redefinirSenha() {
           </form>
 
           <div class="text-center">
-            <RouterLink to="/login" class="text-[13px] text-[#6A737C] hover:text-[#0C0D0E] inline-flex items-center gap-1 no-underline transition-colors">
+            <RouterLink to="/login" class="text-[13px] text-[#6A737C] hover:text-[#1b1b4b] inline-flex items-center gap-1 no-underline transition-colors">
               <i class="pi pi-arrow-left text-[11px]" />
               Voltar para o login
             </RouterLink>
@@ -171,12 +171,12 @@ async function redefinirSenha() {
         </div>
 
         <!-- ── Etapa 2: Digite o código ── -->
-        <div v-else-if="etapa === 'codigo'" class="bg-white rounded-xl border border-[#E3E6E8] shadow-sm px-8 py-10 flex flex-col gap-6">
+        <div v-else-if="etapa === 'codigo'" class="bg-white rounded-xl border border-[#E3E6E8] px-8 py-10 flex flex-col gap-6">
           <div class="text-center flex flex-col gap-2">
             <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center mx-auto">
               <i class="pi pi-key text-blue-600 text-xl" />
             </div>
-            <h1 class="font-bold text-[22px] text-[#0C0D0E] m-0">Verifique seu e-mail</h1>
+            <h1 class="font-bold text-2xl text-[#1b1b4b] m-0">Verifique seu e-mail</h1>
             <p class="text-[14px] text-[#6A737C] m-0">
               Enviamos um código de 6 dígitos para
             </p>
@@ -214,7 +214,7 @@ async function redefinirSenha() {
               {{ tempoReenvio > 0 ? `Reenviar em ${tempoReenvio}s` : 'Reenviar código' }}
             </button>
             <button
-              class="text-[13px] text-[#6A737C] hover:text-[#0C0D0E] bg-transparent border-none cursor-pointer p-0 inline-flex items-center justify-center gap-1 transition-colors"
+              class="text-[13px] text-[#6A737C] hover:text-[#1b1b4b] bg-transparent border-none cursor-pointer p-0 inline-flex items-center justify-center gap-1 transition-colors"
               @click="etapa = 'email'; codigo = ''; erro = ''"
             >
               <i class="pi pi-arrow-left text-[11px]" />
@@ -224,12 +224,12 @@ async function redefinirSenha() {
         </div>
 
         <!-- ── Etapa 3: Nova senha ── -->
-        <div v-else-if="etapa === 'nova-senha'" class="bg-white rounded-xl border border-[#E3E6E8] shadow-sm px-8 py-10 flex flex-col gap-6">
+        <div v-else-if="etapa === 'nova-senha'" class="bg-white rounded-xl border border-[#E3E6E8] px-8 py-10 flex flex-col gap-6">
           <div class="text-center flex flex-col gap-2">
             <div class="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center mx-auto">
               <i class="pi pi-key text-emerald-600 text-xl" />
             </div>
-            <h1 class="font-bold text-[22px] text-[#0C0D0E] m-0">Nova senha</h1>
+            <h1 class="font-bold text-2xl text-[#1b1b4b] m-0">Nova senha</h1>
             <p class="text-[14px] text-[#6A737C] m-0">
               Escolha uma senha segura com ao menos 8 caracteres.
             </p>
@@ -277,12 +277,12 @@ async function redefinirSenha() {
         </div>
 
         <!-- ── Etapa 4: Sucesso ── -->
-        <div v-else-if="etapa === 'sucesso'" class="bg-white rounded-xl border border-[#E3E6E8] shadow-sm px-8 py-12 flex flex-col items-center gap-5 text-center">
+        <div v-else-if="etapa === 'sucesso'" class="bg-white rounded-xl border border-[#E3E6E8] px-8 py-12 flex flex-col items-center gap-5 text-center">
           <div class="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center">
             <i class="pi pi-check-circle text-emerald-500 text-3xl" />
           </div>
           <div class="flex flex-col gap-2">
-            <h1 class="font-bold text-[22px] text-[#0C0D0E] m-0">Senha redefinida!</h1>
+            <h1 class="font-bold text-2xl text-[#1b1b4b] m-0">Senha redefinida!</h1>
             <p class="text-[14px] text-[#6A737C] m-0">
               Sua senha foi alterada com sucesso. Acesse o sistema com suas novas credenciais.
             </p>

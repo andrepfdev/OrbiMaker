@@ -135,7 +135,7 @@ const menuAberto = ref(false)
 
             <div class="relative z-10 max-w-7xl mx-auto pl-6">
             <p class="text-write text-xs uppercase tracking-widest font-medium mb-2">Portal AVA</p>
-            <h1 class="font-['Fraunces',serif] font-bold text-3xl md:text-4xl mb-2">Notícias</h1>
+            <h1 class="font-bold text-3xl md:text-4xl mb-2">Notícias</h1>
             <p class="text-white/80 text-base max-w-xl">
                 Novidades, avisos, materiais e eventos da Orbi Maker.
             </p>
@@ -198,7 +198,7 @@ const menuAberto = ref(false)
                                 {{ destaqueFixo.tipo }}
                             </span>
 
-                            <h2 class="font-['Fraunces',serif] font-semibold text-2xl leading-snug mb-3">
+                            <h2 class="font-semibold text-2xl leading-snug mb-3">
                                 {{ destaqueFixo.titulo }}
                             </h2>
                             <p class="text-white/55 text-sm leading-relaxed">
@@ -222,7 +222,7 @@ const menuAberto = ref(false)
             <!-- LISTA DE NOTÍCIAS -->
             <section aria-labelledby="sec-lista">
                 <div class="flex items-center justify-between mb-6 flex-wrap gap-2">
-                    <h2 id="sec-lista" class="font-['Fraunces',serif] font-semibold text-xl text-[#0C0D0E]">
+                    <h2 id="sec-lista" class="font-semibold text-xl text-[#0C0D0E]">
                         Todas as publicações
                     </h2>
                 </div>

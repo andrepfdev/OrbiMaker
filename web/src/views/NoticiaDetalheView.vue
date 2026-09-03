@@ -159,7 +159,7 @@ function copiarLink() {
                     </div>
 
                     <!-- Título -->
-                    <h1 class="font-['Fraunces',serif] font-semibold text-2xl sm:text-3xl md:text-[2rem] text-[#0C0D0E] leading-tight mb-4">
+                    <h1 class="font-semibold text-2xl sm:text-3xl md:text-[2rem] text-[#0C0D0E] leading-tight mb-4">
                         {{ noticia.titulo }}
                     </h1>
 
@@ -328,14 +328,14 @@ function copiarLink() {
     font-size: 0.9375rem;
 }
 .article-body :deep(h2) {
-    font-family: 'Fraunces', serif;
+    font-family: 'Poppins', 'Nunito', ui-sans-serif, sans-serif;
     font-size: 1.15rem;
     font-weight: 600;
     color: #0C0D0E;
     margin: 2rem 0 0.75rem;
 }
 .article-body :deep(h3) {
-    font-family: 'Fraunces', serif;
+    font-family: 'Poppins', 'Nunito', ui-sans-serif, sans-serif;
     font-size: 1rem;
     font-weight: 600;
     color: #0C0D0E;
