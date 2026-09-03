@@ -26,9 +26,10 @@ class EscolaController extends BaseController
         $status = $this->request->getGet('status');
 
         $builder = $this->model
-            ->select('escolas.*, tipo_escolas.tipo AS tipo_nome, tipo_escolas.hash AS tipo_hash, etapa_ensino.etapa AS etapa_nome, etapa_ensino.hash AS etapa_hash')
+            ->select('escolas.*, tipo_escolas.tipo AS tipo_nome, tipo_escolas.hash AS tipo_hash, etapa_ensino.etapa AS etapa_nome, etapa_ensino.hash AS etapa_hash, municipios.nome AS municipio_nome, municipios.hash AS municipio_hash')
             ->join('tipo_escolas', 'tipo_escolas.id = escolas.tipo_id', 'left')
-            ->join('etapa_ensino', 'etapa_ensino.id = escolas.etapa_ensino_id', 'left');
+            ->join('etapa_ensino', 'etapa_ensino.id = escolas.etapa_ensino_id', 'left')
+            ->join('municipios', 'municipios.id = escolas.municipio_id', 'left');
 
         if ($status) {
             $builder = $builder->where('escolas.status', $status);
@@ -69,14 +70,32 @@ class EscolaController extends BaseController
     }
 
     /**
+     * GET /api/escolas-publicas?municipio=<hash> — público, para a cascata do cadastro.
+     */
+    public function publicas(): ResponseInterface
+    {
+        $municipioHash = $this->request->getGet('municipio');
+        $builder = $this->model->select('escolas.hash, escolas.nome')->where('escolas.status', 'active');
+
+        if ($municipioHash) {
+            $builder = $builder
+                ->join('municipios', 'municipios.id = escolas.municipio_id')
+                ->where('municipios.hash', $municipioHash);
+        }
+
+        return $this->response->setJSON($builder->orderBy('escolas.nome', 'ASC')->findAll());
+    }
+
+    /**
      * GET /api/escolas/:id - Busca escola por hash
      */
     public function show(string $hash): ResponseInterface
     {
         $escola = $this->model
-            ->select('escolas.*, tipo_escolas.tipo AS tipo_nome, tipo_escolas.hash AS tipo_hash, etapa_ensino.etapa AS etapa_nome, etapa_ensino.hash AS etapa_hash')
+            ->select('escolas.*, tipo_escolas.tipo AS tipo_nome, tipo_escolas.hash AS tipo_hash, etapa_ensino.etapa AS etapa_nome, etapa_ensino.hash AS etapa_hash, municipios.nome AS municipio_nome, municipios.hash AS municipio_hash')
             ->join('tipo_escolas', 'tipo_escolas.id = escolas.tipo_id', 'left')
             ->join('etapa_ensino', 'etapa_ensino.id = escolas.etapa_ensino_id', 'left')
+            ->join('municipios', 'municipios.id = escolas.municipio_id', 'left')
             ->where('escolas.hash', $hash)
             ->first();
 
@@ -106,6 +125,9 @@ class EscolaController extends BaseController
         if ($erro = $this->resolveHashToId($data, 'etapaHash', 'etapa_ensino_id', \App\Models\EtapaEnsinoModel::class)) {
             return $erro;
         }
+        if ($erro = $this->resolveHashToId($data, 'municipioHash', 'municipio_id', \App\Models\MunicipioModel::class)) {
+            return $erro;
+        }
 
         $mapped = $this->mapPayload($data);
 
@@ -126,9 +148,10 @@ class EscolaController extends BaseController
 
             AuditService::logCreate('escolas', $id, $mapped);
 
-            $novaEscola = $this->model->select('escolas.*, tipo_escolas.tipo AS tipo_nome, tipo_escolas.hash AS tipo_hash, etapa_ensino.etapa AS etapa_nome, etapa_ensino.hash AS etapa_hash')
+            $novaEscola = $this->model->select('escolas.*, tipo_escolas.tipo AS tipo_nome, tipo_escolas.hash AS tipo_hash, etapa_ensino.etapa AS etapa_nome, etapa_ensino.hash AS etapa_hash, municipios.nome AS municipio_nome, municipios.hash AS municipio_hash')
                 ->join('tipo_escolas', 'tipo_escolas.id = escolas.tipo_id', 'left')
                 ->join('etapa_ensino', 'etapa_ensino.id = escolas.etapa_ensino_id', 'left')
+            ->join('municipios', 'municipios.id = escolas.municipio_id', 'left')
                 ->find($id);
             unset($novaEscola['id']);
             return $this->response->setStatusCode(201)->setJSON([
@@ -165,6 +188,9 @@ class EscolaController extends BaseController
         if ($erro = $this->resolveHashToId($data, 'etapaHash', 'etapa_ensino_id', \App\Models\EtapaEnsinoModel::class)) {
             return $erro;
         }
+        if ($erro = $this->resolveHashToId($data, 'municipioHash', 'municipio_id', \App\Models\MunicipioModel::class)) {
+            return $erro;
+        }
 
         $mapped = $this->mapPayload($data, $escola);
 
@@ -177,9 +203,10 @@ class EscolaController extends BaseController
 
             AuditService::logUpdate('escolas', $escola['id'], $escola, $mapped);
 
-            $escolaAtualizada = $this->model->select('escolas.*, tipo_escolas.tipo AS tipo_nome, tipo_escolas.hash AS tipo_hash, etapa_ensino.etapa AS etapa_nome, etapa_ensino.hash AS etapa_hash')
+            $escolaAtualizada = $this->model->select('escolas.*, tipo_escolas.tipo AS tipo_nome, tipo_escolas.hash AS tipo_hash, etapa_ensino.etapa AS etapa_nome, etapa_ensino.hash AS etapa_hash, municipios.nome AS municipio_nome, municipios.hash AS municipio_hash')
                 ->join('tipo_escolas', 'tipo_escolas.id = escolas.tipo_id', 'left')
                 ->join('etapa_ensino', 'etapa_ensino.id = escolas.etapa_ensino_id', 'left')
+            ->join('municipios', 'municipios.id = escolas.municipio_id', 'left')
                 ->find($escola['id']);
             unset($escolaAtualizada['id']);
             return $this->response->setStatusCode(200)->setJSON([
@@ -272,7 +299,8 @@ class EscolaController extends BaseController
     {
         $escola['tipoHash'] = $escola['tipo_hash'] ?? null;
         $escola['etapaHash'] = $escola['etapa_hash'] ?? null;
-        unset($escola['tipo_hash'], $escola['etapa_hash']);
+        $escola['municipioHash'] = $escola['municipio_hash'] ?? null;
+        unset($escola['tipo_hash'], $escola['etapa_hash'], $escola['municipio_hash']);
         return $escola;
     }
 
@@ -283,6 +311,7 @@ class EscolaController extends BaseController
     {
         return [
             'nome'             => $data['nome']        ?? $current['nome']             ?? null,
+            'municipio_id'     => array_key_exists('municipio_id', $data) ? $data['municipio_id'] : ($current['municipio_id'] ?? null),
             'escola_code'      => $data['codigo']      ?? $current['escola_code']       ?? null,
             'inep_code'        => isset($data['inep'])  ? ($data['inep'] ?: null)       : ($current['inep_code'] ?? null),
             'tipo_id'          => array_key_exists('tipo_id', $data) ? $data['tipo_id'] : ($current['tipo_id'] ?? null),

@@ -10,6 +10,8 @@ use App\Controllers\Api\BannerController;
 use App\Controllers\Api\BnccController;
 use App\Controllers\Api\ConfiguracoesController;
 use App\Controllers\Api\EscolaController;
+use App\Controllers\Api\MunicipioController;
+use App\Controllers\Api\GestorController;
 use App\Controllers\Api\EtapaEnsinoController;
 use App\Controllers\Api\EventosController;
 use App\Controllers\Api\MeController;
@@ -22,6 +24,7 @@ use App\Controllers\Api\QuestoesController;
 use App\Controllers\Api\TipoEscolaController;
 use App\Controllers\Api\CertificadoController;
 use App\Controllers\Api\RegioesController;
+use App\Controllers\Api\RankingController;
 use App\Controllers\Api\JornadasController;
 use App\Controllers\Api\UserController;
 use CodeIgniter\Router\RouteCollection;
@@ -66,6 +69,12 @@ $routes->get('api/regioes/(:segment)/resumo', [RegioesController::class, 'resumo
 // BNCC Computação — lista de habilidades (referência pública, usada no editor de missões)
 $routes->options('api/bncc', [BnccController::class, 'index'], ['filter' => 'cors']);
 $routes->get('api/bncc', [BnccController::class, 'index'], ['filter' => 'cors']);
+
+// Municípios + escolas — listas públicas para a cascata do cadastro
+$routes->options('api/municipios', [MunicipioController::class, 'index'], ['filter' => 'cors']);
+$routes->get('api/municipios', [MunicipioController::class, 'index'], ['filter' => 'cors']);
+$routes->options('api/escolas-publicas', [EscolaController::class, 'publicas'], ['filter' => 'cors']);
+$routes->get('api/escolas-publicas', [EscolaController::class, 'publicas'], ['filter' => 'cors']);
 
 // Jornadas — listagem e visualização pública
 $routes->options('api/jornadas', [JornadasController::class, 'index'], ['filter' => 'cors']);
@@ -115,6 +124,22 @@ $routes->group('api', ['filter' => ['jwtauth', 'cors']], static function ($route
     $routes->get('audit-logs', [AuditLogController::class, 'index']);
     $routes->get('audit-logs/(:segment)', [AuditLogController::class, 'show']);
 
+    // Municípios — gestão (admin)
+    $routes->get('admin/municipios', [MunicipioController::class, 'indexAdmin'], ['filter' => 'role:admin']);
+    $routes->get('admin/municipios/(:segment)', [MunicipioController::class, 'show'], ['filter' => 'role:admin']);
+    $routes->post('admin/municipios', [MunicipioController::class, 'store'], ['filter' => 'role:admin']);
+    $routes->put('admin/municipios/(:segment)', [MunicipioController::class, 'update'], ['filter' => 'role:admin']);
+    $routes->delete('admin/municipios/(:segment)', [MunicipioController::class, 'destroy'], ['filter' => 'role:admin']);
+
+    // Dashboard do gestor — escopado ao município do gestor autenticado
+    $routes->get('gestor/resumo', [GestorController::class, 'resumo'], ['filter' => 'role:gestor']);
+    $routes->get('gestor/professores', [GestorController::class, 'professores'], ['filter' => 'role:gestor']);
+    $routes->get('gestor/alunos', [GestorController::class, 'alunos'], ['filter' => 'role:gestor']);
+    $routes->get('gestor/relatorios', [GestorController::class, 'relatorios'], ['filter' => 'role:gestor']);
+
+    // Ranking / placar do AVA — global, qualquer usuário autenticado
+    $routes->get('ranking', [RankingController::class, 'index']);
+
     // Banners — dashboard
     $routes->get('banners/todos', [BannerController::class, 'todos']);
     $routes->get('banners/(:segment)', [BannerController::class, 'show']);
@@ -132,6 +157,11 @@ $routes->group('api', ['filter' => ['jwtauth', 'cors']], static function ($route
     $routes->put('users/(:segment)/password', [UserController::class, 'updatePassword']);
     $routes->put('users/(:segment)/perfil', [UserController::class, 'updatePerfilFormadorById']);
     $routes->delete('users/(:segment)', [UserController::class, 'destroy']);
+
+    // Alunos — escopo do professor (sua escola) ou admin (todos)
+    $routes->get('alunos', [UserController::class, 'alunos'], ['filter' => 'role:professor,admin']);
+    $routes->get('alunos/(:segment)/progresso', [UserController::class, 'progressoAluno'], ['filter' => 'role:professor,admin']);
+    $routes->post('alunos/importar', [UserController::class, 'importarAlunos'], ['filter' => 'role:professor,admin']);
 
     // Áreas de conhecimento
     $routes->get('areas-conhecimento', [AreaConhecimentoController::class, 'index']);
@@ -196,44 +226,46 @@ $routes->group('api', ['filter' => ['jwtauth', 'cors']], static function ($route
     // Jornadas do formador autenticado
     $routes->get('minhas-jornadas', [JornadasController::class, 'minhasJornadas']);
 
-    // Admin — gerenciamento de jornadas
-    $routes->get('admin/jornadas', [JornadasController::class, 'indexAdmin']);
-    $routes->get('admin/jornadas/(:segment)', [JornadasController::class, 'showAdmin']);
-    $routes->post('jornadas', [JornadasController::class, 'store']);
-    $routes->put('jornadas/(:segment)', [JornadasController::class, 'update']);
-    $routes->delete('jornadas/(:segment)', [JornadasController::class, 'destroy']);
-    $routes->post('jornadas/(:segment)/capa', [JornadasController::class, 'uploadCapa']);
-    $routes->delete('jornadas/(:segment)/capa', [JornadasController::class, 'removerCapa']);
+    // Admin — leitura do catálogo de jornadas
+    $routes->get('admin/jornadas', [JornadasController::class, 'indexAdmin'], ['filter' => 'role:admin']);
+    $routes->get('admin/jornadas/(:segment)', [JornadasController::class, 'showAdmin'], ['filter' => 'role:admin']);
 
-    // Missões — CRUD
-    $routes->post('jornadas/(:segment)/missoes', [MissoesController::class, 'store']);
-    $routes->put('missoes/(:segment)', [MissoesController::class, 'update']);
-    $routes->delete('missoes/(:segment)', [MissoesController::class, 'destroy']);
+    // Construção de jornadas/missões/conteúdo — SÓ a equipe Orbi Maker (formador)
+    $routes->post('jornadas', [JornadasController::class, 'store'], ['filter' => 'role:formador']);
+    $routes->put('jornadas/(:segment)', [JornadasController::class, 'update'], ['filter' => 'role:formador']);
+    $routes->delete('jornadas/(:segment)', [JornadasController::class, 'destroy'], ['filter' => 'role:formador']);
+    $routes->post('jornadas/(:segment)/capa', [JornadasController::class, 'uploadCapa'], ['filter' => 'role:formador']);
+    $routes->delete('jornadas/(:segment)/capa', [JornadasController::class, 'removerCapa'], ['filter' => 'role:formador']);
 
-    // Materiais — CRUD
-    $routes->post('missoes/(:segment)/materiais', [MateriaisController::class, 'store']);
-    $routes->post('materiais/(:segment)/arquivo', [MateriaisController::class, 'uploadArquivo']);
-    $routes->put('materiais/(:segment)', [MateriaisController::class, 'update']);
-    $routes->delete('materiais/(:segment)', [MateriaisController::class, 'destroy']);
+    // Missões — CRUD (formador)
+    $routes->post('jornadas/(:segment)/missoes', [MissoesController::class, 'store'], ['filter' => 'role:formador']);
+    $routes->put('missoes/(:segment)', [MissoesController::class, 'update'], ['filter' => 'role:formador']);
+    $routes->delete('missoes/(:segment)', [MissoesController::class, 'destroy'], ['filter' => 'role:formador']);
 
-    // Avaliações — CRUD + iniciar/submeter/resultado
+    // Materiais — CRUD (formador)
+    $routes->post('missoes/(:segment)/materiais', [MateriaisController::class, 'store'], ['filter' => 'role:formador']);
+    $routes->post('materiais/(:segment)/arquivo', [MateriaisController::class, 'uploadArquivo'], ['filter' => 'role:formador']);
+    $routes->put('materiais/(:segment)', [MateriaisController::class, 'update'], ['filter' => 'role:formador']);
+    $routes->delete('materiais/(:segment)', [MateriaisController::class, 'destroy'], ['filter' => 'role:formador']);
+
+    // Avaliações — leitura/execução aberta a quem faz a jornada; edição só formador
     $routes->get('missoes/(:segment)/avaliacoes', [AvaliacoesController::class, 'index']);
-    $routes->post('missoes/(:segment)/avaliacoes', [AvaliacoesController::class, 'store']);
+    $routes->post('missoes/(:segment)/avaliacoes', [AvaliacoesController::class, 'store'], ['filter' => 'role:formador']);
     $routes->get('avaliacoes/(:segment)', [AvaliacoesController::class, 'show']);
-    $routes->put('avaliacoes/(:segment)', [AvaliacoesController::class, 'update']);
-    $routes->delete('avaliacoes/(:segment)', [AvaliacoesController::class, 'destroy']);
-    $routes->get('avaliacoes/(:segment)/editar', [AvaliacoesController::class, 'showParaEditar']);
+    $routes->put('avaliacoes/(:segment)', [AvaliacoesController::class, 'update'], ['filter' => 'role:formador']);
+    $routes->delete('avaliacoes/(:segment)', [AvaliacoesController::class, 'destroy'], ['filter' => 'role:formador']);
+    $routes->get('avaliacoes/(:segment)/editar', [AvaliacoesController::class, 'showParaEditar'], ['filter' => 'role:formador']);
     $routes->post('avaliacoes/(:segment)/iniciar', [AvaliacoesController::class, 'iniciar']);
     $routes->post('avaliacoes/(:segment)/submeter', [AvaliacoesController::class, 'submeter']);
     $routes->get('avaliacoes/(:segment)/resultado', [AvaliacoesController::class, 'resultado']);
 
-    // Questões — CRUD
-    $routes->post('avaliacoes/(:segment)/questoes', [QuestoesController::class, 'store']);
-    $routes->put('questoes/(:segment)', [QuestoesController::class, 'update']);
-    $routes->delete('questoes/(:segment)', [QuestoesController::class, 'destroy']);
+    // Questões — CRUD (formador)
+    $routes->post('avaliacoes/(:segment)/questoes', [QuestoesController::class, 'store'], ['filter' => 'role:formador']);
+    $routes->put('questoes/(:segment)', [QuestoesController::class, 'update'], ['filter' => 'role:formador']);
+    $routes->delete('questoes/(:segment)', [QuestoesController::class, 'destroy'], ['filter' => 'role:formador']);
 
-    // Alternativas — CRUD
-    $routes->post('questoes/(:segment)/alternativas', [AlternativasController::class, 'store']);
-    $routes->put('alternativas/(:segment)', [AlternativasController::class, 'update']);
-    $routes->delete('alternativas/(:segment)', [AlternativasController::class, 'destroy']);
+    // Alternativas — CRUD (formador)
+    $routes->post('questoes/(:segment)/alternativas', [AlternativasController::class, 'store'], ['filter' => 'role:formador']);
+    $routes->put('alternativas/(:segment)', [AlternativasController::class, 'update'], ['filter' => 'role:formador']);
+    $routes->delete('alternativas/(:segment)', [AlternativasController::class, 'destroy'], ['filter' => 'role:formador']);
 });

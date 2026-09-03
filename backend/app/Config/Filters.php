@@ -35,6 +35,7 @@ class Filters extends BaseFilters
         'pagecache' => PageCache::class,
         'performance' => PerformanceMetrics::class,
         'jwtauth' => \App\Filters\JWTAuth::class,
+        'role' => \App\Filters\RoleFilter::class,
     ];
 
     /**

@@ -13,6 +13,7 @@ export interface TipoEscola {
 
 export interface EscolaFormData {
   nome: string
+  municipioHash: string | null
   codigo: string
   inep: string | null
   tipoHash: string | null
@@ -28,6 +29,8 @@ export interface EscolaFormData {
 export interface Escola {
   hash: string
   nome: string
+  municipioHash?: string | null
+  municipio_nome?: string
   escola_code: string | null
   inep_code: string | null
   tipoHash: string | null
@@ -116,6 +119,7 @@ export const useEscolasStore = defineStore('escolas', {
     async criar(dados: EscolaFormData) {
       const payload = {
         nome: dados.nome,
+        municipioHash: dados.municipioHash,
         codigo: dados.codigo,
         inep: dados.inep,
         tipoHash: dados.tipoHash,
@@ -135,6 +139,7 @@ export const useEscolasStore = defineStore('escolas', {
     async atualizar(hash: string, dados: EscolaFormData) {
       const payload = {
         nome: dados.nome,
+        municipioHash: dados.municipioHash,
         codigo: dados.codigo,
         inep: dados.inep,
         tipoHash: dados.tipoHash,

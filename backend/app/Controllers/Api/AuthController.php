@@ -65,6 +65,12 @@ class AuthController extends BaseController
         $user['role'] = $role;
         $user['hash'] = $user['hash'] ?? null;
 
+        $user['municipio_nome'] = null;
+        if (!empty($user['municipio_id'])) {
+            $m = db_connect()->table('municipios')->select('nome, uf')->where('id', $user['municipio_id'])->get()->getRowArray();
+            $user['municipio_nome'] = $m ? "{$m['nome']} — {$m['uf']}" : null;
+        }
+
         return $this->response->setJSON(['token' => $token, 'user' => $user]);
     }
 

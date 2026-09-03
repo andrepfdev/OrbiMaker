@@ -18,6 +18,7 @@ class MainSeeder extends Seeder
         $this->call('AreaConhecimentoSeeder');
         $this->call('EtapaEnsinoSeeder');
         $this->call('BnccHabilidadesSeeder');
+        $this->call('MunicipioSeeder');
 
         // Os seeders acima inserem via Query Builder direto (sem passar pelo Model),
         // então não disparam o beforeInsert que gera o hash. Preenche aqui.

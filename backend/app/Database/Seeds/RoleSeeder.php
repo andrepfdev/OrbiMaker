@@ -26,9 +26,14 @@ class RoleSeeder extends Seeder
             ],
             [
                 'name' => 'gestor',
-                'description' => 'Usuário com acesso para gerenciar recursos.',
+                'description' => 'Gestor de um município: acompanha professores e alunos pelo dashboard.',
                 'acess_level' => 7,
-            ]
+            ],
+            [
+                'name' => 'aluno',
+                'description' => 'Estudante vinculado a uma escola: faz as jornadas.',
+                'acess_level' => 1,
+            ],
 
         ];
 

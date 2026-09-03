@@ -6,6 +6,7 @@ import { useEscolasStore } from '@/stores/escolas'
 import { api } from '@/services/api'
 import Select from 'primevue/select'
 import { avatares, getAvatarPreset } from '@/data/avatares'
+import { anosEscolares, labelAno } from '@/data/anosEscolares'
 
 const authStore = useAuthStore()
 const escolasStore = useEscolasStore()
@@ -18,6 +19,18 @@ const successPassword = ref('')
 const errorPassword = ref('')
 
 const isFormador = computed(() => authStore.user?.role === 'formador')
+const isAluno = computed(() => authStore.user?.role === 'aluno')
+const anoEscolarLabel = computed(() =>
+  authStore.user?.anoEscolar ? labelAno(authStore.user.anoEscolar) : null,
+)
+const municipioNome = computed(() => authStore.user?.municipioNome ?? null)
+
+// Ano / série — self-service do aluno (grava via PUT /me)
+const anoEscolar = ref<string | null>(null)
+const savingAno = ref(false)
+const successAno = ref('')
+const errorAno = ref('')
+const anoAlterado = computed(() => (anoEscolar.value ?? null) !== (authStore.user?.anoEscolar ?? null))
 
 // Campos reais do banco: name, email, matricula, whatsapp, schoolHash
 const perfil = ref({
@@ -130,6 +143,7 @@ onMounted(async () => {
     perfil.value.whatsapp = user.whatsapp ?? ''
     perfil.value.schoolHash = user.schoolHash
     perfil.value.avatarPreset = user.avatar_preset ?? ''
+    anoEscolar.value = authStore.user?.anoEscolar ?? null
 
     if (isFormador.value) {
       perfilFormador.value.formacao = user.formacao ?? ''
@@ -190,6 +204,25 @@ async function salvarPersonagem() {
       : 'Não foi possível salvar o personagem.'
   } finally {
     savingPersonagem.value = false
+  }
+}
+
+async function salvarAno() {
+  savingAno.value = true
+  successAno.value = ''
+  errorAno.value = ''
+  try {
+    const res = await api.put<{ ano_escolar: string | null }>('/me', {
+      ano_escolar: anoEscolar.value ?? null,
+    })
+    if (authStore.user) authStore.user.anoEscolar = res.ano_escolar ?? null
+    successAno.value = 'Ano / série atualizado!'
+  } catch (err: any) {
+    errorAno.value = err?.errors
+      ? Object.values(err.errors).join(', ')
+      : 'Não foi possível salvar o ano / série.'
+  } finally {
+    savingAno.value = false
   }
 }
 
@@ -304,17 +337,31 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                 <!-- Badge de perfil -->
                 <span
                   class="text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wide"
-                  :class="isFormador ? 'bg-violet-50 text-violet-600 border border-violet-200' : 'bg-blue-50 text-blue-600 border border-blue-200'"
+                  :class="isFormador ? 'bg-violet-50 text-violet-600 border border-violet-200'
+                    : isAluno ? 'bg-rose-50 text-rose-600 border border-rose-200'
+                    : 'bg-blue-50 text-blue-600 border border-blue-200'"
                 >
-                  {{ isFormador ? 'Formador' : 'Professor' }}
+                  {{ isFormador ? 'Formador' : isAluno ? 'Aluno' : 'Professor' }}
                 </span>
-                
+
+                <!-- Badge de município -->
+                <span v-if="municipioNome" class="text-[11px] text-[#6A737C] bg-gray-50 border border-[#E3E6E8] px-3 py-1 rounded-full flex items-center gap-1.5">
+                  <i class="pi pi-map-marker text-[10px]" />
+                  {{ municipioNome }}
+                </span>
+
                 <!-- Badge de escola -->
                 <span v-if="escolaAtual" class="text-[11px] text-[#6A737C] bg-gray-50 border border-[#E3E6E8] px-3 py-1 rounded-full flex items-center gap-1.5">
                   <i class="pi pi-building text-[10px]" />
                   {{ escolaAtual.nome }}
                 </span>
-                
+
+                <!-- Badge de ano / série (aluno) -->
+                <span v-if="isAluno && anoEscolarLabel" class="text-[11px] text-[#6A737C] bg-gray-50 border border-[#E3E6E8] px-3 py-1 rounded-full flex items-center gap-1.5">
+                  <i class="pi pi-bookmark text-[10px]" />
+                  {{ anoEscolarLabel }}
+                </span>
+
                 <!-- Badge de matrícula -->
                 <span v-if="perfil.matricula" class="text-[11px] text-[#9199A1] bg-gray-50 border border-[#E3E6E8] px-3 py-1 rounded-full">
                   Matrícula: {{ perfil.matricula }}
@@ -429,6 +476,34 @@ const senhaForte = computed(() => forcaSenha.value >= 4)
                 overlayClass="escola-select-overlay"
                 pt:root:class="!w-full !h-11 !border-[#E3E6E8] !rounded-lg !bg-[#F8F9F9] !text-[14px] !text-[#3C3F41] focus-within:!border-[#6A42C2] focus-within:!bg-white !transition-colors"
               />
+            </div>
+
+            <!-- Ano / série (aluno) — grava separadamente via /me -->
+            <div v-if="isAluno">
+              <label class="block text-[13px] font-semibold text-[#6A737C] mb-2">Ano / série</label>
+              <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+                <Select
+                  v-model="anoEscolar"
+                  :options="anosEscolares"
+                  option-label="label"
+                  option-value="code"
+                  placeholder="Selecione o ano / série"
+                  class="w-full"
+                  pt:root:class="!w-full !h-11 !border-[#E3E6E8] !rounded-lg !bg-[#F8F9F9] !text-[14px] !text-[#3C3F41] focus-within:!border-[#6A42C2] focus-within:!bg-white !transition-colors"
+                />
+                <button
+                  v-if="anoAlterado"
+                  :disabled="savingAno"
+                  class="shrink-0 inline-flex items-center justify-center gap-2 bg-[#6A42C2] hover:bg-[#5A34AD] disabled:opacity-50 text-white text-[13px] font-semibold px-4 h-11 rounded-lg transition-colors cursor-pointer border-none"
+                  @click="salvarAno"
+                >
+                  <i class="pi pi-check" />
+                  {{ savingAno ? 'Salvando...' : 'Salvar' }}
+                </button>
+              </div>
+              <p v-if="successAno" class="text-[12px] text-emerald-600 mt-1.5">{{ successAno }}</p>
+              <p v-if="errorAno" class="text-[12px] text-rose-600 mt-1.5">{{ errorAno }}</p>
+              <p v-else class="text-[11px] text-[#9199A1] mt-1.5">Atualize no início de cada ano letivo.</p>
             </div>
           </div>
 

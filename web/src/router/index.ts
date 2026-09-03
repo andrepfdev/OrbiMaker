@@ -179,6 +179,11 @@ const router = createRouter({
           meta: { title: 'Editar Usuário', roles: ['admin'] },
         },
         {
+          path: 'municipios',
+          component: () => import('@/views/dashboard/DashboardMunicipiosView.vue'),
+          meta: { title: 'Municípios', roles: ['admin'] },
+        },
+        {
           path: 'escolas',
           component: () => import('@/views/dashboard/DashboardEscolasView.vue'),
           meta: { title: 'Escolas', roles: ['admin'] },
@@ -261,6 +266,16 @@ const router = createRouter({
           meta: { title: 'Relatórios', requiresAuth: true },
         },
         {
+          path: 'alunos',
+          component: () => import('@/views/ava/AvaMeusAlunosView.vue'),
+          meta: { title: 'Meus alunos — AVA', requiresAuth: true, roles: ['professor', 'admin'] },
+        },
+        {
+          path: 'ranking',
+          component: () => import('@/views/ava/AvaRankingView.vue'),
+          meta: { title: 'Ranking — AVA', requiresAuth: true },
+        },
+        {
           path: 'meus-certificados',
           component: () => import('@/views/ava/AvaMeusCertificadosView.vue'),
           meta: { title: 'Meus Certificados — AVA', requiresAuth: true },
@@ -290,11 +305,20 @@ router.beforeEach(async (to) => {
     return { path: '/login', query: { redirect: to.fullPath } }
   }
 
-  // Primeiro acesso ao AVA sem personagem escolhido → onboarding obrigatório
-  if (token && to.path !== '/bem-vindo' && (to.path === '/ava' || to.path.startsWith('/ava/'))) {
+  // O gestor não acessa o AVA — só o dashboard do município.
+  if (token && (to.path === '/ava' || to.path.startsWith('/ava/'))) {
     const u = JSON.parse(localStorage.getItem('auth_user') || '{}')
-    if (['professor', 'formador'].includes(u?.role) && !u?.avatarPreset) {
+    if (u?.role === 'gestor') {
+      return { path: '/dashboard/gestor' }
+    }
+    // Primeiro acesso ao AVA sem personagem escolhido → onboarding obrigatório
+    if (to.path !== '/bem-vindo' && ['professor', 'formador', 'aluno'].includes(u?.role) && !u?.avatarPreset) {
       return { path: '/bem-vindo', query: { redirect: to.fullPath } }
+    }
+    // Rotas do AVA restritas a papéis (ex.: /ava/alunos só para professor)
+    const avaRoles = to.matched.flatMap((record) => (record.meta.roles as string[] | undefined) ?? [])
+    if (avaRoles.length > 0 && !avaRoles.includes(u?.role)) {
+      return { path: '/ava' }
     }
   }
 

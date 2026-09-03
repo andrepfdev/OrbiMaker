@@ -33,6 +33,7 @@ const adminNavSections = [
     label: 'GESTÃO',
     items: [
       { label: 'Usuários', to: '/dashboard/usuarios', icon: 'pi pi-users' },
+      { label: 'Municípios', to: '/dashboard/municipios', icon: 'pi pi-map-marker' },
       { label: 'Escolas', to: '/dashboard/escolas', icon: 'pi pi-building' },
       { label: 'Logs de Auditoria', to: '/dashboard/audit-logs', icon: 'pi pi-list' },
     ],

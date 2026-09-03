@@ -8,6 +8,7 @@ import Select from 'primevue/select'
 import ToggleSwitch from 'primevue/toggleswitch'
 import { useEscolasStore, type EscolaFormData, type TipoEscola } from '@/stores/escolas'
 import { useCatalogosStore } from '@/stores/catalogos'
+import { useMunicipiosStore } from '@/stores/municipios'
 import { api } from '@/services/api'
 
 const router = useRouter()
@@ -15,11 +16,13 @@ const route = useRoute()
 const toast = useToast()
 const store = useEscolasStore()
 const catalogos = useCatalogosStore()
+const municipios = useMunicipiosStore()
 
 const id = computed(() => (route.params.hash ? route.params.hash as string : null))
 const modoEdicao = computed(() => id.value !== null)
 
 const nome = ref('')
+const municipioHash = ref<string | null>(null)
 const codigo = ref('')
 const inep = ref('')
 const tipoHash = ref<string | null>(null)
@@ -63,6 +66,10 @@ onMounted(async () => {
   const tipos = await api.get<TipoEscola[]>('/tipo-escolas')
   opcoesTipo.value = tipos
 
+  if (municipios.opcoes.length === 0) {
+    await municipios.carregarOpcoes()
+  }
+
   if (catalogos.etapas.length === 0) {
     await catalogos.carregarEtapas()
   }
@@ -72,6 +79,7 @@ onMounted(async () => {
       const escola = await store.buscarEscola(id.value)
       if (!escola) throw new Error('não encontrada')
       nome.value = escola.nome
+      municipioHash.value = escola.municipioHash ?? null
       codigo.value = escola.escola_code ?? ''
       inep.value = escola.inep_code ?? ''
       tipoHash.value = escola.tipoHash
@@ -93,6 +101,7 @@ onMounted(async () => {
 function validar(): boolean {
   erros.value = {}
   if (!nome.value.trim()) erros.value.nome = 'Nome é obrigatório.'
+  if (!municipioHash.value) erros.value.municipio = 'Município é obrigatório.'
   if (inep.value.trim() && !/^\d{8}$/.test(inep.value.trim())) {
     erros.value.inep = 'O código INEP deve ter exatamente 8 dígitos numéricos.'
   }
@@ -106,6 +115,7 @@ function validar(): boolean {
 function montarPayload(): EscolaFormData {
   return {
     nome: nome.value.trim(),
+    municipioHash: municipioHash.value,
     codigo: codigo.value.trim().toUpperCase(),
     inep: inep.value.trim() || null,
     tipoHash: tipoHash.value,
@@ -137,6 +147,8 @@ async function salvar() {
     if (err?.errors) {
       const map: Record<string, string> = {
         nome: 'nome',
+        municipio_id: 'municipio',
+        municipioHash: 'municipio',
         escola_code: 'codigo',
         inep_code: 'inep',
       }
@@ -199,6 +211,29 @@ async function salvar() {
                 class="w-full"
               />
               <small v-if="erros.nome" class="text-[12px] text-red-500">{{ erros.nome }}</small>
+            </div>
+
+            <!-- Município -->
+            <div class="col-span-2 flex flex-col gap-1.5">
+              <label class="text-[13px] font-semibold text-gray-700">
+                Município <span class="text-red-500">*</span>
+              </label>
+              <Select
+                v-model="municipioHash"
+                :options="municipios.opcoes"
+                optionLabel="nome"
+                optionValue="hash"
+                filter
+                placeholder="Selecione o município"
+                :class="{ 'p-invalid': erros.municipio }"
+                class="w-full"
+              >
+                <template #option="{ option }">
+                  {{ option.nome }} <span class="text-gray-400">— {{ option.uf }}</span>
+                </template>
+              </Select>
+              <small v-if="erros.municipio" class="text-[12px] text-red-500">{{ erros.municipio }}</small>
+              <small v-else class="text-[12px] text-gray-400">Tenant ao qual a escola pertence</small>
             </div>
 
             <!-- Código interno -->

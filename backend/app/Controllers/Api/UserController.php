@@ -24,10 +24,28 @@ class UserController extends BaseController
     public function register(): ResponseInterface
     {
         $data = $this->getRequestData();
+        $db   = \Config\Database::connect();
 
-        // Define role padrão e status
-        $data['role']   = 'professor';
-        $data['status'] = 'active';
+        // Papel: só professor ou aluno no autocadastro
+        $role = in_array($data['role'] ?? '', ['professor', 'aluno'], true) ? $data['role'] : 'professor';
+
+        // Resolve município e escola (chegam como hash)
+        $municipio = $db->table('municipios')->select('id')->where('hash', $data['municipio'] ?? '')->where('status', 'active')->get()->getRowArray();
+        $escola    = $db->table('escolas')->select('id, municipio_id')->where('hash', $data['escola'] ?? '')->where('status', 'active')->get()->getRowArray();
+        if (! $municipio || ! $escola) {
+            return $this->response->setStatusCode(422)->setJSON(['errors' => ['escola' => 'Selecione um município e uma escola válidos.']]);
+        }
+
+        $ano = $data['ano_escolar'] ?? null;
+        if ($role === 'aluno' && ! \App\Config\AnosEscolares::isValid($ano)) {
+            return $this->response->setStatusCode(422)->setJSON(['errors' => ['ano_escolar' => 'Selecione o ano escolar.']]);
+        }
+
+        $data['status']       = 'active';
+        $data['municipio_id'] = (int) $municipio['id'];
+        $data['school_id']    = (int) $escola['id'];
+        $data['ano_escolar']  = $role === 'aluno' ? $ano : null;
+        unset($data['municipio'], $data['escola'], $data['role']);
 
         // Validação pelo Model
         if (! $this->model->validate($data)) {
@@ -41,7 +59,8 @@ class UserController extends BaseController
                 return $this->response->setStatusCode(500)->setJSON(['error' => 'Erro ao criar usuário.']);
             }
 
-            $this->assignRole($userId, 2, $userId); // professor (ID 2), auto-cadastro
+            $roleId = (int) ($db->table('roles')->select('id')->where('name', $role)->get()->getRowArray()['id'] ?? 2);
+            $this->assignRole($userId, $roleId, $userId);
 
             $novoUser = $this->model->find($userId);
             unset($novoUser['id'], $novoUser['password'], $novoUser['recovery_token'], $novoUser['recovery_token_expires_at']);
@@ -251,6 +270,15 @@ class UserController extends BaseController
             }
         }
 
+        // Anexa hash do município se houver municipio_id
+        $user['municipioHash'] = null;
+        if (! empty($user['municipio_id'])) {
+            $municipio = (new \App\Models\MunicipioModel())->find($user['municipio_id']);
+            if ($municipio) {
+                $user['municipioHash'] = $municipio['hash'];
+            }
+        }
+
         $user['role'] = $this->model->getRole($user['id']);
 
         // Anexa perfil de formador se existir
@@ -280,6 +308,10 @@ class UserController extends BaseController
         $data = $this->getRequestData();
 
         if ($erro = $this->resolveHashToId($data, 'schoolHash', 'school_id', \App\Models\EscolaModel::class)) {
+            return $erro;
+        }
+
+        if ($erro = $this->resolveHashToId($data, 'municipioHash', 'municipio_id', \App\Models\MunicipioModel::class)) {
             return $erro;
         }
 
@@ -357,6 +389,10 @@ class UserController extends BaseController
         unset($data['password']);
 
         if ($erro = $this->resolveHashToId($data, 'schoolHash', 'school_id', \App\Models\EscolaModel::class)) {
+            return $erro;
+        }
+
+        if ($erro = $this->resolveHashToId($data, 'municipioHash', 'municipio_id', \App\Models\MunicipioModel::class)) {
             return $erro;
         }
 
@@ -484,6 +520,204 @@ class UserController extends BaseController
             log_message('error', 'Erro ao alterar senha: {error}', ['error' => $e->getMessage()]);
             return $this->response->setStatusCode(500)->setJSON(['error' => 'Erro interno ao processar alteração de senha.']);
         }
+    }
+
+    /**
+     * GET /api/alunos - Lista alunos escopados pelo papel.
+     * Professor: só alunos da sua escola. Admin: todos (filtro opcional ?escola=hash).
+     * Filtro opcional ?ano=<code>. Cada aluno traz um resumo de progresso.
+     */
+    public function alunos(): ResponseInterface
+    {
+        $role = $this->getTokenRole();
+        if (! in_array($role, ['professor', 'admin'], true)) {
+            return $this->response->setStatusCode(403)->setJSON(['error' => 'Acesso negado.']);
+        }
+
+        $db = \Config\Database::connect();
+
+        $builder = $db->table('users u')
+            ->select('u.id, u.hash, u.name, u.email, u.ano_escolar, u.xp, u.status, e.nome AS escola_nome')
+            ->join('roles_users ru', 'ru.user_id = u.id AND ru.status = \'active\'', 'inner')
+            ->join('roles r', 'r.id = ru.role_id', 'inner')
+            ->join('escolas e', 'e.id = u.school_id', 'left')
+            ->where('r.name', 'aluno')
+            ->where('u.deleted_at', null);
+
+        if ($role === 'professor') {
+            $eu       = $this->model->find($this->getCurrentUserId());
+            $schoolId = $eu['school_id'] ?? null;
+            if (! $schoolId) {
+                return $this->response->setJSON(['data' => []]);
+            }
+            $builder->where('u.school_id', $schoolId);
+        } else {
+            $escolaHash = $this->request->getGet('escola');
+            if ($escolaHash) {
+                $builder->where('e.hash', $escolaHash);
+            }
+        }
+
+        $ano = $this->request->getGet('ano');
+        if ($ano) {
+            $builder->where('u.ano_escolar', $ano);
+        }
+
+        $alunos = $builder->orderBy('u.name', 'ASC')->get()->getResultArray();
+
+        foreach ($alunos as &$aluno) {
+            $resumo = $db->table('inscricoes')
+                ->select('COUNT(*) AS total, AVG(percentual_conclusao) AS media, MAX(ultimo_acesso) AS ultimo_acesso, SUM(percentual_conclusao = 100) AS concluidas')
+                ->where('usuario_id', $aluno['id'])
+                ->where('jornada_id IS NOT NULL', null, false)
+                ->where('deleted_at', null)
+                ->get()->getRowArray();
+
+            $aluno['jornadas_total']      = (int) ($resumo['total'] ?? 0);
+            $aluno['jornadas_concluidas'] = (int) ($resumo['concluidas'] ?? 0);
+            $aluno['percentual_medio']    = (int) round((float) ($resumo['media'] ?? 0));
+            $aluno['ultimo_acesso']       = $resumo['ultimo_acesso'] ?? null;
+            unset($aluno['id']);
+        }
+        unset($aluno);
+
+        return $this->response->setJSON(['data' => $alunos]);
+    }
+
+    /**
+     * GET /api/alunos/:hash/progresso - Progresso de um aluno por jornada.
+     * Professor só enxerga alunos da própria escola; admin, qualquer um.
+     */
+    public function progressoAluno(string $hash): ResponseInterface
+    {
+        $role = $this->getTokenRole();
+        if (! in_array($role, ['professor', 'admin'], true)) {
+            return $this->response->setStatusCode(403)->setJSON(['error' => 'Acesso negado.']);
+        }
+
+        $aluno = $this->model->where('hash', $hash)->first();
+        if (! $aluno || $this->model->getRole($aluno['id']) !== 'aluno') {
+            return $this->response->setStatusCode(404)->setJSON(['error' => 'Aluno não encontrado.']);
+        }
+
+        if ($role === 'professor') {
+            $eu = $this->model->find($this->getCurrentUserId());
+            if (($eu['school_id'] ?? null) === null || (int) $aluno['school_id'] !== (int) $eu['school_id']) {
+                return $this->response->setStatusCode(403)->setJSON(['error' => 'Este aluno não é da sua escola.']);
+            }
+        }
+
+        $db = \Config\Database::connect();
+        $linhas = $db->table('inscricoes i')
+            ->select('j.titulo AS jornada, j.hash AS jornada_hash, i.percentual_conclusao, i.data_inscricao, i.ultimo_acesso')
+            ->join('jornadas j', 'j.id = i.jornada_id', 'inner')
+            ->where('i.usuario_id', $aluno['id'])
+            ->where('i.deleted_at', null)
+            ->orderBy('i.ultimo_acesso', 'DESC')
+            ->get()->getResultArray();
+
+        return $this->response->setJSON([
+            'aluno' => [
+                'hash'        => $aluno['hash'],
+                'name'        => $aluno['name'],
+                'email'       => $aluno['email'],
+                'ano_escolar' => $aluno['ano_escolar'],
+                'xp'          => (int) $aluno['xp'],
+            ],
+            'jornadas' => $linhas,
+        ]);
+    }
+
+    /**
+     * POST /api/alunos/importar - Criação em massa de alunos.
+     * Professor: herda escola/município do próprio cadastro.
+     * Admin: informa municipio + escola por hash no corpo.
+     * Body: { alunos: [ { nome, email, ano_escolar } ], municipio?, escola? }
+     */
+    public function importarAlunos(): ResponseInterface
+    {
+        $role = $this->getTokenRole();
+        if (! in_array($role, ['professor', 'admin'], true)) {
+            return $this->response->setStatusCode(403)->setJSON(['error' => 'Acesso negado.']);
+        }
+
+        $data  = $this->getRequestData();
+        $lista = $data['alunos'] ?? [];
+        if (! is_array($lista) || $lista === []) {
+            return $this->response->setStatusCode(422)->setJSON(['errors' => ['alunos' => 'Envie ao menos um aluno.']]);
+        }
+
+        $db = \Config\Database::connect();
+
+        if ($role === 'professor') {
+            $eu          = $this->model->find($this->getCurrentUserId());
+            $schoolId    = $eu['school_id'] ?? null;
+            $municipioId = $eu['municipio_id'] ?? null;
+            if (! $schoolId || ! $municipioId) {
+                return $this->response->setStatusCode(422)->setJSON(['errors' => ['escola' => 'Seu cadastro precisa ter escola e município para importar alunos.']]);
+            }
+        } else {
+            $m = $db->table('municipios')->select('id')->where('hash', $data['municipio'] ?? '')->get()->getRowArray();
+            $e = $db->table('escolas')->select('id')->where('hash', $data['escola'] ?? '')->get()->getRowArray();
+            if (! $m || ! $e) {
+                return $this->response->setStatusCode(422)->setJSON(['errors' => ['escola' => 'Selecione um município e uma escola válidos.']]);
+            }
+            $municipioId = (int) $m['id'];
+            $schoolId    = (int) $e['id'];
+        }
+
+        $roleId    = $this->getRoleIdByName('aluno');
+        $atuadoPor = $this->getCurrentUserId();
+        $criados   = [];
+        $ignorados = [];
+
+        foreach ($lista as $item) {
+            $nome  = trim((string) ($item['nome'] ?? ''));
+            $email = strtolower(trim((string) ($item['email'] ?? '')));
+            $ano   = (string) ($item['ano_escolar'] ?? '');
+
+            if ($nome === '' || ! filter_var($email, FILTER_VALIDATE_EMAIL) || ! \App\Config\AnosEscolares::isValid($ano)) {
+                $ignorados[] = ['email' => $email !== '' ? $email : '(sem e-mail)', 'motivo' => 'Dados incompletos ou inválidos.'];
+                continue;
+            }
+            if ($this->model->where('email', $email)->first()) {
+                $ignorados[] = ['email' => $email, 'motivo' => 'E-mail já cadastrado.'];
+                continue;
+            }
+
+            $senha = bin2hex(random_bytes(4));
+            $novo  = [
+                'name'         => $nome,
+                'email'        => $email,
+                'password'     => $senha,
+                'status'       => 'active',
+                'school_id'    => $schoolId,
+                'municipio_id' => $municipioId,
+                'ano_escolar'  => $ano,
+            ];
+
+            $this->model->cleanRules(false);
+            $valido = $this->model->validate($novo);
+            $this->model->cleanRules(true);
+            if (! $valido) {
+                $ignorados[] = ['email' => $email, 'motivo' => implode(' ', $this->model->errors())];
+                continue;
+            }
+
+            $novoId = $this->model->insert($novo);
+            if (! $novoId) {
+                $ignorados[] = ['email' => $email, 'motivo' => 'Falha ao inserir.'];
+                continue;
+            }
+            $this->assignRole($novoId, $roleId, $atuadoPor);
+            $criados[] = ['nome' => $nome, 'email' => $email, 'senha_temporaria' => $senha];
+        }
+
+        return $this->response->setStatusCode(201)->setJSON([
+            'message'   => count($criados) . ' aluno(s) criado(s).',
+            'criados'   => $criados,
+            'ignorados' => $ignorados,
+        ]);
     }
 
     // Método auxiliar para vincular usuário a uma role

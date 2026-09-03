@@ -8,11 +8,14 @@ import Select from 'primevue/select'
 import ToggleSwitch from 'primevue/toggleswitch'
 import { api } from '@/services/api'
 import { useEscolasStore } from '@/stores/escolas'
+import { useMunicipiosStore } from '@/stores/municipios'
+import { anosEscolares } from '@/data/anosEscolares'
 
 const router = useRouter()
 const route = useRoute()
 const toast = useToast()
 const esclasStore = useEscolasStore()
+const municipiosStore = useMunicipiosStore()
 
 const id = computed(() => (route.params.hash ? route.params.hash as string : null))
 const modoEdicao = computed(() => id.value !== null)
@@ -39,8 +42,14 @@ function mascaraWhatsApp(e: Event) {
   whatsapp.value = v
 }
 const escolaId = ref<string>('')
+const municipioHash = ref<string | null>(null)
+const anoEscolar = ref<string | null>(null)
 const role = ref('professor')
 const ativo = ref(true)
+
+// professor/aluno/gestor pertencem a um município; aluno também exige escola + ano
+const precisaMunicipio = computed(() => ['professor', 'aluno', 'gestor'].includes(role.value))
+const precisaEscolaEAno = computed(() => role.value === 'aluno')
 
 function alternarAtivo(valor: boolean) {
   ativo.value = valor
@@ -84,13 +93,17 @@ const opcoesRole = [
   { label: 'Gestor', value: 'gestor' },
   { label: 'Formador', value: 'formador' },
   { label: 'Professor', value: 'professor' },
+  { label: 'Aluno', value: 'aluno' },
 ]
 
 onMounted(async () => {
   // Carrega escolas para o dropdown
   carregandoEscolas.value = true
   try {
-    await esclasStore.carregarOpcoes()
+    await Promise.all([
+      esclasStore.carregarOpcoes(),
+      municipiosStore.opcoes.length === 0 ? municipiosStore.carregarOpcoes() : Promise.resolve(),
+    ])
   } finally {
     carregandoEscolas.value = false
   }
@@ -106,6 +119,8 @@ onMounted(async () => {
         whatsapp: string | null
         role: string
         schoolHash: string | null
+        municipioHash: string | null
+        ano_escolar: string | null
         status: string
         formacao?: string | null
         instituicao?: string | null
@@ -118,6 +133,8 @@ onMounted(async () => {
       matricula.value = user.matricula ?? ''
       whatsapp.value = user.whatsapp ?? ''
       escolaId.value = user.schoolHash ?? ''
+      municipioHash.value = user.municipioHash ?? null
+      anoEscolar.value = user.ano_escolar ?? null
       role.value = user.role || 'professor'
       ativo.value = user.status === 'active'
 
@@ -145,6 +162,15 @@ function validar(): boolean {
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailNormalizado)) {
     erros.value.email = 'E-mail inválido.'
   }
+  if (precisaMunicipio.value && !municipioHash.value) {
+    erros.value.municipio = 'Selecione o município.'
+  }
+  if (precisaEscolaEAno.value && !escolaId.value) {
+    erros.value.escola = 'Selecione a escola do aluno.'
+  }
+  if (precisaEscolaEAno.value && !anoEscolar.value) {
+    erros.value.ano_escolar = 'Selecione o ano escolar.'
+  }
   return Object.keys(erros.value).length === 0
 }
 
@@ -159,6 +185,8 @@ async function salvar() {
     whatsapp: whatsapp.value.trim() || null,
     role: role.value,
     schoolHash: (escolaId.value !== '' && escolaId.value != null) ? escolaId.value : null,
+    municipioHash: municipioHash.value || null,
+    ano_escolar: role.value === 'aluno' ? anoEscolar.value : null,
     status: ativo.value ? 'active' : 'inactive',
   }
 
@@ -188,7 +216,13 @@ async function salvar() {
     if (apiErr.errors && Object.keys(apiErr.errors).length > 0) {
       // Mapeia erros por campo vindos do backend (chaves em inglês) para os
       // campos do formulário (chaves em português)
-      const mapaCampos: Record<string, string> = { name: 'nome' }
+      const mapaCampos: Record<string, string> = {
+        name: 'nome',
+        municipio_id: 'municipio',
+        municipioHash: 'municipio',
+        school_id: 'escola',
+        schoolHash: 'escola',
+      }
       const errosMapeados: Record<string, string> = {}
       for (const [campo, mensagem] of Object.entries(apiErr.errors)) {
         errosMapeados[mapaCampos[campo] ?? campo] = mensagem
@@ -293,13 +327,43 @@ async function salvar() {
               <small class="text-[12px] text-gray-400">Defina o nível de acesso do usuário.</small>
             </div>
 
+            <!-- Município -->
+            <div v-if="precisaMunicipio" class="flex flex-col gap-1.5">
+              <label class="text-[13px] font-semibold text-gray-700">
+                Município <span class="text-red-500">*</span>
+              </label>
+              <Select v-model="municipioHash" :options="municipiosStore.opcoes" optionLabel="nome" optionValue="hash"
+                placeholder="Selecione o município" filter filterPlaceholder="Buscar município..." showClear
+                :class="{ 'p-invalid': erros.municipio }" class="w-full">
+                <template #option="{ option }">
+                  {{ option.nome }} <span class="text-gray-400">— {{ option.uf }}</span>
+                </template>
+              </Select>
+              <small v-if="erros.municipio" class="text-[12px] text-red-500">{{ erros.municipio }}</small>
+              <small v-else class="text-[12px] text-gray-400">Tenant ao qual o usuário pertence.</small>
+            </div>
+
             <!-- Escola -->
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] font-semibold text-gray-700">Escola / Unidade</label>
+              <label class="text-[13px] font-semibold text-gray-700">
+                Escola / Unidade <span v-if="precisaEscolaEAno" class="text-red-500">*</span>
+              </label>
               <Select v-model="escolaId" :options="esclasStore.opcoes" optionLabel="nome" optionValue="hash"
                 placeholder="Selecione a escola" filter filterPlaceholder="Buscar escola..." showClear class="w-full"
-                overlayClass="escola-select-overlay" :loading="carregandoEscolas" />
-              <small class="text-[12px] text-gray-400">Deixe em branco para usuários da Orbi Maker central.</small>
+                overlayClass="escola-select-overlay" :class="{ 'p-invalid': erros.escola }" :loading="carregandoEscolas" />
+              <small v-if="erros.escola" class="text-[12px] text-red-500">{{ erros.escola }}</small>
+              <small v-else class="text-[12px] text-gray-400">Deixe em branco para usuários da Orbi Maker central.</small>
+            </div>
+
+            <!-- Ano escolar (aluno) -->
+            <div v-if="precisaEscolaEAno" class="flex flex-col gap-1.5">
+              <label class="text-[13px] font-semibold text-gray-700">
+                Ano / série <span class="text-red-500">*</span>
+              </label>
+              <Select v-model="anoEscolar" :options="anosEscolares" optionLabel="label" optionValue="code"
+                placeholder="Selecione o ano" :class="{ 'p-invalid': erros.ano_escolar }" class="w-full" />
+              <small v-if="erros.ano_escolar" class="text-[12px] text-red-500">{{ erros.ano_escolar }}</small>
+              <small v-else class="text-[12px] text-gray-400">Aparece no perfil e no certificado do aluno.</small>
             </div>
 
             <!-- Status -->
@@ -417,7 +481,16 @@ async function salvar() {
                 Professor
               </span>
               <p class="text-[12px] text-gray-500 m-0 leading-relaxed">
-                Acessa jornadas, materiais e registra sua participação nas formações.
+                Acessa jornadas, materiais e acompanha o progresso dos seus alunos.
+              </p>
+            </li>
+            <li class="flex flex-col gap-0.5">
+              <span
+                class="inline-flex items-center gap-1.5 w-fit px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-800">
+                Aluno
+              </span>
+              <p class="text-[12px] text-gray-500 m-0 leading-relaxed">
+                Faz as jornadas e missões. Vinculado a um município, escola e ano.
               </p>
             </li>
           </ul>

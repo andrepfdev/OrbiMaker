@@ -317,7 +317,7 @@ class CertificadoController extends BaseController
     private function montarDadosPdf(array $certificado): array
     {
         $db   = \Config\Database::connect();
-        $user = $db->table('users')->select('name')->where('id', $certificado['usuario_id'])->get()->getRowArray();
+        $user = $db->table('users')->select('name, municipio_id')->where('id', $certificado['usuario_id'])->get()->getRowArray();
 
         $titulo = '';
         if ($certificado['tipo'] === 'evento' && $certificado['evento_id']) {
@@ -345,8 +345,25 @@ class CertificadoController extends BaseController
             $dataFormatada = date('d', $ts) . ' de ' . $meses[(int) date('n', $ts) - 1] . ' de ' . date('Y', $ts);
         }
 
-        $municipioUf = $configs['municipio_uf'] ?? 'MA';
-        $municipio   = ($configs['municipio_nome'] ?? 'Grajaú') . ' — ' . $municipioUf;
+        // Identidade do município: prefere o município do usuário (multi-tenant),
+        // caindo para as configurações globais quando o usuário não tem vínculo.
+        $municipioNome = $configs['municipio_nome'] ?? 'Grajaú';
+        $municipioUf   = $configs['municipio_uf'] ?? 'MA';
+        $secretaria    = $configs['secretaria_nome'] ?? 'Secretaria Municipal de Educação';
+
+        if (! empty($user['municipio_id'])) {
+            $m = $db->table('municipios')
+                ->select('nome, uf, secretaria')
+                ->where('id', $user['municipio_id'])
+                ->get()->getRowArray();
+            if ($m) {
+                $municipioNome = $m['nome'];
+                $municipioUf   = $m['uf'];
+                $secretaria    = $m['secretaria'] ?: $secretaria;
+            }
+        }
+
+        $municipio = $municipioNome . ' — ' . $municipioUf;
 
         return [
             'nomeParticipante'    => $user['name'] ?? 'Participante',
@@ -358,7 +375,7 @@ class CertificadoController extends BaseController
             'urlVerificacao'      => rtrim(getenv('FRONTEND_URL') ?: base_url(), '/') . '/certificado/' . $certificado['codigo_certificado'],
             'municipio'           => $municipio,
             'municipioUf'         => $municipioUf,
-            'secretaria'          => $configs['secretaria_nome'] ?? 'Secretaria Municipal de Educação',
+            'secretaria'          => $secretaria,
             'assinante1Nome'      => $configs['certificado_assinante1_nome'] ?? null,
             'assinante1Cargo'     => $configs['certificado_assinante1_cargo'] ?? null,
             'assinante2Nome'      => $configs['certificado_assinante2_nome'] ?? null,

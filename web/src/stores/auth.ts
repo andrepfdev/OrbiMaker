@@ -11,13 +11,21 @@ interface User {
   avatarPreset?: string | null
   matricula?: string | null
   schoolHash?: string | null
+  municipioId?: number | null
+  municipioNome?: string | null
+  anoEscolar?: string | null
   xp?: number
   nivel?: string
 }
 
 interface LoginResponse {
   token: string
-  user: User & { avatar_preset?: string | null }
+  user: User & {
+    avatar_preset?: string | null
+    municipio_id?: number | null
+    municipio_nome?: string | null
+    ano_escolar?: string | null
+  }
 }
 
 interface MeResponse {
@@ -28,6 +36,9 @@ interface MeResponse {
   avatar: string | null
   avatar_preset: string | null
   school_id: number | null
+  municipio_id: number | null
+  municipio_nome: string | null
+  ano_escolar: string | null
   role: string
   xp: number
   nivel: string
@@ -49,7 +60,13 @@ export const useAuthStore = defineStore('auth', () => {
     const res = await api.post<LoginResponse>('/login', { email, password })
 
     token.value = res.token
-    user.value = { ...res.user, avatarPreset: res.user.avatar_preset ?? null }
+    user.value = {
+      ...res.user,
+      avatarPreset: res.user.avatar_preset ?? null,
+      municipioId: res.user.municipio_id ?? null,
+      municipioNome: res.user.municipio_nome ?? null,
+      anoEscolar: res.user.ano_escolar ?? null,
+    }
 
     localStorage.setItem('token', res.token)
     localStorage.setItem('auth_user', JSON.stringify(user.value))
@@ -68,6 +85,9 @@ export const useAuthStore = defineStore('auth', () => {
         email: me.email,
         avatar: me.avatar,
         avatarPreset: me.avatar_preset ?? null,
+        municipioId: me.municipio_id ?? null,
+        municipioNome: me.municipio_nome ?? null,
+        anoEscolar: me.ano_escolar ?? null,
         role: me.role,
         xp: me.xp,
         nivel: me.nivel,

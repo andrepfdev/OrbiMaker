@@ -23,12 +23,13 @@ const authStore = useAuthStore()
 
 const usuario = computed(() => {
   const nome = authStore.user?.name.split(" ").slice(0, 2).join(" ") ?? ''
-  const role = (authStore.user?.role ?? 'professor') as 'professor' | 'formador'
+  const role = (authStore.user?.role ?? 'professor') as 'professor' | 'formador' | 'aluno'
   const avatar = authStore.user?.avatar ?? null
   return { nome, avatar, role }
 })
 
 const isFormador = computed(() => usuario.value.role === 'formador')
+const isProfessor = computed(() => usuario.value.role === 'professor')
 const isAutenticado = computed(() => authStore.isAuthenticated)
 const homeLink = computed(() => isAutenticado.value ? '/ava' : '/')
 
@@ -48,6 +49,8 @@ function logout() {
 const navItems = computed(() => [
   { label: 'Início', to: homeLink.value, icon: 'pi pi-home' },
   { label: 'Jornadas', to: '/ava/jornadas', icon: 'pi pi-bookmark' },
+  ...(isProfessor.value ? [{ label: 'Meus alunos', to: '/ava/alunos', icon: 'pi pi-users' }] : []),
+  { label: 'Ranking', to: '/ava/ranking', icon: 'pi pi-trophy' },
 ])
 
 function isAtivo(to: string) {

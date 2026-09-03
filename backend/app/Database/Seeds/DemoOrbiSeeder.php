@@ -27,6 +27,9 @@ class DemoOrbiSeeder extends Seeder
         $this->call('FundamentosSeeder');
         $this->call('FundamentosScratchSeeder');
         $this->call('FormadorDemoSeeder');
+        $this->call('DemoAlunosSeeder');
+        // Backfill do tenant depois que os usuários demo existem.
+        $this->call('MunicipioSeeder');
 
         echo "DemoOrbiSeeder: concluído.\n";
     }

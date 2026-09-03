@@ -15,6 +15,7 @@ class EscolaModel extends Model
     protected $protectFields    = true;
     protected $allowedFields    = [
         'nome',
+        'municipio_id',
         'escola_code',
         'inep_code',
         'tipo_id',
