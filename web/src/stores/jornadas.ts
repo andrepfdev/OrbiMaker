@@ -78,7 +78,7 @@ export interface Jornada {
   areaColor: string
   etapa: string
   formador: string
-  formadorHash: string
+  formadorId: string
   duracao: string
   publicada: boolean
   restrita: boolean
@@ -107,8 +107,8 @@ export const useJornadasStore = defineStore('jornadas', () => {
     return jornadas.value.find((t) => t.slug === slug)
   }
 
-  function getJornadasDoFormador(formadorHash: string): Jornada[] {
-    return jornadas.value.filter((t) => t.formadorHash === formadorHash)
+  function getJornadasDoFormador(formadorId: string): Jornada[] {
+    return jornadas.value.filter((t) => t.formadorId === formadorId)
   }
 
   function getProgresso(jornadaHash: string): number {
@@ -429,7 +429,7 @@ export const useJornadasStore = defineStore('jornadas', () => {
         areaColor: 'blue',
         etapa: '',
         formador: '',
-        formadorHash: '',
+        formadorId: '',
         duracao: '0min',
         publicada: false,
         restrita: true,
