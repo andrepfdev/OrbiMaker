@@ -68,22 +68,36 @@ class ConfiguracoesController extends BaseController
         $model = new ConfiguracoesModel();
         $now   = date('Y-m-d H:i:s');
 
+        // Carrega todas as chaves permitidas de uma vez (elimina o SELECT por chave).
+        $existentes = [];
+        foreach ($model->whereIn('chave', self::CHAVES_PERMITIDAS)->findAll() as $linha) {
+            $existentes[$linha['chave']] = $linha;
+        }
+
+        $paraAtualizar = [];
+        $paraInserir   = [];
         foreach ($dados as $chave => $valor) {
             if (! in_array($chave, self::CHAVES_PERMITIDAS, true)) {
                 continue;
             }
 
-            // Busca a linha atual para verificar se é sensível
-            $linha = $model->where('chave', $chave)->first();
+            $linha = $existentes[$chave] ?? null;
             if ($linha && $linha['sensivel'] && $valor === self::MASCARA) {
                 continue; // não sobrescreve campo sensível com a máscara
             }
 
             if ($linha) {
-                $model->update($linha['id'], ['valor' => (string) $valor, 'updated_at' => $now]);
+                $paraAtualizar[] = ['chave' => $chave, 'valor' => (string) $valor, 'updated_at' => $now];
             } else {
-                $model->insert(['chave' => $chave, 'valor' => (string) $valor, 'sensivel' => 0]);
+                $paraInserir[] = ['chave' => $chave, 'valor' => (string) $valor, 'sensivel' => 0];
             }
+        }
+
+        if ($paraAtualizar) {
+            $model->updateBatch($paraAtualizar, 'chave');
+        }
+        if ($paraInserir) {
+            $model->insertBatch($paraInserir);
         }
 
         return $this->response->setStatusCode(200)->setJSON(['message' => 'Configurações salvas.']);

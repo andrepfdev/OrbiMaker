@@ -25,7 +25,7 @@ class JornadasController extends BaseController
         $regiao = (string)($this->request->getGet('regiao') ?? '');
 
         $builder = $db->table('jornadas t')
-            ->select('t.id, t.hash, t.titulo, t.descricao, t.slug, t.area_color, t.regiao, t.nivel, t.publicada, t.restrita, t.duracao, t.capa_url, t.criado_por, ac.area, ae.etapa, u.name AS formador_nome')
+            ->select('t.id, t.hash, t.titulo, t.descricao, t.slug, t.area_color, t.regiao, t.nivel, t.publicada, t.restrita, t.duracao, t.capa_url, t.criado_por, ac.area, ae.etapa, u.name AS formador_nome, u.hash AS formador_hash')
             ->join('area_conhecimento ac', 'ac.id = t.area_conhecimento_id', 'left')
             ->join('etapa_ensino ae', 'ae.id = t.etapa_ensino_id', 'left')
             ->join('users u', 'u.id = t.criado_por', 'left')
@@ -92,7 +92,7 @@ class JornadasController extends BaseController
                 'areaColor'  => $t['area_color'] ?: 'blue',
                 'etapa'      => $t['etapa'] ?? '',
                 'formador'   => $t['formador_nome'] ?? '',
-                'formadorId' => $t['criado_por'] ? ($this->getUserHash($db, (int) $t['criado_por'])) : null,
+                'formadorId' => $t['formador_hash'] ?? null,
                 'duracao'    => $t['duracao'] ?? '',
                 'publicada'  => (bool) $t['publicada'],
                 'restrita'   => (bool) $t['restrita'],
@@ -177,15 +177,51 @@ class JornadasController extends BaseController
             ->get()
             ->getResultArray();
 
+        // Materiais, avaliações e contagem de questões de TODAS as missões em 3 queries (elimina N+1).
+        $missaoIds           = array_map(static fn ($m) => (int) $m['id'], $missoes);
+        $materiaisPorMissao  = [];
+        $avaliacaoPorMissao  = [];
+        $questoesPorAvaliacao = [];
+
+        if ($missaoIds) {
+            foreach (
+                $db->table('materiais')
+                    ->whereIn('missao_id', $missaoIds)
+                    ->orderBy('missao_id', 'ASC')
+                    ->orderBy('ordem_exibicao', 'ASC')
+                    ->get()->getResultArray() as $m
+            ) {
+                $materiaisPorMissao[(int) $m['missao_id']][] = $m;
+            }
+
+            $avals = $db->table('avaliacoes')
+                ->whereIn('missao_id', $missaoIds)
+                ->where('deleted_at IS NULL', null, false)
+                ->get()->getResultArray();
+            foreach ($avals as $a) {
+                $avaliacaoPorMissao[(int) $a['missao_id']] = $a;
+            }
+
+            $avalIds = array_map(static fn ($a) => (int) $a['id'], $avals);
+            if ($avalIds) {
+                foreach (
+                    $db->table('questoes')
+                        ->select('avaliacao_id, COUNT(*) AS n')
+                        ->whereIn('avaliacao_id', $avalIds)
+                        ->where('deleted_at IS NULL', null, false)
+                        ->groupBy('avaliacao_id')
+                        ->get()->getResultArray() as $q
+                ) {
+                    $questoesPorAvaliacao[(int) $q['avaliacao_id']] = (int) $q['n'];
+                }
+            }
+        }
+
         foreach ($missoes as &$missao) {
             $missaoId  = (int) $missao['id'];
             $concluido = isset($missoesConcluidos[$missaoId]);
 
-            $materiais = $db->table('materiais')
-                ->where('missao_id', $missaoId)
-                ->orderBy('ordem_exibicao', 'ASC')
-                ->get()
-                ->getResultArray();
+            $materiais = $materiaisPorMissao[$missaoId] ?? [];
 
             $aulas = [];
             foreach ($materiais as $m) {
@@ -204,18 +240,11 @@ class JornadasController extends BaseController
             }
 
             // Avaliação da missão (resumo — questões carregadas sob demanda)
-            $avaliacaoRow = $db->table('avaliacoes')
-                ->where('missao_id', $missaoId)
-                ->where('deleted_at IS NULL', null, false)
-                ->get()
-                ->getRowArray();
+            $avaliacaoRow = $avaliacaoPorMissao[$missaoId] ?? null;
 
             $avaliacao = null;
             if ($avaliacaoRow) {
-                $totalQuestoes = $db->table('questoes')
-                    ->where('avaliacao_id', $avaliacaoRow['id'])
-                    ->where('deleted_at IS NULL', null, false)
-                    ->countAllResults();
+                $totalQuestoes = $questoesPorAvaliacao[(int) $avaliacaoRow['id']] ?? 0;
 
                 $avaliacao = [
                     'hash'           => $avaliacaoRow['hash'] ?? null,
@@ -296,16 +325,42 @@ class JornadasController extends BaseController
             ->get()
             ->getResultArray();
 
+        // Materiais + avaliações + contagem de questões de todas as missões em 3 queries.
+        $missaoIds           = array_map(static fn ($m) => (int) $m['id'], $missoes);
+        $materiaisPorMissao  = [];
+        $avaliacaoPorMissao  = [];
+        $questoesPorAvaliacao = [];
+        if ($missaoIds) {
+            foreach (
+                $db->table('materiais')->whereIn('missao_id', $missaoIds)
+                    ->orderBy('missao_id', 'ASC')->orderBy('ordem_exibicao', 'ASC')
+                    ->get()->getResultArray() as $m
+            ) {
+                $materiaisPorMissao[(int) $m['missao_id']][] = $m;
+            }
+            $avals = $db->table('avaliacoes')->whereIn('missao_id', $missaoIds)
+                ->where('deleted_at IS NULL', null, false)->get()->getResultArray();
+            foreach ($avals as $a) {
+                $avaliacaoPorMissao[(int) $a['missao_id']] = $a;
+            }
+            $avalIds = array_map(static fn ($a) => (int) $a['id'], $avals);
+            if ($avalIds) {
+                foreach (
+                    $db->table('questoes')->select('avaliacao_id, COUNT(*) AS n')
+                        ->whereIn('avaliacao_id', $avalIds)->where('deleted_at IS NULL', null, false)
+                        ->groupBy('avaliacao_id')->get()->getResultArray() as $q
+                ) {
+                    $questoesPorAvaliacao[(int) $q['avaliacao_id']] = (int) $q['n'];
+                }
+            }
+        }
+
         foreach ($missoes as &$missao) {
             $missaoId = $missao['id'];
             unset($missao['id'], $missao['jornada_id']);
             $missao['ordem_exibicao'] = (int) $missao['ordem_exibicao'];
 
-            $materiais = $db->table('materiais')
-                ->where('missao_id', $missaoId)
-                ->orderBy('ordem_exibicao', 'ASC')
-                ->get()
-                ->getResultArray();
+            $materiais = $materiaisPorMissao[(int) $missaoId] ?? [];
 
             foreach ($materiais as &$mat) {
                 unset($mat['id'], $mat['missao_id']);
@@ -316,18 +371,11 @@ class JornadasController extends BaseController
             $missao['materiais'] = $materiais;
 
             // Avaliação da missão (resumo)
-            $avaliacaoRow = $db->table('avaliacoes')
-                ->where('missao_id', $missaoId)
-                ->where('deleted_at IS NULL', null, false)
-                ->get()
-                ->getRowArray();
+            $avaliacaoRow = $avaliacaoPorMissao[(int) $missaoId] ?? null;
 
             $avaliacao = null;
             if ($avaliacaoRow) {
-                $totalQuestoes = $db->table('questoes')
-                    ->where('avaliacao_id', $avaliacaoRow['id'])
-                    ->where('deleted_at IS NULL', null, false)
-                    ->countAllResults();
+                $totalQuestoes = $questoesPorAvaliacao[(int) $avaliacaoRow['id']] ?? 0;
 
                 $avaliacao = [
                     'hash'           => $avaliacaoRow['hash'] ?? null,
@@ -371,7 +419,7 @@ class JornadasController extends BaseController
             ->select('t.id, t.hash, t.titulo, t.descricao, t.slug, t.area_color, t.publicada, t.restrita,
                       t.duracao, t.capa_url, t.criado_por,
                       t.area_conhecimento_id, t.etapa_ensino_id,
-                      ac.area, ae.etapa, u.name AS formador_nome')
+                      ac.area, ae.etapa, u.name AS formador_nome, u.hash AS formador_hash')
             ->join('area_conhecimento ac', 'ac.id = t.area_conhecimento_id', 'left')
             ->join('etapa_ensino ae', 'ae.id = t.etapa_ensino_id', 'left')
             ->join('users u', 'u.id = t.criado_por', 'left')
@@ -379,35 +427,30 @@ class JornadasController extends BaseController
             ->get()
             ->getResultArray();
 
+        // Contagens de todas as jornadas em 3 queries agregadas (elimina N+1).
+        $jornadaIds  = array_column($jornadas, 'id');
+        $missoesMap  = [];
+        $aulasMap    = [];
+        $inscritoMap = [];
+        if ($jornadaIds) {
+            foreach ($db->table('missoes')->select('jornada_id, COUNT(*) AS n')->whereIn('jornada_id', $jornadaIds)->where('deleted_at IS NULL', null, false)->groupBy('jornada_id')->get()->getResultArray() as $row) {
+                $missoesMap[(int) $row['jornada_id']] = (int) $row['n'];
+            }
+            foreach ($db->table('materiais mat')->select('m.jornada_id, COUNT(mat.id) AS n')->join('missoes m', 'm.id = mat.missao_id')->whereIn('m.jornada_id', $jornadaIds)->where('m.deleted_at IS NULL', null, false)->groupBy('m.jornada_id')->get()->getResultArray() as $row) {
+                $aulasMap[(int) $row['jornada_id']] = (int) $row['n'];
+            }
+            foreach ($db->table('inscricoes')->select('jornada_id, COUNT(*) AS n, AVG(percentual_conclusao) AS media')->whereIn('jornada_id', $jornadaIds)->where('deleted_at IS NULL', null, false)->groupBy('jornada_id')->get()->getResultArray() as $row) {
+                $inscritoMap[(int) $row['jornada_id']] = ['n' => (int) $row['n'], 'media' => (int) round((float) ($row['media'] ?? 0))];
+            }
+        }
+
         $resultado = [];
         foreach ($jornadas as $t) {
-            $jornadaId = (int) $t['id'];
-
-            $totalMissoes = $db->table('missoes')
-                ->where('jornada_id', $jornadaId)
-                ->where('deleted_at', null)
-                ->countAllResults();
-
-            $totalAulas = $db->table('materiais m')
-                ->join('missoes mo', 'mo.id = m.missao_id')
-                ->where('mo.jornada_id', $jornadaId)
-                ->where('mo.deleted_at', null)
-                ->countAllResults();
-
-            $totalInscritos = $db->table('inscricoes')
-                ->where('jornada_id', $jornadaId)
-                ->where('deleted_at', null)
-                ->countAllResults();
-
-            $progressoMedio = 0;
-            if ($totalInscritos > 0) {
-                $row = $db->table('inscricoes')
-                    ->selectAvg('percentual_conclusao', 'media')
-                    ->where('jornada_id', $jornadaId)
-                    ->where('deleted_at', null)
-                    ->get()->getRow();
-                $progressoMedio = (int) round((float) ($row->media ?? 0));
-            }
+            $jornadaId      = (int) $t['id'];
+            $totalMissoes   = $missoesMap[$jornadaId] ?? 0;
+            $totalAulas     = $aulasMap[$jornadaId] ?? 0;
+            $totalInscritos = $inscritoMap[$jornadaId]['n'] ?? 0;
+            $progressoMedio = $inscritoMap[$jornadaId]['media'] ?? 0;
 
             $resultado[] = [
                 'hash'                => $t['hash'],
@@ -418,7 +461,7 @@ class JornadasController extends BaseController
                 'areaColor'           => $t['area_color'] ?: 'blue',
                 'etapa'               => $t['etapa'] ?? '',
                 'formador'            => $t['formador_nome'] ?? '',
-                'formadorId'          => $t['criado_por'] ? $this->getUserHash($db, (int) $t['criado_por']) : null,
+                'formadorId'          => $t['formador_hash'] ?? null,
                 'duracao'             => $t['duracao'] ?? '',
                 'publicada'           => (bool) $t['publicada'],
                 'restrita'            => (bool) $t['restrita'],
@@ -675,7 +718,7 @@ class JornadasController extends BaseController
         }
 
         $jornadas = $db->table('jornadas t')
-            ->select('t.id, t.hash, t.titulo, t.descricao, t.slug, t.area_color, t.publicada, t.restrita, t.duracao, t.capa_url, t.criado_por, ac.area, ae.etapa, u.name AS formador_nome')
+            ->select('t.id, t.hash, t.titulo, t.descricao, t.slug, t.area_color, t.publicada, t.restrita, t.duracao, t.capa_url, t.criado_por, ac.area, ae.etapa, u.name AS formador_nome, u.hash AS formador_hash')
             ->join('area_conhecimento ac', 'ac.id = t.area_conhecimento_id', 'left')
             ->join('etapa_ensino ae', 'ae.id = t.etapa_ensino_id', 'left')
             ->join('users u', 'u.id = t.criado_por', 'left')
@@ -710,7 +753,7 @@ class JornadasController extends BaseController
                 'areaColor'    => $t['area_color'] ?: 'blue',
                 'etapa'        => $t['etapa'] ?? '',
                 'formador'     => $t['formador_nome'] ?? '',
-                'formadorId'   => $t['criado_por'] ? $this->getUserHash($db, (int) $t['criado_por']) : null,
+                'formadorId'   => $t['formador_hash'] ?? null,
                 'duracao'      => $t['duracao'] ?? '',
                 'publicada'    => (bool) $t['publicada'],
                 'restrita'     => (bool) $t['restrita'],

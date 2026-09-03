@@ -53,33 +53,49 @@ class EventosController extends BaseController
         $db     = \Config\Database::connect();
         $userId = $this->getAuthUserId();
 
+        // Contagem de inscritos + inscrição do próprio usuário em 2 queries (elimina N+1).
+        $ids                = array_column($eventos, 'id');
+        $inscritosPorEvento = [];
+        $minhaInscricao     = [];
+        if ($ids) {
+            foreach (
+                $db->table('inscricoes_eventos')
+                    ->select('evento_id, COUNT(*) AS n')
+                    ->whereIn('evento_id', $ids)
+                    ->where('deleted_at IS NULL', null, false)
+                    ->groupBy('evento_id')
+                    ->get()->getResultArray() as $r
+            ) {
+                $inscritosPorEvento[(int) $r['evento_id']] = (int) $r['n'];
+            }
+
+            if ($userId) {
+                foreach (
+                    $db->table('inscricoes_eventos')
+                        ->select('evento_id, hash, presente')
+                        ->whereIn('evento_id', $ids)
+                        ->where('usuario_id', $userId)
+                        ->where('deleted_at IS NULL', null, false)
+                        ->get()->getResultArray() as $r
+                ) {
+                    $minhaInscricao[(int) $r['evento_id']] = $r;
+                }
+            }
+        }
+
         foreach ($eventos as &$evento) {
-            $eventoId = $evento['id'];
+            $eventoId = (int) $evento['id'];
             unset($evento['id']);
             $evento['capa_url_publica'] = $evento['capa_url']
                 ? '/uploads/eventos/' . $evento['capa_url']
                 : null;
 
-            $evento['inscritos'] = $db->table('inscricoes_eventos')
-                ->where('evento_id', $eventoId)
-                ->where('deleted_at IS NULL', null, false)
-                ->countAllResults();
+            $evento['inscritos'] = $inscritosPorEvento[$eventoId] ?? 0;
 
-            if ($userId) {
-                $inscricao = $db->table('inscricoes_eventos')
-                    ->where('evento_id', $eventoId)
-                    ->where('usuario_id', $userId)
-                    ->where('deleted_at IS NULL', null, false)
-                    ->get()->getRowArray();
-
-                $evento['inscrito']     = (bool) $inscricao;
-                $evento['inscricao_id'] = $inscricao ? ($inscricao['hash'] ?? null) : null;
-                $evento['presente']     = $inscricao ? (bool) $inscricao['presente'] : false;
-            } else {
-                $evento['inscrito']     = false;
-                $evento['inscricao_id'] = null;
-                $evento['presente']     = false;
-            }
+            $ins = $minhaInscricao[$eventoId] ?? null;
+            $evento['inscrito']     = (bool) $ins;
+            $evento['inscricao_id'] = $ins['hash'] ?? null;
+            $evento['presente']     = $ins ? (bool) $ins['presente'] : false;
         }
         unset($evento);
 
@@ -123,17 +139,30 @@ class EventosController extends BaseController
 
         $db = \Config\Database::connect();
 
+        // Contagem de inscritos por evento numa query (elimina N+1).
+        $ids                = array_column($eventos, 'id');
+        $inscritosPorEvento = [];
+        if ($ids) {
+            foreach (
+                $db->table('inscricoes_eventos')
+                    ->select('evento_id, COUNT(*) AS n')
+                    ->whereIn('evento_id', $ids)
+                    ->where('deleted_at IS NULL', null, false)
+                    ->groupBy('evento_id')
+                    ->get()->getResultArray() as $r
+            ) {
+                $inscritosPorEvento[(int) $r['evento_id']] = (int) $r['n'];
+            }
+        }
+
         foreach ($eventos as &$evento) {
-            $eventoId = $evento['id'];
+            $eventoId = (int) $evento['id'];
             unset($evento['id']);
             $evento['capa_url_publica'] = $evento['capa_url']
                 ? '/uploads/eventos/' . $evento['capa_url']
                 : null;
 
-            $evento['inscritos'] = $db->table('inscricoes_eventos')
-                ->where('evento_id', $eventoId)
-                ->where('deleted_at IS NULL', null, false)
-                ->countAllResults();
+            $evento['inscritos'] = $inscritosPorEvento[$eventoId] ?? 0;
         }
         unset($evento);
 

@@ -382,9 +382,24 @@ class AvaliacoesController extends BaseController
             $questoesMap[$q['hash']] = $q;
         }
 
-        $agora     = date('Y-m-d H:i:s');
-        $acertos   = 0;
-        $resultado = [];
+        // Alternativas de todas as questões da avaliação numa query, indexadas por hash.
+        $questaoIds = array_map(static fn ($q) => (int) $q['id'], $questoes);
+        $altPorHash = [];
+        if ($questaoIds) {
+            foreach (
+                $db->table('alternativas')
+                    ->whereIn('questao_id', $questaoIds)
+                    ->where('deleted_at IS NULL', null, false)
+                    ->get()->getResultArray() as $alt
+            ) {
+                $altPorHash[$alt['hash']] = $alt;
+            }
+        }
+
+        $agora        = date('Y-m-d H:i:s');
+        $acertos      = 0;
+        $resultado    = [];
+        $respostaRows = [];
 
         foreach ($data['respostas'] as $resposta) {
             $questaoHash     = $resposta['questaoHash']     ?? '';
@@ -398,41 +413,38 @@ class AvaliacoesController extends BaseController
             $questaoId = (int) $questao['id'];
 
             // Verifica se a alternativa pertence à questão e é a correta
-            $alternativa = $db->table('alternativas')
-                ->where('hash', $alternativaHash)
-                ->where('questao_id', $questaoId)
-                ->where('deleted_at IS NULL', null, false)
-                ->get()
-                ->getRowArray();
-
-            if (!$alternativa) {
+            $alternativa = $altPorHash[$alternativaHash] ?? null;
+            if (!$alternativa || (int) $alternativa['questao_id'] !== $questaoId) {
                 continue;
             }
 
-            $alternativaId = (int) $alternativa['id'];
-            $correta       = (bool) $alternativa['correta'];
+            $correta = (bool) $alternativa['correta'];
             if ($correta) {
                 $acertos++;
             }
 
-            $db->table('respostas_usuarios')->insert([
+            $respostaRows[] = [
                 'usuario_id'             => $userId,
                 'questao_id'             => $questaoId,
                 'inscricao_id'           => $inscricaoId,
                 'tentativa_avaliacao_id' => $tentativaId,
                 'resposta_texto'         => $alternativa['texto'] ?? '',
-                'alternativa_id'         => $alternativaId,
+                'alternativa_id'         => (int) $alternativa['id'],
                 'correta'                => $correta ? 1 : 0,
                 'data_hora_resposta'     => $agora,
                 'created_at'             => $agora,
                 'updated_at'             => $agora,
-            ]);
+            ];
 
             $resultado[] = [
                 'questaoHash'     => $questaoHash,
                 'alternativaHash' => $alternativaHash,
                 'correta'         => $correta,
             ];
+        }
+
+        if ($respostaRows) {
+            $db->table('respostas_usuarios')->insertBatch($respostaRows);
         }
 
         // Calcula nota: (acertos / total_questoes) * 10
@@ -554,17 +566,28 @@ class AvaliacoesController extends BaseController
             ->get()
             ->getResultArray();
 
+        // Alternativas de todas as questões numa query (elimina N+1).
+        $questaoIds    = array_map(static fn ($q) => (int) $q['id'], $questoes);
+        $altPorQuestao = [];
+        if ($questaoIds) {
+            foreach (
+                $db->table('alternativas')
+                    ->whereIn('questao_id', $questaoIds)
+                    ->where('deleted_at IS NULL', null, false)
+                    ->orderBy('questao_id', 'ASC')
+                    ->orderBy('ordem_exibicao', 'ASC')
+                    ->get()->getResultArray() as $alt
+            ) {
+                $altPorQuestao[(int) $alt['questao_id']][] = $alt;
+            }
+        }
+
         foreach ($questoes as &$q) {
             if ($ocultarResposta) {
                 unset($q['resposta_correta']);
             }
 
-            $alternativas = $db->table('alternativas')
-                ->where('questao_id', $q['id'])
-                ->where('deleted_at IS NULL', null, false)
-                ->orderBy('ordem_exibicao', 'ASC')
-                ->get()
-                ->getResultArray();
+            $alternativas = $altPorQuestao[(int) $q['id']] ?? [];
 
             $alternativas = array_map(function ($alt) use ($ocultarResposta) {
                 if ($ocultarResposta) {
