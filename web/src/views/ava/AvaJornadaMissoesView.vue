@@ -13,6 +13,7 @@ import AvaliacaoPlayer from '@/components/avaliacao/AvaliacaoPlayer.vue'
 import { useBnccStore, nivelDaEtapa } from '@/stores/bncc'
 import ConteudoAula from '@/components/ConteudoAula.vue'
 import ComentariosAula from '@/components/comentarios/ComentariosAula.vue'
+import { celebrar } from '@/utils/confetti'
 import draggable from 'vuedraggable'
 import { useConfirm } from 'primevue/useconfirm'
 import { useToast } from 'primevue/usetoast'
@@ -159,6 +160,7 @@ async function marcarConcluida() {
   // Se todas as aulas da missão estão concluídas → persistir no backend
   const todasConcluidas = missaoAtual.value.aulas.every((a) => a.concluida)
   if (todasConcluidas) {
+    celebrar()
     await store.concluirMissao(missaoAtual.value.hash, jornada.value.hash)
     authStore.carregarMe()
 

@@ -17,6 +17,7 @@
     "lint:eslint": "eslint . --fix --cache"
   },
   "dependencies": {
+    "@hiseb/confetti": "^2.2.0",
     "@primevue/themes": "^4.5.4",
     "@tailwindcss/vite": "^4.2.2",
     "@tiptap/core": "3.22.3",

@@ -500,6 +500,30 @@ class TestSeeder extends Seeder
             $forge->createTable('configuracoes');
         }
 
+        // Criar tabela municipios (tenant do multi-tenancy)
+        if (! $db->tableExists('municipios')) {
+            $forge->addField([
+                'id'         => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'auto_increment' => true],
+                'hash'       => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => true],
+                'nome'       => ['type' => 'VARCHAR', 'constraint' => 160],
+                'uf'         => ['type' => 'VARCHAR', 'constraint' => 2],
+                'secretaria' => ['type' => 'VARCHAR', 'constraint' => 200, 'null' => true],
+                'status'     => ['type' => 'VARCHAR', 'constraint' => 20, 'default' => 'active'],
+                'deleted_at' => ['type' => 'DATETIME', 'null' => true],
+                'created_at' => ['type' => 'DATETIME', 'null' => true],
+                'updated_at' => ['type' => 'DATETIME', 'null' => true],
+            ]);
+            $forge->addKey('id', true);
+            $forge->createTable('municipios');
+        }
+
+        // Garantir coluna municipio_id em users (multi-tenancy)
+        if ($db->tableExists('users') && ! $db->fieldExists('municipio_id', 'users')) {
+            $forge->addColumn('users', [
+                'municipio_id' => ['type' => 'INT', 'constraint' => 11, 'unsigned' => true, 'null' => true],
+            ]);
+        }
+
         // Garantir coluna whatsapp em users (pode faltar em bancos de teste criados antes da migration)
         if ($db->tableExists('users') && ! $db->fieldExists('whatsapp', 'users')) {
             $forge->addColumn('users', [
@@ -598,12 +622,18 @@ class TestSeeder extends Seeder
             'progresso_aulas', 'progresso_missoes', 'inscricoes', 'materiais', 'missoes', 'jornadas',
             'inscricoes_eventos', 'eventos', 'noticias', 'configuracoes',
             'perfil_formadores', 'roles_users', 'users', 'escolas', 'tipo_escolas', 'area_conhecimento', 'etapa_ensino', 'banners', 'roles',
+            'municipios',
         ];
         foreach ($tabelas as $tabela) {
             if ($db->tableExists($tabela)) {
                 $db->query('DELETE FROM ' . $db->prefixTable($tabela));
             }
         }
+
+        $db->table('municipios')->insertBatch([
+            ['id' => 1, 'hash' => 'municipio_hash_1', 'nome' => 'Grajaú', 'uf' => 'MA', 'status' => 'active'],
+            ['id' => 2, 'hash' => 'municipio_hash_2', 'nome' => 'Município Inativo', 'uf' => 'MA', 'status' => 'inactive'],
+        ]);
 
         // Inserir dados iniciais
         $db->table('roles')->insertBatch([

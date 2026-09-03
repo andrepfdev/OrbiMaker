@@ -158,4 +158,60 @@ class AuthTest extends ApiTestCase
             'error' => 'Usuário inativo. Entre em contato com o administrador.',
         ]);
     }
+
+    public function testLoginComMunicipioInativoRetorna403(): void
+    {
+        $db = \Config\Database::connect();
+        // Vincula o professor a um município inativo (id 2, seeded como status = 'inactive')
+        $db->table('users')->where('id', 2)->update(['municipio_id' => 2]);
+
+        $response = $this->withHeaders([
+            'Content-Type' => 'application/json',
+        ])->post('api/login', [
+            'email' => 'professor@semed.gov.br',
+            'password' => '12345678',
+        ]);
+
+        $response->assertStatus(403);
+        $response->assertJSONFragment([
+            'error' => 'Município desativado.',
+        ]);
+    }
+
+    public function testLoginComMunicipioRemovidoRetorna403(): void
+    {
+        $db = \Config\Database::connect();
+        // Município 1 é removido (soft delete) e o professor continua vinculado a ele
+        $db->table('municipios')->where('id', 1)->update(['deleted_at' => date('Y-m-d H:i:s')]);
+        $db->table('users')->where('id', 2)->update(['municipio_id' => 1]);
+
+        $response = $this->withHeaders([
+            'Content-Type' => 'application/json',
+        ])->post('api/login', [
+            'email' => 'professor@semed.gov.br',
+            'password' => '12345678',
+        ]);
+
+        $response->assertStatus(403);
+        $response->assertJSONFragment([
+            'error' => 'Município desativado.',
+        ]);
+    }
+
+    public function testLoginComMunicipioAtivoRetornaSucesso(): void
+    {
+        $db = \Config\Database::connect();
+        // Vincula o professor a um município ativo (id 1)
+        $db->table('users')->where('id', 2)->update(['municipio_id' => 1]);
+
+        $response = $this->withHeaders([
+            'Content-Type' => 'application/json',
+        ])->post('api/login', [
+            'email' => 'professor@semed.gov.br',
+            'password' => '12345678',
+        ]);
+
+        $response->assertStatus(200);
+        $this->assertArrayHasKey('token', $this->jsonDecode($response));
+    }
 }

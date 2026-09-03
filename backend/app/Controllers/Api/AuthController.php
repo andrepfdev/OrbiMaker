@@ -48,6 +48,19 @@ class AuthController extends BaseController
             ]);
         }
 
+        // Verifica se o município (tenant) do usuário está ativo e não foi removido.
+        // MunicipioModel aplica o filtro de soft delete, então um município removido
+        // retorna null e o login é bloqueado da mesma forma que um município inativo.
+        $m = null;
+        if (! empty($user['municipio_id'])) {
+            $m = (new \App\Models\MunicipioModel())->find($user['municipio_id']);
+            if (! $m || $m['status'] !== 'active') {
+                return $this->response->setStatusCode(403)->setJSON([
+                    'error' => 'Município desativado.',
+                ]);
+            }
+        }
+
         $role = $model->getRole($user['id']);
 
         $config  = new JWTConfig();
@@ -65,11 +78,7 @@ class AuthController extends BaseController
         $user['role'] = $role;
         $user['hash'] = $user['hash'] ?? null;
 
-        $user['municipio_nome'] = null;
-        if (!empty($user['municipio_id'])) {
-            $m = db_connect()->table('municipios')->select('nome, uf')->where('id', $user['municipio_id'])->get()->getRowArray();
-            $user['municipio_nome'] = $m ? "{$m['nome']} — {$m['uf']}" : null;
-        }
+        $user['municipio_nome'] = $m ? "{$m['nome']} — {$m['uf']}" : null;
 
         return $this->response->setJSON(['token' => $token, 'user' => $user]);
     }
