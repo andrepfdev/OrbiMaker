@@ -266,10 +266,10 @@ onBeforeUnmount(() => heroObserver?.disconnect())
         </nav>
 
         <!-- Grid: info + card -->
-        <div class="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-8 md:gap-10 items-start md:items-center">
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-8 md:gap-10 items-stretch">
 
           <!-- Esquerda -->
-          <div>
+          <div class="flex flex-col bg-white/8 border border-white/12 rounded-[14px] p-6 backdrop-blur-sm">
             <template v-if="!modoEdicao">
               <div class="flex gap-2 flex-wrap my-3">
                 <span v-if="jornada.nivel" class="text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full" :class="nivelBadge[jornada.nivel] || 'bg-white/15 text-white border border-white/25'">
@@ -281,7 +281,7 @@ onBeforeUnmount(() => heroObserver?.disconnect())
                   {{ jornada.publicada ? '● Publicada' : '○ Rascunho' }}
                 </span>
               </div>
-              <h1 class="text-[28px] sm:text-[32px] font-extrabold text-white leading-tight mb-3 text-balance">{{ jornada.titulo }}</h1>
+              <h1 class="text-[22px] sm:text-[26px] font-extrabold text-white leading-tight mb-3 text-balance">{{ jornada.titulo }}</h1>
               <p class="text-[14px] text-white/75 leading-relaxed max-w-xl mb-5 text-pretty">{{ jornada.descricao }}</p>
               <button v-if="isFormador"
                 class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-white/65 bg-white/10 border border-white/15 rounded-lg px-3.5 py-2 cursor-pointer hover:bg-white/18 hover:text-white transition-all"
