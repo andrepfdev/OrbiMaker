@@ -142,10 +142,24 @@ onMounted(async () => {
 
 // ── Progresso (professor) ──────────────────────────────────────────────────
 const progresso = computed(() => jornada.value ? store.getProgresso(jornada.value.hash) : 0)
-const totalAulas = computed(() => jornada.value ? store.getTotalAulas(jornada.value) : 0)
-const aulasConcluidas = computed(() => {
-  if (!jornada.value) return 0
-  return jornada.value.missoes.reduce((acc, m) => acc + m.aulas.filter(a => a.concluida).length, 0)
+
+const totalMissoes = computed(() => jornada.value?.missoes.length ?? 0)
+const missoesConcluidas = computed(() => jornada.value?.missoes.filter(m => m.concluido).length ?? 0)
+
+/** Um bloco por missão para a barra segmentada da topbar. */
+const segmentosMissoes = computed(() =>
+  (jornada.value?.missoes ?? []).map(m => ({
+    concluido: !!m.concluido,
+    atual: !!missaoAtual.value && m.hash === missaoAtual.value.hash && !m.concluido,
+  })),
+)
+
+/** Posição legível: "Missão N de T" — a missão aberta, ou a próxima a fazer. */
+const missaoPosicao = computed(() => {
+  const missoes = jornada.value?.missoes ?? []
+  if (!missoes.length) return 0
+  const i = missaoAtual.value ? missoes.findIndex(m => m.hash === missaoAtual.value!.hash) : -1
+  return i >= 0 ? i + 1 : Math.min(missoesConcluidas.value + 1, missoes.length)
 })
 
 async function marcarConcluida() {
@@ -553,26 +567,55 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
     <!-- ── Topbar ── -->
     <div class="h-[52px] bg-white border-b border-[#E3E6E8] flex items-center px-4 gap-3 shrink-0 sticky top-[58px] z-10">
 
-      <!-- Voltar -->
+      <!-- Voltar para a visão geral da jornada -->
       <RouterLink
         :to="`/ava/jornadas/${jornada.hash}`"
-        class="flex items-center gap-1.5 text-[13px] font-semibold text-[var(--foreground)] no-underline hover:text-[#6A42C2] transition-colors shrink-0"
+        :title="`Voltar para ${jornada.titulo}`"
+        class="group flex items-center gap-2 min-w-0 shrink no-underline"
       >
-        <i class="pi pi-arrow-left text-[12px]" />
-        <span class="hidden sm:block truncate max-w-[200px]">{{ jornada.titulo }}</span>
+        <span
+          class="grid place-items-center w-7 h-7 rounded-lg shrink-0 text-[var(--muted-foreground)]
+                 group-hover:bg-[#1B1B4B]/[0.06] group-hover:text-[#6A42C2] transition-colors"
+        >
+          <i class="pi pi-arrow-left text-[13px]" />
+        </span>
+        <span
+          class="hidden sm:block truncate max-w-[clamp(180px,32vw,560px)] text-[13px] font-semibold
+                 text-[var(--foreground)] group-hover:text-[#6A42C2] transition-colors"
+        >
+          {{ jornada.titulo }}
+        </span>
       </RouterLink>
 
       <!-- Título da aula atual (mobile) -->
-      <span v-if="aulaAtual" class="sm:hidden flex-1 text-[13px] font-medium text-[var(--foreground)] truncate">
+      <span v-if="aulaAtual" class="sm:hidden flex-1 min-w-0 text-[13px] font-medium text-[var(--foreground)] truncate">
         {{ aulaAtual.titulo }}
       </span>
 
-      <!-- Progresso (professor) -->
-      <div v-if="!isFormador" class="flex items-center gap-2 ml-auto shrink-0">
-        <span class="text-[11px] text-[var(--muted-foreground)] hidden sm:block whitespace-nowrap">{{ aulasConcluidas }}/{{ totalAulas }} ·</span>
-        <span class="text-[12px] font-bold text-[#6A42C2]">{{ progresso }}%</span>
-        <div class="w-12 sm:w-24 h-[5px] bg-[#E3E6E8] rounded-full overflow-hidden">
-          <div class="h-full bg-[#6A42C2] rounded-full transition-all duration-500" :style="{ width: `${progresso}%` }" />
+      <!-- Progresso da jornada (professor) -->
+      <div
+        v-if="!isFormador"
+        class="flex items-center gap-2.5 sm:gap-3 ml-auto shrink-0"
+        role="progressbar"
+        :aria-valuenow="progresso"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        :aria-label="`Progresso da jornada: missão ${missaoPosicao} de ${totalMissoes}, ${progresso}%`"
+      >
+        <span class="hidden sm:block text-[11px] font-semibold tracking-[-0.01em] text-[var(--muted-foreground)] whitespace-nowrap">
+          Missão {{ missaoPosicao }} <span class="text-[var(--muted-foreground)]/60">de</span> {{ totalMissoes }}
+        </span>
+        <div class="flex items-center gap-[3px] w-[68px] sm:w-[176px]">
+          <span
+            v-for="(seg, i) in segmentosMissoes"
+            :key="i"
+            class="h-[6px] flex-1 rounded-full transition-colors duration-500"
+            :class="seg.concluido
+              ? 'bg-[var(--primary)]'
+              : seg.atual
+                ? 'bg-[var(--primary)]/40'
+                : 'bg-[#E3E6E8]'"
+          />
         </div>
       </div>
       <div v-else class="ml-auto hidden sm:flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">

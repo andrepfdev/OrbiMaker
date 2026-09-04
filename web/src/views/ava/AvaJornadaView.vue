@@ -492,8 +492,7 @@ onBeforeUnmount(() => heroObserver?.disconnect())
         <div
           v-for="(missao, mIdx) in jornada.missoes"
           :key="missao.hash"
-          class="bg-white border border-[#E3E6E8] rounded-xl overflow-hidden transition-colors"
-          :class="missoesAbertas.has(missao.hash) ? 'border-l-[#6A42C2] border-l-[3px]' : ''"
+          class="bg-white border border-[#E3E6E8] rounded-xl overflow-hidden transition-all shadow-sm hover:shadow-md"
         >
           <!-- Cabeçalho clicável -->
           <button
