@@ -238,12 +238,12 @@ $routes->group('api', ['filter' => ['jwtauth', 'cors']], static function ($route
     $routes->get('admin/jornadas', [JornadasController::class, 'indexAdmin'], ['filter' => 'role:admin']);
     $routes->get('admin/jornadas/(:segment)', [JornadasController::class, 'showAdmin'], ['filter' => 'role:admin']);
 
-    // Construção de jornadas/missões/conteúdo — SÓ a equipe Orbi Maker (formador)
-    $routes->post('jornadas', [JornadasController::class, 'store'], ['filter' => 'role:formador']);
-    $routes->put('jornadas/(:segment)', [JornadasController::class, 'update'], ['filter' => 'role:formador']);
-    $routes->delete('jornadas/(:segment)', [JornadasController::class, 'destroy'], ['filter' => 'role:formador']);
-    $routes->post('jornadas/(:segment)/capa', [JornadasController::class, 'uploadCapa'], ['filter' => 'role:formador']);
-    $routes->delete('jornadas/(:segment)/capa', [JornadasController::class, 'removerCapa'], ['filter' => 'role:formador']);
+    // Construção de jornadas/missões/conteúdo — equipe Orbi Maker (formador) e admin
+    $routes->post('jornadas', [JornadasController::class, 'store'], ['filter' => 'role:formador,admin']);
+    $routes->put('jornadas/(:segment)', [JornadasController::class, 'update'], ['filter' => 'role:formador,admin']);
+    $routes->delete('jornadas/(:segment)', [JornadasController::class, 'destroy'], ['filter' => 'role:formador,admin']);
+    $routes->post('jornadas/(:segment)/capa', [JornadasController::class, 'uploadCapa'], ['filter' => 'role:formador,admin']);
+    $routes->delete('jornadas/(:segment)/capa', [JornadasController::class, 'removerCapa'], ['filter' => 'role:formador,admin']);
 
     // Missões — CRUD (formador)
     $routes->post('jornadas/(:segment)/missoes', [MissoesController::class, 'store'], ['filter' => 'role:formador']);

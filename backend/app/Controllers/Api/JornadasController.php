@@ -681,6 +681,11 @@ class JornadasController extends BaseController
      */
     public function removerCapa(string $hash): ResponseInterface
     {
+        $role = $this->getTokenRole();
+        if (! \in_array($role, ['admin', 'formador'], true)) {
+            return $this->response->setStatusCode(403)->setJSON(['error' => 'Acesso negado.']);
+        }
+
         $model  = new JornadaModel();
         $jornada = $model->where('hash', $hash)->first();
 
