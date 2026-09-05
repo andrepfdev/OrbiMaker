@@ -39,6 +39,7 @@ const opcoesRole = [
   { label: 'Gestor', value: 'gestor' },
   { label: 'Formador', value: 'formador' },
   { label: 'Professor', value: 'professor' },
+  { label: 'Aluno', value: 'aluno' },
 ]
 
 onMounted(async () => {
@@ -162,6 +163,7 @@ const roleMeta: Record<string, { label: string; color: string; bg: string }> = {
   gestor:    { label: 'Gestor',    color: '#0369A1', bg: '#E0F2FE' },
   formador:  { label: 'Formador',  color: '#065F46', bg: '#D1FAE5' },
   professor: { label: 'Professor', color: '#92400E', bg: '#FEF3C7' },
+  aluno:     { label: 'Aluno',     color: '#9F1239', bg: '#FFE4E6' },
 }
 
 function iniciais(nome: string): string {
