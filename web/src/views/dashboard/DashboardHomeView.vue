@@ -1,18 +1,15 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useNoticiasStore, tipoNoticiaColor } from '@/stores/noticias'
-import { useEventosStore } from '@/stores/eventos'
 import { useAdminJornadasStore } from '@/stores/adminJornadas'
 import { api } from '@/services/api'
 
 const store = useNoticiasStore()
-const eventosStore = useEventosStore()
 const adminJornadasStore = useAdminJornadasStore()
 
 const statsApi = ref({ professores: 0, formadores: 0, jornadas: 0, jornadasPublicadas: 0 })
 
 onMounted(async () => {
-  eventosStore.carregarEventosAdmin()
   adminJornadasStore.carregarJornadas()
   store.carregarNoticiasAdmin()
 
@@ -24,27 +21,9 @@ onMounted(async () => {
   }
 })
 
-const eventosPublicados = computed(() =>
-  eventosStore.eventos.filter((e) => e.status === 'publicado').length
-)
-
-const proximosEventos = computed(() => {
-  const agora = new Date()
-  return eventosStore.eventos
-    .filter((e) => e.status === 'publicado' && e.data_inicio && new Date(e.data_inicio) >= agora)
-    .sort((a, b) => new Date(a.data_inicio!).getTime() - new Date(b.data_inicio!).getTime())
-    .slice(0, 5)
-})
-
 function formatarDataCurta(dt: string | null): string {
   if (!dt) return '—'
   return new Date(dt).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
-}
-
-const modalidadeBadge: Record<string, { label: string; color: string; bg: string; stripe: string }> = {
-  presencial: { label: 'Presencial', color: '#065F46', bg: '#D1FAE5', stripe: '#10B981' },
-  online:     { label: 'Online',     color: '#1D4ED8', bg: '#EFF6FF', stripe: '#3B82F6' },
-  hibrido:    { label: 'Híbrido',    color: '#92400E', bg: '#FEF3C7', stripe: '#F59E0B' },
 }
 
 const stats = computed(() => [
@@ -91,17 +70,6 @@ const stats = computed(() => [
     icon: 'pi pi-graduation-cap',
     linkLabel: 'Ver formadores',
     linkTo: '/dashboard/usuarios',
-  },
-  {
-    label: 'Eventos',
-    value: eventosStore.eventos.length,
-    subtitle: `${eventosPublicados.value} publicados`,
-    borderColor: '#EC4899',
-    iconBg: '#FDF2F8',
-    iconColor: '#EC4899',
-    icon: 'pi pi-calendar',
-    linkLabel: 'Ver eventos',
-    linkTo: '/dashboard/eventos',
   },
 ])
 
@@ -210,61 +178,6 @@ const jornadasRecentes = computed(() =>
             </span>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- Próximos Eventos (full-width) -->
-    <div class="section-card" style="margin-top: 20px;">
-      <div class="section-header">
-        <h2 class="section-title">Próximos Eventos</h2>
-        <RouterLink to="/dashboard/eventos" class="section-link">Ver todos →</RouterLink>
-      </div>
-
-      <div v-if="eventosStore.carregando" class="eventos-empty">
-        Carregando eventos…
-      </div>
-      <div v-else-if="proximosEventos.length === 0" class="eventos-empty">
-        Nenhum evento publicado com data futura.
-      </div>
-      <div v-else class="eventos-list">
-        <RouterLink
-          v-for="ev in proximosEventos"
-          :key="ev.hash"
-          :to="`/dashboard/eventos/${ev.hash}/editar`"
-          class="evento-item no-underline"
-        >
-          <!-- Stripe de modalidade -->
-          <div
-            class="evento-item__stripe"
-            :style="{ background: modalidadeBadge[ev.modalidade]?.stripe ?? '#9CA3AF' }"
-          />
-
-          <!-- Título -->
-          <div class="evento-item__info">
-            <p class="evento-item__title">{{ ev.titulo }}</p>
-            <p class="evento-item__meta">{{ ev.local ?? 'Local não definido' }}</p>
-          </div>
-
-          <!-- Data -->
-          <span class="evento-item__data">{{ formatarDataCurta(ev.data_inicio) }}</span>
-
-          <!-- Inscritos / Vagas -->
-          <span class="evento-item__vagas">
-            <i class="pi pi-users" style="font-size: 11px;" />
-            {{ ev.inscritos ?? 0 }}{{ ev.vagas ? ` / ${ev.vagas}` : '' }}
-          </span>
-
-          <!-- Badge modalidade -->
-          <span
-            class="evento-item__badge"
-            :style="{
-              color: modalidadeBadge[ev.modalidade]?.color,
-              background: modalidadeBadge[ev.modalidade]?.bg,
-            }"
-          >
-            {{ modalidadeBadge[ev.modalidade]?.label ?? ev.modalidade }}
-          </span>
-        </RouterLink>
       </div>
     </div>
 
@@ -562,84 +475,4 @@ const jornadasRecentes = computed(() =>
   background: #FFFBEB;
 }
 
-/* Eventos list */
-.eventos-empty {
-  padding: 24px;
-  text-align: center;
-  font-size: 13px;
-  color: #9CA3AF;
-}
-
-.eventos-list {
-  padding: 4px 0;
-}
-
-.evento-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 13px 24px;
-  border-bottom: 1px solid #F9FAFB;
-  text-decoration: none;
-  transition: background 0.1s;
-}
-
-.evento-item:last-child { border-bottom: none; }
-.evento-item:hover { background: #FAFAFA; }
-
-.evento-item__stripe {
-  width: 4px;
-  height: 36px;
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-
-.evento-item__info {
-  flex: 1;
-  min-width: 0;
-}
-
-.evento-item__title {
-  font-size: 14px;
-  font-weight: 500;
-  color: #111827;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.evento-item__meta {
-  font-size: 12px;
-  color: #9CA3AF;
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.evento-item__data {
-  font-size: 12px;
-  color: #6B7280;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.evento-item__vagas {
-  font-size: 12px;
-  color: #6B7280;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.evento-item__badge {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 20px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
 </style>

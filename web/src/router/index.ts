@@ -64,14 +64,6 @@ const router = createRouter({
       component: () => import('@/views/JornadasView.vue'),
     },
     {
-      path: '/eventos',
-      component: () => import('@/views/EventosView.vue'),
-    },
-    {
-      path: '/eventos/:hash',
-      component: () => import('@/views/EventoDetalheView.vue'),
-    },
-    {
       path: '/formadores',
       component: () => import('@/views/FormadoresView.vue'),
     },
@@ -92,26 +84,6 @@ const router = createRouter({
           path: '',
           component: () => import('@/views/dashboard/DashboardHomeView.vue'),
           meta: { title: 'Visão Geral', roles: ['admin'] },
-        },
-        {
-          path: 'eventos',
-          component: () => import('@/views/dashboard/DashboardEventosView.vue'),
-          meta: { title: 'Eventos', roles: ['admin'] },
-        },
-        {
-          path: 'eventos/novo',
-          component: () => import('@/views/dashboard/DashboardEventoFormView.vue'),
-          meta: { title: 'Novo Evento', roles: ['admin'] },
-        },
-        {
-          path: 'eventos/:hash/editar',
-          component: () => import('@/views/dashboard/DashboardEventoFormView.vue'),
-          meta: { title: 'Editar Evento', roles: ['admin'] },
-        },
-        {
-          path: 'eventos/:hash/inscritos',
-          component: () => import('@/views/dashboard/DashboardEventoInscritosView.vue'),
-          meta: { title: 'Inscritos e Presença', roles: ['admin'] },
         },
         {
           path: 'jornadas',

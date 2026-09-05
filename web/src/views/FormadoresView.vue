@@ -111,8 +111,6 @@ function gradiente(hash: string): string {
           <RouterLink to="/jornadas"
             class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">
             Jornadas</RouterLink>
-          <RouterLink to="/eventos"
-            class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Eventos</RouterLink>
           <RouterLink to="/noticias"
             class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Notícias
           </RouterLink>
@@ -138,8 +136,6 @@ function gradiente(hash: string): string {
       <div v-if="menuAberto" class="md:hidden bg-[#1A1B1E] border-t border-white/8 px-6 py-4 flex flex-col gap-1">
         <RouterLink to="/jornadas" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white"
           @click="menuAberto = false">Jornadas</RouterLink>
-        <RouterLink to="/eventos" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white"
-          @click="menuAberto = false">Eventos</RouterLink>
         <RouterLink to="/noticias" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white"
           @click="menuAberto = false">Notícias</RouterLink>
         <RouterLink to="/formadores" class="text-white text-sm py-2.5 border-b border-white/8"

@@ -5,7 +5,6 @@ import AccessibilityBar from '@/components/AccessibilityBar.vue';
 import { api } from '@/services/api';
 import { useAuthStore } from '@/stores/auth';
 import { useJornadasStore } from '@/stores/jornadas';
-import { useEventosStore } from '@/stores/eventos';
 import { useNoticiasStore, tipoNoticiaColor, formatarDataNoticia } from '@/stores/noticias';
 import UserMenu from '@/components/UserMenu.vue';
 import FeedbackModal from '@/components/FeedbackModal.vue';
@@ -13,7 +12,6 @@ import FeedbackModal from '@/components/FeedbackModal.vue';
 const router = useRouter();
 const auth = useAuthStore();
 const jornadasStore = useJornadasStore();
-const eventosStore = useEventosStore();
 const noticiasStore = useNoticiasStore();
 
 const jornadas = computed(() => jornadasStore.jornadasHome);
@@ -75,7 +73,7 @@ let blurTimer: ReturnType<typeof setTimeout> | null = null;
 
 const resultadosBusca = computed(() => {
   const termo = termoBusca.value.toLowerCase().trim();
-  if (termo.length < 2) return { jornadas: [], eventos: [], noticias: [] };
+  if (termo.length < 2) return { jornadas: [], noticias: [] };
 
   const jornadasR = jornadasStore.jornadasPublicadas
     .filter(t =>
@@ -84,24 +82,17 @@ const resultadosBusca = computed(() => {
       t.descricao?.toLowerCase().includes(termo)
     ).slice(0, 4);
 
-  const eventosR = eventosStore.eventosPublicados
-    .filter(e =>
-      e.titulo.toLowerCase().includes(termo) ||
-      (e.descricao ?? '').toLowerCase().includes(termo)
-    ).slice(0, 3);
-
   const noticiasR = noticiasStore.noticias
     .filter(n =>
       n.titulo.toLowerCase().includes(termo) ||
       (n.descricao ?? '').toLowerCase().includes(termo)
     ).slice(0, 2);
 
-  return { jornadas: jornadasR, eventos: eventosR, noticias: noticiasR };
+  return { jornadas: jornadasR, noticias: noticiasR };
 });
 
 const temResultados = computed(() =>
   resultadosBusca.value.jornadas.length > 0 ||
-  resultadosBusca.value.eventos.length > 0 ||
   resultadosBusca.value.noticias.length > 0
 );
 
@@ -205,25 +196,6 @@ async function carregarFormadores() {
   } catch { /* silencioso */ }
 }
 
-function formatarDataEvento(dt: string | null): string {
-  if (!dt) return '—'
-  return new Date(dt).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })
-}
-
-const modalidadeEvento: Record<string, { label: string; color: string; bg: string }> = {
-  presencial: { label: 'Presencial', color: '#065F46', bg: '#D1FAE5' },
-  online: { label: 'Online', color: '#1D4ED8', bg: '#EFF6FF' },
-  hibrido: { label: 'Híbrido', color: '#92400E', bg: '#FEF3C7' },
-}
-
-// variável mantida para referência futura (usada em outros componentes); evitar erro de "unused"
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const corModalidadeStripe: Record<string, string> = {
-  presencial: '#10B981',
-  online: '#3B82F6',
-  hibrido: '#F59E0B',
-}
-
 let searchTimer: ReturnType<typeof setTimeout> | null = null;
 
 function buscarJornadasHome() {
@@ -244,7 +216,6 @@ onMounted(async () => {
     carregarBanners(),
     jornadasStore.carregarJornadasHome({ per_page: 6 }),
     carregarFormadores(),
-    eventosStore.carregarEventos({ periodo: 'proximos', per_page: '4' }),
     noticiasStore.carregarNoticias({ per_page: '4' }),
     api.get<{ professores: number }>('/stats').then((r) => { totalProfessores.value = r.professores }).catch(() => { }),
   ]);
@@ -284,9 +255,6 @@ const menuAberto = ref(false);
           <RouterLink to="/jornadas"
             class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">
             Jornadas</RouterLink>
-          <RouterLink to="/eventos"
-            class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">
-            Eventos</RouterLink>
           <!-- Não existe e não precisa de link para Materiais -->
           <RouterLink to="/noticias"
             class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">
@@ -332,9 +300,6 @@ const menuAberto = ref(false);
         <RouterLink to="/jornadas"
           class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white transition-colors"
           @click="menuAberto = false">Jornadas</RouterLink>
-        <RouterLink to="/eventos"
-          class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white transition-colors"
-          @click="menuAberto = false">Eventos</RouterLink>
         <RouterLink to="/noticias"
           class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white transition-colors"
           @click="menuAberto = false">Notícias</RouterLink>
@@ -499,28 +464,8 @@ const menuAberto = ref(false);
                 </button>
               </div>
 
-              <!-- Eventos -->
-              <div v-if="resultadosBusca.eventos.length > 0" :class="resultadosBusca.jornadas.length ? 'border-t border-[#F0F2F3]' : ''">
-                <p class="text-[10px] font-bold uppercase tracking-widest text-[#9199A1] px-4 pt-3 pb-1.5 m-0">Eventos</p>
-                <button
-                  v-for="e in resultadosBusca.eventos" :key="e.hash"
-                  class="flex items-center gap-3 w-full px-4 py-2.5 text-left bg-transparent border-none cursor-pointer hover:bg-[#F8F9F9] transition-colors"
-                  @mousedown.prevent
-                  @click="irPara(`/ava/eventos/${e.hash}`)"
-                >
-                  <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-500 text-[13px] shrink-0">
-                    <i class="pi pi-calendar" />
-                  </div>
-                  <div class="flex-1 min-w-0">
-                    <p class="text-[13px] font-medium text-[#0C0D0E] m-0 truncate">{{ e.titulo }}</p>
-                    <p class="text-[11px] text-[#9199A1] m-0 capitalize">{{ e.modalidade }}</p>
-                  </div>
-                  <i class="pi pi-arrow-right text-[11px] text-[#BABFC4] shrink-0" />
-                </button>
-              </div>
-
               <!-- Notícias -->
-              <div v-if="resultadosBusca.noticias.length > 0" :class="(resultadosBusca.jornadas.length || resultadosBusca.eventos.length) ? 'border-t border-[#F0F2F3]' : ''">
+              <div v-if="resultadosBusca.noticias.length > 0" :class="resultadosBusca.jornadas.length ? 'border-t border-[#F0F2F3]' : ''">
                 <p class="text-[10px] font-bold uppercase tracking-widest text-[#9199A1] px-4 pt-3 pb-1.5 m-0">Notícias</p>
                 <button
                   v-for="n in resultadosBusca.noticias" :key="n.hash"
@@ -553,13 +498,6 @@ const menuAberto = ref(false);
                   @click="irPara('/ava/jornadas')"
                 >
                   <i class="pi pi-bookmark text-[11px]" /> Todas as jornadas
-                </button>
-                <button
-                  class="flex items-center gap-1.5 text-[12px] text-[#6A737C] bg-transparent border-none cursor-pointer hover:opacity-75 transition-opacity"
-                  @mousedown.prevent
-                  @click="irPara('/ava/eventos')"
-                >
-                  <i class="pi pi-calendar text-[11px]" /> Todos os eventos
                 </button>
               </div>
             </div>
@@ -653,65 +591,6 @@ const menuAberto = ref(false);
                 <span>{{ progressoLabel(jornada.progresso ?? 0) }}</span>
                 <span>{{ jornada.totalMissoes ?? 0 }} missões</span>
               </div>
-            </div>
-          </RouterLink>
-        </div>
-      </section>
-
-      <!-- PRÓXIMOS EVENTOS -->
-      <section v-if="eventosStore.eventos.length > 0" aria-labelledby="sec-eventos" class="mb-14">
-        <div class="flex items-end justify-between gap-4 flex-wrap mb-7">
-          <div>
-            <p class="text-xs font-bold text-[#6A42C2] uppercase tracking-widest mb-1 flex items-center gap-1.5">
-              <i class="pi pi-calendar" /> Agenda
-            </p>
-            <h2 id="sec-eventos" class="font-semibold text-2xl md:text-3xl text-[#0C0D0E]">
-              Próximos Eventos
-            </h2>
-          </div>
-          <RouterLink to="/eventos"
-            class="text-sm font-medium text-[#6A42C2] hover:text-[#5A34AD] transition-colors flex items-center gap-1 no-underline">
-            Ver todos <i class="pi pi-arrow-right text-[11px]" />
-          </RouterLink>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <RouterLink v-for="ev in eventosStore.eventos.slice(0, 4)" :key="ev.hash" :to="`/eventos/${ev.hash}`"
-            class="bg-white rounded-xl border border-[#E3E6E8] overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col no-underline">
-            <!-- Capa ou placeholder com ícone -->
-            <img v-if="ev.capa_url_publica" :src="ev.capa_url_publica" :alt="ev.titulo"
-              class="w-full h-[110px] object-cover" />
-            <div v-else class="h-[110px] flex items-center justify-center"
-              :style="{ background: modalidadeEvento[ev.modalidade]?.bg ?? '#F3F4F6' }">
-              <i class="pi pi-calendar text-[36px] opacity-20"
-                :style="{ color: modalidadeEvento[ev.modalidade]?.color ?? '#6B7280' }" />
-            </div>
-
-            <div class="p-4 flex flex-col gap-2 flex-1">
-              <!-- Badge modalidade -->
-              <span class="self-start text-[10px] font-bold px-2 py-0.5 rounded-full" :style="{
-                color: modalidadeEvento[ev.modalidade]?.color,
-                background: modalidadeEvento[ev.modalidade]?.bg,
-              }">
-                {{ modalidadeEvento[ev.modalidade]?.label ?? ev.modalidade }}
-              </span>
-
-              <!-- Título -->
-              <p class="text-[13px] font-semibold text-[#0C0D0E] leading-snug line-clamp-2 m-0">
-                {{ ev.titulo }}
-              </p>
-
-              <!-- Data -->
-              <p v-if="ev.data_inicio" class="text-[11px] text-[#9199A1] flex items-center gap-1 m-0">
-                <i class="pi pi-calendar text-[10px]" />
-                {{ formatarDataEvento(ev.data_inicio) }}
-              </p>
-
-              <!-- Local -->
-              <p v-if="ev.local" class="text-[11px] text-[#9199A1] flex items-center gap-1 m-0 line-clamp-1">
-                <i class="pi pi-map-marker text-[10px]" />
-                {{ ev.local }}
-              </p>
             </div>
           </RouterLink>
         </div>
@@ -844,8 +723,6 @@ const menuAberto = ref(false);
                 avisos</RouterLink></li>
             <li><RouterLink to="/formadores" class="text-white/50 text-sm hover:text-white transition-colors">Equipe de
                 formadores</RouterLink></li>
-            <li><a href="#" class="text-white/50 text-sm hover:text-white transition-colors">Calendário de eventos</a>
-            </li>
           </ul>
         </div>
         <div>

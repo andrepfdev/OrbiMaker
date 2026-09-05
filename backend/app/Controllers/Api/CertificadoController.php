@@ -4,8 +4,6 @@ namespace App\Controllers\Api;
 
 use App\Controllers\BaseController;
 use App\Models\CertificadoModel;
-use App\Models\EventoModel;
-use App\Models\InscricaoEventoModel;
 use App\Models\InscricaoModel;
 use App\Models\JornadaModel;
 use App\Services\AuditService;
@@ -19,84 +17,6 @@ class CertificadoController extends BaseController
     public function __construct()
     {
         $this->model = new CertificadoModel();
-    }
-
-    /**
-     * POST /api/eventos/:id/certificado
-     * Emite ou retorna o certificado de um evento para o usuário autenticado.
-     * Pré-condição: inscrição existe e presente = 1.
-     */
-    public function emitirEvento(string $hash): ResponseInterface
-    {
-        $userId = $this->getAuthUserId();
-        if (! $userId) {
-            return $this->response->setStatusCode(401)->setJSON(['error' => 'Não autenticado.']);
-        }
-
-        $eventoModel = new EventoModel();
-        $evento = $eventoModel->where('hash', $hash)->first();
-
-        if (! $evento) {
-            return $this->response->setStatusCode(404)->setJSON(['error' => 'Evento não encontrado.']);
-        }
-
-        if (! $evento['certificado']) {
-            return $this->response->setStatusCode(400)->setJSON(['error' => 'Este evento não emite certificado.']);
-        }
-
-        $inscricaoModel = new InscricaoEventoModel();
-        $inscricao = $inscricaoModel
-            ->where('evento_id', $evento['id'])
-            ->where('usuario_id', $userId)
-            ->first();
-
-        if (! $inscricao) {
-            return $this->response->setStatusCode(404)->setJSON(['error' => 'Você não está inscrito neste evento.']);
-        }
-
-        if (! $inscricao['presente']) {
-            return $this->response->setStatusCode(403)->setJSON([
-                'error' => 'Certificado disponível apenas para participantes com presença confirmada.',
-            ]);
-        }
-
-        // Idempotência: retorna certificado existente
-        $existente = $this->model
-            ->where('inscricao_evento_id', $inscricao['id'])
-            ->first();
-
-        if ($existente) {
-            return $this->response->setJSON($this->formatarResposta($existente))->setStatusCode(200);
-        }
-
-        $codigo = bin2hex(random_bytes(16));
-
-        $dados = [
-            'tipo'               => 'evento',
-            'inscricao_evento_id' => $inscricao['id'],
-            'usuario_id'         => $userId,
-            'evento_id'          => $evento['id'],
-            'codigo_certificado' => $codigo,
-            'carga_horaria'      => $evento['carga_horaria'] ?? null,
-            'data_emissao'       => date('Y-m-d H:i:s'),
-        ];
-
-        if (! $this->model->insert($dados)) {
-            log_message('error', 'Erro ao inserir certificado de evento: {e}', ['e' => implode(', ', $this->model->errors())]);
-            return $this->response->setStatusCode(500)->setJSON(['error' => 'Erro ao emitir certificado.']);
-        }
-
-        $certificado = $this->model->find($this->model->getInsertID());
-
-        AuditService::logCreate('certificados', $certificado['id'], [
-            'tipo'               => 'evento',
-            'usuario_id'         => $userId,
-            'evento_id'          => $evento['id'],
-            'codigo_certificado' => $codigo,
-            'carga_horaria'      => $evento['carga_horaria'] ?? null,
-        ]);
-
-        return $this->response->setJSON($this->formatarResposta($certificado))->setStatusCode(201);
     }
 
     /**

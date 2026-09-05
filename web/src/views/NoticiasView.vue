@@ -89,7 +89,6 @@ const menuAberto = ref(false)
 
                 <nav class="hidden md:flex gap-0.5" role="navigation" aria-label="Menu principal">
                     <RouterLink to="/jornadas"   class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Jornadas</RouterLink>
-                    <RouterLink to="/eventos"  class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Eventos</RouterLink>
 
                     <RouterLink to="/noticias" class="text-white text-sm px-3 py-1.5 rounded bg-white/10">Notícias</RouterLink>
                     <RouterLink to="/formadores"      class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Formadores</RouterLink>
@@ -114,7 +113,6 @@ const menuAberto = ref(false)
 
             <div v-if="menuAberto" class="md:hidden bg-[#1A1B1E] border-t border-white/8 px-6 py-4 flex flex-col gap-1">
                 <RouterLink to="/jornadas" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Jornadas</RouterLink>
-                <RouterLink to="/eventos" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Eventos</RouterLink>
                 <RouterLink to="/noticias" class="text-white text-sm py-2.5 border-b border-white/8" @click="menuAberto = false">Notícias</RouterLink>
                 <RouterLink to="/formadores" class="text-white/70 text-sm py-2.5 border-b border-white/8 hover:text-white" @click="menuAberto = false">Formadores</RouterLink>
                 <RouterLink v-if="auth.isAuthenticated" to="/ava" class="mt-3 bg-[#1B1B4B] text-white font-medium text-sm px-4 py-2.5 rounded text-center hover:bg-[#024d2d] transition-colors" @click="menuAberto = false">

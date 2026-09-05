@@ -6,7 +6,6 @@ use App\Database\Factories\AlternativaFactory;
 use App\Database\Factories\AvaliacaoFactory;
 use App\Database\Factories\BannerFactory;
 use App\Database\Factories\EscolaFactory;
-use App\Database\Factories\EventoFactory;
 use App\Database\Factories\MaterialFactory;
 use App\Database\Factories\MissaoFactory;
 use App\Database\Factories\NoticiaFactory;
@@ -38,7 +37,6 @@ class DemoDataSeeder extends Seeder
         $professorIds = $this->criarUsuarios($escolaIds);
         $this->criarBanners();
         $jornadaIds = $this->criarJornadasComConteudo($adminId);
-        $this->criarEventos($adminId);
         $this->criarNoticias($adminId);
 
         echo "DemoDataSeeder: dados fake fabricados com sucesso.\n";
@@ -47,7 +45,7 @@ class DemoDataSeeder extends Seeder
     private function getAdminId(): int
     {
         $admin = $this->db->table('users')
-            ->where('email', 'admin@ava.semed.ma.gov.br')
+            ->where('email', 'admin@orbimaker.com.br')
             ->get()->getRowArray();
 
         return $admin ? (int) $admin['id'] : 1;
@@ -161,12 +159,6 @@ class DemoDataSeeder extends Seeder
         echo 'DemoDataSeeder: ' . count($jornadaIds) . " jornadas (com missões, materiais e avaliações) fabricadas.\n";
 
         return $jornadaIds;
-    }
-
-    private function criarEventos(int $adminId, int $count = 5): void
-    {
-        (new EventoFactory())->createMany($count, ['criado_por' => $adminId]);
-        echo "DemoDataSeeder: {$count} eventos fabricados.\n";
     }
 
     private function criarNoticias(int $adminId, int $count = 8): void

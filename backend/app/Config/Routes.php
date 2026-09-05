@@ -13,7 +13,6 @@ use App\Controllers\Api\EscolaController;
 use App\Controllers\Api\MunicipioController;
 use App\Controllers\Api\GestorController;
 use App\Controllers\Api\EtapaEnsinoController;
-use App\Controllers\Api\EventosController;
 use App\Controllers\Api\MeController;
 use App\Controllers\Api\FeedbackController;
 use App\Controllers\Api\InscricoesController;
@@ -51,12 +50,6 @@ $routes->put('api/auth/redefinir-senha', [AuthController::class, 'redefinirSenha
 // Rotas públicas de conteúdo (com CORS)
 $routes->options('api/banners', [BannerController::class, 'index'], ['filter' => 'cors']);
 $routes->get('api/banners', [BannerController::class, 'index'], ['filter' => 'cors']);
-
-// Eventos — listagem e visualização pública
-$routes->options('api/eventos', [EventosController::class, 'index'], ['filter' => 'cors']);
-$routes->get('api/eventos', [EventosController::class, 'index'], ['filter' => 'cors']);
-$routes->options('api/eventos/(:segment)', [EventosController::class, 'show'], ['filter' => 'cors']);
-$routes->get('api/eventos/(:segment)', [EventosController::class, 'show'], ['filter' => 'cors']);
 
 // Notícias — listagem e visualização pública
 $routes->options('api/noticias', [NoticiasController::class, 'index'], ['filter' => 'cors']);
@@ -205,22 +198,7 @@ $routes->group('api', ['filter' => ['jwtauth', 'cors']], static function ($route
     $routes->delete('noticias/(:segment)/capa', [NoticiasController::class, 'removerCapa']);
     $routes->put('noticias/(:segment)/destaque', [NoticiasController::class, 'definirDestaque']);
 
-    // Eventos — CRUD + inscrição
-    $routes->get('admin/eventos', [EventosController::class, 'indexAdmin']);
-    $routes->post('eventos', [EventosController::class, 'store']);
-    $routes->put('eventos/(:segment)', [EventosController::class, 'update']);
-    $routes->delete('eventos/(:segment)', [EventosController::class, 'destroy']);
-    $routes->post('eventos/(:segment)/capa', [EventosController::class, 'uploadCapa']);
-    $routes->delete('eventos/(:segment)/capa', [EventosController::class, 'removerCapa']);
-    $routes->post('eventos/(:segment)/inscrever', [EventosController::class, 'inscrever']);
-    $routes->delete('eventos/(:segment)/cancelar', [EventosController::class, 'cancelarInscricao']);
-    $routes->post('eventos/(:segment)/notificar', [EventosController::class, 'notificar']);
-    $routes->get('eventos/(:segment)/inscritos', [EventosController::class, 'listarInscritos']);
-    $routes->put('inscritos/(:segment)/presenca', [EventosController::class, 'marcarPresenca']);
-    $routes->get('minhas-inscricoes-eventos', [EventosController::class, 'minhasInscricoes']);
-
     // Certificados — emissão e download (autenticados)
-    $routes->post('eventos/(:segment)/certificado', [CertificadoController::class, 'emitirEvento']);
     $routes->post('jornadas/(:segment)/certificado', [CertificadoController::class, 'emitirJornada']);
     $routes->get('certificados/(:segment)/download', [CertificadoController::class, 'download']);
     $routes->get('meus-certificados', [CertificadoController::class, 'meusCertificados']);

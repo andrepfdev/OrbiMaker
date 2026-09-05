@@ -22,7 +22,6 @@ const auth = useAuthStore()
 
                 <nav class="hidden md:flex items-center gap-1" aria-label="Navegação principal">
                     <RouterLink to="/jornadas"    class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Jornadas</RouterLink>
-                    <RouterLink to="/eventos"    class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Eventos</RouterLink>
                     <RouterLink to="/noticias"   class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Notícias</RouterLink>
                     <RouterLink to="/formadores" class="text-white/70 text-sm px-3 py-1.5 rounded hover:bg-white/8 hover:text-white transition-colors">Formadores</RouterLink>
                 </nav>
@@ -101,16 +100,11 @@ const auth = useAuthStore()
                                     <td class="px-4 py-2">Art. 7º, VI</td>
                                 </tr>
                                 <tr class="bg-white">
-                                    <td class="px-4 py-2">Inscrições em eventos</td>
-                                    <td class="px-4 py-2">Controle de vagas e presença</td>
-                                    <td class="px-4 py-2">Art. 7º, VI</td>
-                                </tr>
-                                <tr class="bg-[#F8F9F9]">
                                     <td class="px-4 py-2">Feedback voluntário</td>
                                     <td class="px-4 py-2">Melhoria do portal</td>
                                     <td class="px-4 py-2">Art. 7º, I (consentimento)</td>
                                 </tr>
-                                <tr class="bg-white">
+                                <tr class="bg-[#F8F9F9]">
                                     <td class="px-4 py-2">Hash do endereço IP</td>
                                     <td class="px-4 py-2">Segurança e prevenção de abusos</td>
                                     <td class="px-4 py-2">Art. 7º, VI</td>

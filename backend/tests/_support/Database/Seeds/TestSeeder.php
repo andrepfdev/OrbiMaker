@@ -3,7 +3,6 @@
 namespace Tests\Support\Database\Seeds;
 
 use App\Database\Factories\EscolaFactory;
-use App\Database\Factories\EventoFactory;
 use App\Database\Factories\MaterialFactory;
 use App\Database\Factories\MissaoFactory;
 use App\Database\Factories\NoticiaFactory;
@@ -587,7 +586,7 @@ class TestSeeder extends Seeder
                 'email'       => ['type' => 'VARCHAR', 'constraint' => 200, 'null' => true],
                 'tipo'        => ['type' => 'ENUM', 'constraint' => ['sugestao', 'elogio', 'critica', 'outro'], 'null' => false, 'default' => 'sugestao'],
                 'aceite_lgpd' => ['type' => 'TINYINT', 'constraint' => 1, 'null' => false, 'default' => 0],
-                'finalidade'  => ['type' => 'VARCHAR', 'constraint' => 255, 'null' => false, 'default' => 'Melhoria do AVA SEMED'],
+                'finalidade'  => ['type' => 'VARCHAR', 'constraint' => 255, 'null' => false, 'default' => 'Melhoria do Orbi Maker'],
                 'ip_hash'     => ['type' => 'VARCHAR', 'constraint' => 64, 'null' => true],
                 'created_at'  => ['type' => 'DATETIME', 'null' => true],
                 'updated_at'  => ['type' => 'DATETIME', 'null' => true],
@@ -656,7 +655,7 @@ class TestSeeder extends Seeder
                 'id'         => 1,
                 'hash'       => 'admin_hash_1',
                 'name'       => 'Admin Teste',
-                'email'      => 'admin@semed.gov.br',
+                'email'      => 'admin@orbimaker.com.br',
                 'password'   => '12345678',
                 'status'     => 'active',
                 'created_at' => date('Y-m-d H:i:s'),
@@ -666,7 +665,7 @@ class TestSeeder extends Seeder
                 'id'         => 2,
                 'hash'       => 'professor_hash_2',
                 'name'       => 'Professor Teste',
-                'email'      => 'professor@semed.gov.br',
+                'email'      => 'professor@orbimaker.com.br',
                 'password'   => '12345678',
                 'status'     => 'active',
                 'created_at' => date('Y-m-d H:i:s'),
@@ -676,7 +675,7 @@ class TestSeeder extends Seeder
                 'id'         => 3,
                 'hash'       => 'formador_hash_3',
                 'name'       => 'Formador Teste',
-                'email'      => 'formador@semed.gov.br',
+                'email'      => 'formador@orbimaker.com.br',
                 'password'   => '12345678',
                 'status'     => 'active',
                 'created_at' => date('Y-m-d H:i:s'),
@@ -826,15 +825,14 @@ class TestSeeder extends Seeder
             ]),
         ]);
 
-        $eventoFactory = new EventoFactory();
-
         $db->table('eventos')->insertBatch([
-            $eventoFactory->raw([
+            [
                 'id'            => 1,
                 'hash'          => 'evento_hash_1',
                 'titulo'        => 'Seminário de Formação Continuada',
+                'capa_url'      => null,
                 'descricao'     => 'Evento de formação para professores da rede.',
-                'local'         => 'Auditório Central da SEMED',
+                'local'         => 'Auditório Central da Orbi Maker',
                 'modalidade'    => 'presencial',
                 'data_inicio'   => date('Y-m-d H:i:s', strtotime('+30 days')),
                 'data_fim'      => date('Y-m-d H:i:s', strtotime('+30 days +8 hours')),
@@ -845,11 +843,12 @@ class TestSeeder extends Seeder
                 'certificado'   => true,
                 'created_at'    => date('Y-m-d H:i:s'),
                 'updated_at'    => date('Y-m-d H:i:s'),
-            ]),
-            $eventoFactory->raw([
+            ],
+            [
                 'id'            => 2,
                 'hash'          => 'evento_hash_2',
                 'titulo'        => 'Workshop de Metodologias Ativas',
+                'capa_url'      => null,
                 'descricao'     => 'Rascunho de evento ainda não publicado.',
                 'local'         => null,
                 'modalidade'    => 'online',
@@ -862,13 +861,14 @@ class TestSeeder extends Seeder
                 'certificado'   => false,
                 'created_at'    => date('Y-m-d H:i:s'),
                 'updated_at'    => date('Y-m-d H:i:s'),
-            ]),
-            $eventoFactory->raw([
+            ],
+            [
                 'id'            => 3,
                 'hash'          => 'evento_hash_3',
                 'titulo'        => 'Oficina de Avaliação Formativa',
+                'capa_url'      => null,
                 'descricao'     => 'Evento exclusivo para testes de certificado.',
-                'local'         => 'Sala de Formação SEMED',
+                'local'         => 'Sala de Formação Orbi Maker',
                 'modalidade'    => 'presencial',
                 'data_inicio'   => date('Y-m-d H:i:s', strtotime('+45 days')),
                 'data_fim'      => date('Y-m-d H:i:s', strtotime('+45 days +8 hours')),
@@ -879,7 +879,7 @@ class TestSeeder extends Seeder
                 'certificado'   => true,
                 'created_at'    => date('Y-m-d H:i:s'),
                 'updated_at'    => date('Y-m-d H:i:s'),
-            ]),
+            ],
         ]);
 
         $db->table('inscricoes')->insertBatch([
