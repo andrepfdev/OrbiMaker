@@ -36,7 +36,7 @@ class FeedbackController extends BaseController
             'nome'        => trim($data['nome']   ?? '') ?: null,
             'email'       => trim($data['email']  ?? '') ?: null,
             'aceite_lgpd' => 1,
-            'finalidade'  => 'Melhoria do AVA SEMED',
+            'finalidade'  => 'Melhoria do Orbi Maker',
             'ip_hash'     => hash('sha256', $this->request->getIPAddress()),
         ];
 

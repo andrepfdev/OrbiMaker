@@ -12,15 +12,15 @@ class AdminSeeder extends Seeder
         $model = new UserModel();
 
         // Evita duplicata se rodar o seeder mais de uma vez
-        if ($model->where('email', 'admin@ava.semed.ma.gov.br')->countAllResults() > 0) {
+        if ($model->where('email', 'admin@orbimaker.com.br')->countAllResults() > 0) {
             echo "Administrador já existe, seeder ignorado.\n";
             return;
         }
 
         $model->skipValidation(false)->insert([
-            'name'     => 'Administrador SEMED',
-            'email'    => 'admin@ava.semed.ma.gov.br',
-            'password' => 'Semed@2026',   // hash gerado pelo beforeInsert do model
+            'name'     => 'Administrador OrbiMaker',
+            'email'    => 'admin@orbimaker.com.br',
+            'password' => 'OrbiMaker@2026',   // hash gerado pelo beforeInsert do model
             'status'   => 'active',
         ]);
 
@@ -35,6 +35,6 @@ class AdminSeeder extends Seeder
             'status'      => 'active',
         ]);
 
-        echo "Administrador criado: admin@ava.semed.ma.gov.br / Semed@2026\n";
+        echo "Administrador criado: admin@orbimaker.com.br / OrbiMaker@2026\n";
     }
 }

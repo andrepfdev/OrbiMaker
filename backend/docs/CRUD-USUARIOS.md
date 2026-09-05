@@ -1,4 +1,4 @@
-# CRUD de Usuários - SEMED AVA
+# CRUD de Usuários - Orbi Maker
 
 ## ✅ Implementação Completa
 
@@ -45,8 +45,8 @@ Adicione ao `.env` do backend:
 ```env
 # Brevo (Sendinblue)
 BREVO_API_KEY=sua-api-key-aqui
-BREVO_FROM_EMAIL=noreply@semed.gov.br
-BREVO_FROM_NAME=SEMED AVA
+BREVO_FROM_EMAIL=noreply@orbimaker.com.br
+BREVO_FROM_NAME=Orbi Maker
 
 # URL da aplicação
 APP_URL=http://localhost:8080
@@ -266,7 +266,7 @@ npm install -D vitest @vue/test-utils jsdom @vitest/ui happy-dom
 
 1. **Senha na criação**: Sempre gera senha temporária e envia por e-mail
 2. **Perfil de admin**: Apenas admins podem criar/editar outros admins
-3. **Escola opcional**: Usuários da SEMED central não precisam de escola vinculada
+3. **Escola opcional**: Usuários da equipe Orbi Maker central não precisam de escola vinculada
 4. **Token expira em 1 hora**: Por segurança, tokens de recuperação expiram rápido
 5. **Logs de auditoria**: Todas as alterações ficam registradas
 

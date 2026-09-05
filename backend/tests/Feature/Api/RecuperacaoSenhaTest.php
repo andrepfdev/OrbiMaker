@@ -15,7 +15,7 @@ class RecuperacaoSenhaTest extends ApiTestCase
         $response = $this->withHeaders([
             'Content-Type' => 'application/json',
         ])->post('api/auth/recuperar-senha', [
-            'email' => 'admin@semed.gov.br',
+            'email' => 'admin@orbimaker.com.br',
         ]);
 
         $response->assertStatus(200);
@@ -30,7 +30,7 @@ class RecuperacaoSenhaTest extends ApiTestCase
         $response = $this->withHeaders([
             'Content-Type' => 'application/json',
         ])->post('api/auth/recuperar-senha', [
-            'email' => 'nao-existe@semed.gov.br',
+            'email' => 'nao-existe@orbimaker.com.br',
         ]);
 
         $response->assertStatus(200);

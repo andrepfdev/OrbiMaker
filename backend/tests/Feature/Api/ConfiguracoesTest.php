@@ -12,7 +12,7 @@ class ConfiguracoesTest extends ApiTestCase
 
     private function authAdmin(): array
     {
-        return $this->withAuth(['id' => 1, 'role' => 'admin', 'email' => 'admin@semed.gov.br']);
+        return $this->withAuth(['id' => 1, 'role' => 'admin', 'email' => 'admin@orbimaker.com.br']);
     }
 
     private function authProfessor(): array

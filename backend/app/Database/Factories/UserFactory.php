@@ -17,7 +17,7 @@ class UserFactory extends BaseFactory
             'email'     => $faker->unique()->safeEmail(),
             'matricula' => $faker->unique()->numerify('######'),
             'whatsapp'  => $faker->numerify('(##) 9####-####'),
-            'password'  => 'Semed@2026',
+            'password'  => 'OrbiMaker@2026',
             'school_id' => null,
             'status'    => 'active',
         ];

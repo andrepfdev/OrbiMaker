@@ -285,7 +285,7 @@ CREATE TABLE `feedback` (
   `email` varchar(200) DEFAULT NULL,
   `tipo` enum('sugestao','elogio','critica','outro') NOT NULL DEFAULT 'sugestao',
   `aceite_lgpd` tinyint(1) NOT NULL DEFAULT 0,
-  `finalidade` varchar(255) NOT NULL DEFAULT 'Melhoria do AVA SEMED',
+  `finalidade` varchar(255) NOT NULL DEFAULT 'Melhoria do Orbi Maker',
   `ip_hash` varchar(64) DEFAULT NULL,
   `created_at` datetime DEFAULT NULL,
   `updated_at` datetime DEFAULT NULL,

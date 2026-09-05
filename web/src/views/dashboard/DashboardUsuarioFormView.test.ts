@@ -113,7 +113,7 @@ describe('DashboardUsuarioFormView', () => {
 
       // Preenche apenas email
       const emailInput = wrapper.find('input[type="email"]')
-      await emailInput.setValue('teste@semed.gov.br')
+      await emailInput.setValue('teste@orbimaker.com.br')
 
       // Clica em salvar
       const botoes = wrapper.findAllComponents({ name: 'Button' })
@@ -199,7 +199,7 @@ describe('DashboardUsuarioFormView', () => {
       await nomeInput.setValue('Novo Usuário')
 
       const emailInput = wrapper.find('input[type="email"]')
-      await emailInput.setValue('novo@semed.gov.br')
+      await emailInput.setValue('novo@orbimaker.com.br')
 
       // Seleciona perfil
       const vm = wrapper.vm as any
@@ -214,7 +214,7 @@ describe('DashboardUsuarioFormView', () => {
 
       expect(mockApi.post).toHaveBeenCalledWith('/users', expect.objectContaining({
         name: 'Novo Usuário',
-        email: 'novo@semed.gov.br',
+        email: 'novo@orbimaker.com.br',
         role: 'professor',
       }))
 
@@ -235,7 +235,7 @@ describe('DashboardUsuarioFormView', () => {
       const usuarioMock = {
         id: 1,
         name: 'Usuário Existente',
-        email: 'existente@semed.gov.br',
+        email: 'existente@orbimaker.com.br',
         matricula: '123456',
         role: 'admin',
         school_id: 1,
@@ -261,7 +261,7 @@ describe('DashboardUsuarioFormView', () => {
       // Verifica se os campos foram preenchidos
       const vm = wrapper.vm as any
       expect(vm.nome).toBe('Usuário Existente')
-      expect(vm.email).toBe('existente@semed.gov.br')
+      expect(vm.email).toBe('existente@orbimaker.com.br')
       expect(vm.matricula).toBe('123456')
       expect(vm.role).toBe('admin')
     })
@@ -270,7 +270,7 @@ describe('DashboardUsuarioFormView', () => {
       const usuarioMock = {
         id: 1,
         name: 'Usuário Existente',
-        email: 'existente@semed.gov.br',
+        email: 'existente@orbimaker.com.br',
         matricula: '123456',
         role: 'admin',
         school_id: 1,
@@ -304,7 +304,7 @@ describe('DashboardUsuarioFormView', () => {
 
       expect(mockApi.put).toHaveBeenCalledWith('/users/1', expect.objectContaining({
         name: 'Nome Atualizado',
-        email: 'existente@semed.gov.br',
+        email: 'existente@orbimaker.com.br',
       }))
 
       expect(mockToast.add).toHaveBeenCalledWith(
@@ -344,7 +344,7 @@ describe('DashboardUsuarioFormView', () => {
       const usuarioMock = {
         id: 1,
         name: 'Usuário',
-        email: 'user@semed.gov.br',
+        email: 'user@orbimaker.com.br',
         role: 'professor',
         school_id: null,
         status: 'active',
@@ -384,7 +384,7 @@ describe('DashboardUsuarioFormView', () => {
       const usuarioMock = {
         id: 1,
         name: 'Usuário',
-        email: 'user@semed.gov.br',
+        email: 'user@orbimaker.com.br',
         role: 'professor',
         school_id: null,
         status: 'active',
@@ -416,7 +416,7 @@ describe('DashboardUsuarioFormView', () => {
       const usuarioMock = {
         id: 1,
         name: 'Usuário',
-        email: 'user@semed.gov.br',
+        email: 'user@orbimaker.com.br',
         role: 'professor',
         school_id: null,
         status: 'active',

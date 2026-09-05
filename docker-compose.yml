@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: ava_semed
+      MYSQL_DATABASE: orbimaker
       MYSQL_USER: ava_user
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:

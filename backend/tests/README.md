@@ -1,4 +1,4 @@
-# Testes Backend - SEMED AVA
+# Testes Backend - Orbi Maker
 
 ## Visão Geral
 
@@ -71,9 +71,9 @@ O `TestSeeder.php` cria automaticamente:
 - Todas as tabelas necessárias
 - Dados iniciais (roles, usuários, escolas, áreas, etapas)
 - 3 usuários de teste:
-  - `admin@semed.gov.br` / `12345678` (role: admin, hash `admin_hash_1`)
-  - `professor@semed.gov.br` / `12345678` (role: professor, hash `professor_hash_2`)
-  - `formador@semed.gov.br` / `12345678` (role: formador, hash `formador_hash_3`)
+  - `admin@orbimaker.com.br` / `12345678` (role: admin, hash `admin_hash_1`)
+  - `professor@orbimaker.com.br` / `12345678` (role: professor, hash `professor_hash_2`)
+  - `formador@orbimaker.com.br` / `12345678` (role: formador, hash `formador_hash_3`)
 
 Os registros fixos (usuários, escolas, trilha/módulo/material, eventos, notícias) são montados com as factories de `App\Database\Factories\*` via `->raw($overrides)`, que devolve um array pronto para insert direto na tabela (sem passar pelo Model), preservando IDs, hashes e demais valores literais que os testes referenciam (ex.: `admin_hash_1`, `modulo_id => 1`, `evento_id => 3`). Isso evita repetir arrays fixos à mão para os campos que as factories já sabem preencher, mantendo previsíveis apenas os valores que os testes realmente checam.
 

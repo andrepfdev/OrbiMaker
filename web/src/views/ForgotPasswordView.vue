@@ -25,7 +25,7 @@ const carregando = ref(false)
 const erro = ref('')
 const tempoReenvio = ref(0)    // countdown para reenvio
 
-// E-mail mascarado: ana***@semed.gov.br
+// E-mail mascarado: ana***@orbimaker.com.br
 const emailMascarado = computed(() => {
   const [local, dominio] = emailEnviado.value.split('@')
   if (!local || !dominio) return emailEnviado.value

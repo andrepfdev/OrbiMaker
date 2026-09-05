@@ -33,7 +33,7 @@ class UserTest extends ApiTestCase
 
         $response->assertStatus(200);
         $response->assertJSONFragment([
-            'email' => 'admin@semed.gov.br',
+            'email' => 'admin@orbimaker.com.br',
             'name'  => 'Admin Teste',
             'hash'  => 'admin_hash_1',
         ]);
@@ -52,7 +52,7 @@ class UserTest extends ApiTestCase
     {
         $response = $this->withHeaders($this->withAuth())->post('api/users', [
             'name' => 'Novo Usuário',
-            'email' => 'novo@semed.gov.br',
+            'email' => 'novo@orbimaker.com.br',
             'password' => '12345678',
             'status' => 'active',
         ]);
@@ -65,14 +65,14 @@ class UserTest extends ApiTestCase
         $data = $this->jsonDecode($response);
         $this->assertArrayHasKey('user', $data);
         $this->assertEquals('Novo Usuário', $data['user']['name']);
-        $this->assertEquals('novo@semed.gov.br', $data['user']['email']);
+        $this->assertEquals('novo@orbimaker.com.br', $data['user']['email']);
     }
 
     public function testCriaUsuarioComEmailRepetidoRetornaErro(): void
     {
         $response = $this->withHeaders($this->withAuth())->post('api/users', [
             'name' => 'Usuário Duplicado',
-            'email' => 'admin@semed.gov.br',
+            'email' => 'admin@orbimaker.com.br',
             'password' => '12345678',
             'status' => 'active',
         ]);
@@ -84,7 +84,7 @@ class UserTest extends ApiTestCase
     public function testCriaUsuarioSemNomeRetornaErro(): void
     {
         $response = $this->withHeaders($this->withAuth())->post('api/users', [
-            'email' => 'sem-nome@semed.gov.br',
+            'email' => 'sem-nome@orbimaker.com.br',
             'password' => '12345678',
         ]);
 
@@ -107,7 +107,7 @@ class UserTest extends ApiTestCase
     {
         $response = $this->withHeaders($this->withAuth())->post('api/users', [
             'name' => 'Sem Senha',
-            'email' => 'sem-senha@semed.gov.br',
+            'email' => 'sem-senha@orbimaker.com.br',
         ]);
 
         $response->assertStatus(422);
@@ -217,13 +217,13 @@ class UserTest extends ApiTestCase
             'Content-Type' => 'application/json',
         ])->post('api/register', [
             'name' => 'Usuário Público',
-            'email' => 'publico@semed.gov.br',
+            'email' => 'publico@orbimaker.com.br',
             'password' => '12345678',
         ]);
 
         $response->assertStatus(201);
         $response->assertJSONFragment([
-            'message' => 'Cadastro realizado com sucesso. Aguarde a aprovação pela SEMED.',
+            'message' => 'Cadastro realizado com sucesso. Aguarde a aprovação da equipe Orbi Maker.',
         ]);
     }
 
@@ -233,7 +233,7 @@ class UserTest extends ApiTestCase
             'Content-Type' => 'application/json',
         ])->post('api/register', [
             'name' => 'Usuário Duplicado',
-            'email' => 'admin@semed.gov.br',
+            'email' => 'admin@orbimaker.com.br',
             'password' => '12345678',
         ]);
 
@@ -267,7 +267,7 @@ class UserTest extends ApiTestCase
     {
         $response = $this->withHeaders($this->withAuth())->put('api/users/professor_hash_2', [
             'name'  => 'Professor Teste',
-            'email' => 'professor@semed.gov.br',
+            'email' => 'professor@orbimaker.com.br',
             'role'  => 'gestor',
         ]);
 
@@ -287,7 +287,7 @@ class UserTest extends ApiTestCase
         $totalAntes = $db->table('roles_users')->where('user_id', 2)->countAllResults();
 
         // Troca a role do usuário professor (id 2) algumas vezes: professor -> gestor -> admin -> professor
-        $payloadBase = ['name' => 'Professor Teste', 'email' => 'professor@semed.gov.br'];
+        $payloadBase = ['name' => 'Professor Teste', 'email' => 'professor@orbimaker.com.br'];
         $this->withHeaders($this->withAuth())->put('api/users/professor_hash_2', $payloadBase + ['role' => 'gestor']);
         $this->withHeaders($this->withAuth())->put('api/users/professor_hash_2', $payloadBase + ['role' => 'admin']);
         $response = $this->withHeaders($this->withAuth())->put('api/users/professor_hash_2', $payloadBase + ['role' => 'professor']);
@@ -377,7 +377,7 @@ class UserTest extends ApiTestCase
         // Promove o professor a admin, criando um segundo admin ativo
         $this->withHeaders($this->withAuth())->put('api/users/professor_hash_2', [
             'name'  => 'Professor Teste',
-            'email' => 'professor@semed.gov.br',
+            'email' => 'professor@orbimaker.com.br',
             'role'  => 'admin',
         ]);
 

@@ -82,7 +82,7 @@ describe('DashboardUsuariosView', () => {
       {
         id: 1,
         name: 'Admin Teste',
-        email: 'admin@semed.gov.br',
+        email: 'admin@orbimaker.com.br',
         matricula: '123456',
         role: 'admin',
         school_id: null,
@@ -91,7 +91,7 @@ describe('DashboardUsuariosView', () => {
       {
         id: 2,
         name: 'Professor Teste',
-        email: 'professor@semed.gov.br',
+        email: 'professor@orbimaker.com.br',
         matricula: '654321',
         role: 'professor',
         school_id: 1,
@@ -138,8 +138,8 @@ describe('DashboardUsuariosView', () => {
 
   it('filtra usuários por nome', async () => {
     const usuariosMock = [
-      { id: 1, name: 'Ana Silva', email: 'ana@semed.gov.br', matricula: '111', role: 'admin', school_id: null, status: 'active' as const },
-      { id: 2, name: 'Bruno Santos', email: 'bruno@semed.gov.br', matricula: '222', role: 'professor', school_id: 1, status: 'active' as const },
+      { id: 1, name: 'Ana Silva', email: 'ana@orbimaker.com.br', matricula: '111', role: 'admin', school_id: null, status: 'active' as const },
+      { id: 2, name: 'Bruno Santos', email: 'bruno@orbimaker.com.br', matricula: '222', role: 'professor', school_id: 1, status: 'active' as const },
     ]
 
     mockApi.get.mockResolvedValue({ data: usuariosMock, meta: { total: 2 } })
@@ -168,8 +168,8 @@ describe('DashboardUsuariosView', () => {
 
   it('filtra usuários por perfil', async () => {
     const usuariosMock = [
-      { id: 1, name: 'Ana Silva', email: 'ana@semed.gov.br', matricula: '111', role: 'admin', school_id: null, status: 'active' as const },
-      { id: 2, name: 'Bruno Santos', email: 'bruno@semed.gov.br', matricula: '222', role: 'professor', school_id: 1, status: 'active' as const },
+      { id: 1, name: 'Ana Silva', email: 'ana@orbimaker.com.br', matricula: '111', role: 'admin', school_id: null, status: 'active' as const },
+      { id: 2, name: 'Bruno Santos', email: 'bruno@orbimaker.com.br', matricula: '222', role: 'professor', school_id: 1, status: 'active' as const },
     ]
 
     mockApi.get.mockResolvedValue({ data: usuariosMock, meta: { total: 2 } })
@@ -223,7 +223,7 @@ describe('DashboardUsuariosView', () => {
 
   it('abre dialog de confirmação para desativar usuário', async () => {
     const usuariosMock = [
-      { id: 1, name: 'Admin Teste', email: 'admin@semed.gov.br', matricula: '111', role: 'admin', school_id: null, status: 'active' as const },
+      { id: 1, name: 'Admin Teste', email: 'admin@orbimaker.com.br', matricula: '111', role: 'admin', school_id: null, status: 'active' as const },
     ]
 
     mockApi.get.mockResolvedValue({ data: usuariosMock, meta: { total: 1 } })
@@ -250,7 +250,7 @@ describe('DashboardUsuariosView', () => {
 
   it('abre dialog de e-mail de recuperação', async () => {
     const usuariosMock = [
-      { id: 1, name: 'Admin Teste', email: 'admin@semed.gov.br', matricula: '111', role: 'admin', school_id: null, status: 'active' as const },
+      { id: 1, name: 'Admin Teste', email: 'admin@orbimaker.com.br', matricula: '111', role: 'admin', school_id: null, status: 'active' as const },
     ]
 
     mockApi.get.mockResolvedValue({ data: usuariosMock, meta: { total: 1 } })
@@ -294,10 +294,10 @@ describe('DashboardUsuariosView', () => {
 
     // Chama função diretamente
     const vm = wrapper.vm as any
-    vm.usuarioParaEmail = { id: 1, name: 'Teste', email: 'teste@semed.gov.br' }
+    vm.usuarioParaEmail = { id: 1, name: 'Teste', email: 'teste@orbimaker.com.br' }
     await vm.enviarEmailRecuperacao()
 
-    expect(mockApi.post).toHaveBeenCalledWith('/auth/recuperar-senha', { email: 'teste@semed.gov.br' })
+    expect(mockApi.post).toHaveBeenCalledWith('/auth/recuperar-senha', { email: 'teste@orbimaker.com.br' })
     expect(mockToast.add).toHaveBeenCalledWith(
       expect.objectContaining({
         severity: 'success',

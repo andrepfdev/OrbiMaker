@@ -65,7 +65,7 @@ class UserController extends BaseController
             $novoUser = $this->model->find($userId);
             unset($novoUser['id'], $novoUser['password'], $novoUser['recovery_token'], $novoUser['recovery_token_expires_at']);
             return $this->response->setStatusCode(201)->setJSON([
-                'message' => 'Cadastro realizado com sucesso. Aguarde a aprovação pela SEMED.',
+                'message' => 'Cadastro realizado com sucesso. Aguarde a aprovação da equipe Orbi Maker.',
                 'user'    => $novoUser,
             ]);
         } catch (\Exception $e) {

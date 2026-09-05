@@ -227,7 +227,7 @@ class FormadorPerfilTest extends ApiTestCase
         $db->table('users')->insert([
             'id'         => 99,
             'name'       => 'Formador Dois',
-            'email'      => 'formador2@semed.gov.br',
+            'email'      => 'formador2@orbimaker.com.br',
             'password'   => password_hash('12345678', PASSWORD_DEFAULT),
             'status'     => 'active',
             'created_at' => $agora,

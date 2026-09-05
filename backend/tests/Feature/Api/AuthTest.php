@@ -14,14 +14,14 @@ class AuthTest extends ApiTestCase
             'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ])->post('api/login', [
-            'email' => 'admin@semed.gov.br',
+            'email' => 'admin@orbimaker.com.br',
             'password' => '12345678',
         ]);
 
         $response->assertStatus(200);
         $response->assertJSONFragment([
             'user' => [
-                'email' => 'admin@semed.gov.br',
+                'email' => 'admin@orbimaker.com.br',
                 'name' => 'Admin Teste',
             ],
         ]);
@@ -62,7 +62,7 @@ class AuthTest extends ApiTestCase
         $response = $this->withHeaders([
             'Content-Type' => 'application/json',
         ])->post('api/login', [
-            'email' => 'admin@semed.gov.br',
+            'email' => 'admin@orbimaker.com.br',
         ]);
 
         $response->assertStatus(422);
@@ -74,7 +74,7 @@ class AuthTest extends ApiTestCase
         $response = $this->withHeaders([
             'Content-Type' => 'application/json',
         ])->post('api/login', [
-            'email' => 'admin@semed.gov.br',
+            'email' => 'admin@orbimaker.com.br',
             'password' => 'senha-errada',
         ]);
 
@@ -89,7 +89,7 @@ class AuthTest extends ApiTestCase
         $response = $this->withHeaders([
             'Content-Type' => 'application/json',
         ])->post('api/login', [
-            'email' => 'nao-existe@semed.gov.br',
+            'email' => 'nao-existe@orbimaker.com.br',
             'password' => '12345678',
         ]);
 
@@ -104,7 +104,7 @@ class AuthTest extends ApiTestCase
         $response = $this->withHeaders([
             'Content-Type' => 'application/json',
         ])->post('api/login', [
-            'email' => 'admin@semed.gov.br',
+            'email' => 'admin@orbimaker.com.br',
             'password' => '12345678',
         ]);
 
@@ -118,7 +118,7 @@ class AuthTest extends ApiTestCase
         $response = $this->withHeaders([
             'Content-Type' => 'application/json',
         ])->post('api/login', [
-            'email' => 'professor@semed.gov.br',
+            'email' => 'professor@orbimaker.com.br',
             'password' => '12345678',
         ]);
 
@@ -132,7 +132,7 @@ class AuthTest extends ApiTestCase
         $response = $this->withHeaders([
             'Content-Type' => 'application/json',
         ])->post('api/login', [
-            'email' => 'admin@semed.gov.br',
+            'email' => 'admin@orbimaker.com.br',
             'password' => '12345678',
         ]);
 
@@ -149,7 +149,7 @@ class AuthTest extends ApiTestCase
         $response = $this->withHeaders([
             'Content-Type' => 'application/json',
         ])->post('api/login', [
-            'email' => 'professor@semed.gov.br',
+            'email' => 'professor@orbimaker.com.br',
             'password' => '12345678',
         ]);
 
@@ -168,7 +168,7 @@ class AuthTest extends ApiTestCase
         $response = $this->withHeaders([
             'Content-Type' => 'application/json',
         ])->post('api/login', [
-            'email' => 'professor@semed.gov.br',
+            'email' => 'professor@orbimaker.com.br',
             'password' => '12345678',
         ]);
 
@@ -188,7 +188,7 @@ class AuthTest extends ApiTestCase
         $response = $this->withHeaders([
             'Content-Type' => 'application/json',
         ])->post('api/login', [
-            'email' => 'professor@semed.gov.br',
+            'email' => 'professor@orbimaker.com.br',
             'password' => '12345678',
         ]);
 
@@ -207,7 +207,7 @@ class AuthTest extends ApiTestCase
         $response = $this->withHeaders([
             'Content-Type' => 'application/json',
         ])->post('api/login', [
-            'email' => 'professor@semed.gov.br',
+            'email' => 'professor@orbimaker.com.br',
             'password' => '12345678',
         ]);
 

@@ -1,4 +1,4 @@
-# Guia de Deploy — SEMED AVA
+# Guia de Deploy — Orbi Maker
 
 > Documento com todas as necessidades, configurações e verificações antes de colocar o sistema em produção.
 
@@ -30,7 +30,7 @@ CI_ENVIRONMENT = production
 
 ```env
 database.default.hostname = 127.0.0.1
-database.default.database = ava_semed
+database.default.database = orbimaker
 database.default.username = <USUARIO_REAL>
 database.default.password = <SENHA_FORTE>
 database.default.DBDriver = MySQLi
@@ -49,10 +49,10 @@ JWT_SECRET=<GERAR_COM: openssl rand -hex 32>
 
 ```env
 BREVO_API_KEY=<SUA_CHAVE_API_BREVO>
-BREVO_FROM_EMAIL=noreply@semed.gov.br
-BREVO_FROM_NAME="SEMED AVA"
-APP_URL=https://ava.semed.gov.br
-FRONTEND_URL=https://ava.semed.gov.br
+BREVO_FROM_EMAIL=noreply@orbimaker.com.br
+BREVO_FROM_NAME="Orbi Maker"
+APP_URL=https://orbimaker.com.br
+FRONTEND_URL=https://orbimaker.com.br
 ```
 
 ### 2.5 CORS (produção)
@@ -88,7 +88,7 @@ encryption.key=<GERAR_COM: php spark key:generate>
 | `$indexPage` | `'index.php'` | `''` (se nginx faz rewrite) |
 | `$proxyIPs` | `[]` | `['127.0.0.1', '::1']` (ou IP do nginx) |
 | `$CSPEnabled` | `false` | `true` (recomendado) |
-| `$baseURL` | `'http://localhost:8080/'` | `'https://ava.semed.gov.br/'` |
+| `$baseURL` | `'http://localhost:8080/'` | `'https://orbimaker.com.br/'` |
 
 ### 3.2 `app/Config/Filters.php`
 
@@ -217,15 +217,15 @@ npm run test
 ```nginx
 server {
     listen 443 ssl http2;
-    server_name ava.semed.gov.br;
+    server_name orbimaker.com.br;
 
-    ssl_certificate     /etc/ssl/certs/ava.semed.gov.br.crt;
-    ssl_certificate_key /etc/ssl/private/ava.semed.gov.br.key;
+    ssl_certificate     /etc/ssl/certs/orbimaker.com.br.crt;
+    ssl_certificate_key /etc/ssl/private/orbimaker.com.br.key;
 
     # Forçar HTTPS
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 
-    root /var/www/ava-semed;
+    root /var/www/orbimaker;
     index index.php index.html;
 
     # Frontend estático (build do Vite)
@@ -235,7 +235,7 @@ server {
 
     # API — CodeIgniter 4
     location /api/ {
-        alias /var/www/ava-semed/backend/public/;
+        alias /var/www/orbimaker/backend/public/;
         try_files $uri $uri/ /api/index.php?$query_string;
 
         location ~ \.php$ {
@@ -247,7 +247,7 @@ server {
 
     # Uploads públicos
     location /uploads/ {
-        alias /var/www/ava-semed/backend/public/uploads/;
+        alias /var/www/orbimaker/backend/public/uploads/;
         expires 30d;
         add_header Cache-Control "public, immutable";
     }
@@ -266,7 +266,7 @@ server {
 # Redirect HTTP → HTTPS
 server {
     listen 80;
-    server_name ava.semed.gov.br;
+    server_name orbimaker.com.br;
     return 301 https://$host$request_uri;
 }
 ```
@@ -297,7 +297,7 @@ server {
 
 ### Pós-Deploy
 
-- [ ] Acessar `https://ava.semed.gov.br` — página carrega
+- [ ] Acessar `https://orbimaker.com.br` — página carrega
 - [ ] Testar login com admin
 - [ ] Testar criação de trilha
 - [ ] Testar criação de evento
@@ -306,7 +306,7 @@ server {
 - [ ] Testar recuperação de senha (e-mail chega?)
 - [ ] Verificar que Debug Toolbar **não** aparece
 - [ ] Verificar que erros não expõem stack traces
-- [ ] Verificar que `https://ava.semed.gov.br/api/stats` retorna dados
+- [ ] Verificar que `https://orbimaker.com.br/api/stats` retorna dados
 - [ ] Verificar que uploads funcionam
 - [ ] Verificar que PDF de certificado gera corretamente
 
@@ -319,15 +319,15 @@ server {
 | Tipo | Localização |
 |------|-------------|
 | PHP errors | `backend/writable/logs/log-YYYY-MM-DD.log` |
-| Nginx access | `/var/log/nginx/ava.semed.gov.br-access.log` |
-| Nginx error | `/var/log/nginx/ava.semed.gov.br-error.log` |
+| Nginx access | `/var/log/nginx/orbimaker.com.br-access.log` |
+| Nginx error | `/var/log/nginx/orbimaker.com.br-error.log` |
 | Audit logs | Tabela `audit_logs` no banco |
 
 ### Backup
 
 ```bash
 # Banco de dados
-mysqldump -u root -p ava_semed > backup_$(date +%Y%m%d).sql
+mysqldump -u root -p orbimaker > backup_$(date +%Y%m%d).sql
 
 # Uploads
 tar -czf uploads_backup_$(date +%Y%m%d).tar.gz backend/public/uploads/
@@ -337,7 +337,7 @@ tar -czf uploads_backup_$(date +%Y%m%d).tar.gz backend/public/uploads/
 
 ```bash
 # 1. Backup
-mysqldump -u root -p ava_semed > backup_pre_deploy.sql
+mysqldump -u root -p orbimaker > backup_pre_deploy.sql
 
 # 2. Pull do código
 git pull origin main
@@ -358,7 +358,7 @@ php spark cache:clear
 ## 9. Estrutura de Arquivos em Produção
 
 ```
-/var/www/ava-semed/
+/var/www/orbimaker/
 ├── frontend/dist/              # Build do Vite (estático)
 │   ├── index.html
 │   ├── assets/

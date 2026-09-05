@@ -80,7 +80,7 @@ use App\Database\Factories\UserFactory;
 (new UserFactory())->createMany(5);
 
 // fabrica 1 usuário fake com campos específicos sobrescritos
-(new UserFactory())->create(['email' => 'exemplo@semed.gov.br', 'status' => 'inactive']);
+(new UserFactory())->create(['email' => 'exemplo@orbimaker.com.br', 'status' => 'inactive']);
 ```
 
 Os testes PHPUnit (`tests/_support/Database/Seeds/TestSeeder.php`) também usam as mesmas factories — via `->raw($overrides)`, que devolve o array pronto para insert direto (sem passar pelo Model), preservando IDs e hashes fixos que os testes referenciam (ver `backend/tests/README.md`).
