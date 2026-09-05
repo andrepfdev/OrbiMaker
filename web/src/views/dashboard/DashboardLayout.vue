@@ -44,6 +44,7 @@ const gestorNavSections = [
     items: [
       { label: 'Dashboard', to: '/dashboard/gestor', icon: 'pi pi-objects-column' },
       { label: 'Professores', to: '/dashboard/gestor/professores', icon: 'pi pi-users' },
+      { label: 'Alunos', to: '/dashboard/gestor/alunos', icon: 'pi pi-graduation-cap' },
       { label: 'Relatórios', to: '/dashboard/gestor/relatorios', icon: 'pi pi-chart-bar' },
       { label: 'Comunicados', to: '/dashboard/gestor/comunicados', icon: 'pi pi-megaphone' },
     ],

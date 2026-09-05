@@ -191,6 +191,11 @@ const router = createRouter({
           meta: { title: 'Professores', roles: ['gestor'] },
         },
         {
+          path: 'gestor/alunos',
+          component: () => import('@/views/dashboard/gestor/DashboardGestorAlunosView.vue'),
+          meta: { title: 'Alunos', roles: ['gestor'] },
+        },
+        {
           path: 'gestor/relatorios',
           component: () => import('@/views/dashboard/gestor/DashboardGestorRelatoriosView.vue'),
           meta: { title: 'Relatórios', roles: ['gestor'] },
