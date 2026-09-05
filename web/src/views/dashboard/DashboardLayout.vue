@@ -18,7 +18,6 @@ const adminNavSections = [
     items: [
       { label: 'Dashboard', to: '/dashboard', icon: 'pi pi-objects-column' },
       { label: 'Jornadas', to: '/dashboard/jornadas', icon: 'pi pi-graduation-cap' },
-      { label: 'Eventos', to: '/dashboard/eventos', icon: 'pi pi-calendar' },
     ],
   },
   {
@@ -26,7 +25,6 @@ const adminNavSections = [
     items: [
       { label: 'Notícias', to: '/dashboard/noticias', icon: 'pi pi-file-edit' },
       { label: 'Catálogos', to: '/dashboard/catalogos', icon: 'pi pi-palette' },
-      { label: 'Banners', to: '/dashboard/banners', icon: 'pi pi-images' },
     ],
   },
   {
