@@ -64,9 +64,21 @@ const userFirstName = computed(() => {
   return fullName.split(' ')[0]
 })
 
+// Todos os `to` de navegação (seções + rodapé), usados para achar o
+// item mais específico que corresponde à rota atual — evita que uma
+// rota "raiz" (ex.: /dashboard/gestor) fique marcada como ativa junto
+// com uma rota mais profunda que a tem como prefixo (ex.: /dashboard/gestor/professores).
+const todosOsCaminhos = computed(() => [
+  ...navSections.value.flatMap((s) => s.items.map((i) => i.to)),
+  ...bottomItems.value.map((i) => i.to).filter((to): to is string => to !== null),
+])
+
 function isAtivo(to: string) {
-  if (to === '/dashboard') return route.path === '/dashboard'
-  return route.path.startsWith(to)
+  const path = route.path
+  const candidatos = todosOsCaminhos.value.filter((c) => path === c || path.startsWith(c + '/'))
+  if (candidatos.length === 0) return false
+  const maisEspecifico = candidatos.reduce((a, b) => (b.length > a.length ? b : a))
+  return maisEspecifico === to
 }
 
 function logout() {
