@@ -1152,7 +1152,7 @@ function temTexto(aula: Aula) { return !!aula.conteudoHtml }
             </div>
 
             <!-- ════════════ PROFESSOR ════════════ -->
-            <div v-else>
+            <div v-else class="lg:bg-white lg:border lg:border-[#E3E6E8] lg:rounded-xl lg:p-6 xl:p-7">
 
               <!-- Header da aula -->
               <div class="px-4 sm:px-6 lg:px-0 pt-5 sm:pt-7 pb-4 sm:pb-5">
